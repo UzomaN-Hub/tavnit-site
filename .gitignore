@@ -1,0 +1,16 @@
+node_modules
+.next
+out
+.wrangler
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+coverage
+playwright-report
+test-results
+.lighthouseci
+*.tsbuildinfo
+next-env.d.ts
+dist

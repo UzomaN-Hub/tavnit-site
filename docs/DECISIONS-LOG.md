@@ -1,0 +1,71 @@
+# DECISIONS-LOG.md
+
+Every locked decision and why. Newest state is what counts. Planning sessions: 11-19 Dec 2026.
+
+## Positioning
+- Tavnit is a systems architecture and software engineering company, not a website shop. Must read as a large, established, trustworthy firm.
+- Lead with systems, architecture, platforms, cloud, integrations, rescue. Websites are one capability, never the headline.
+- automaark.com is the blueprint for tone, structure, section order and scale. Adapt, never copy.
+- All copy is written by Claude Code during the build; it asks Uzoma for facts.
+
+## Market and money
+- Buyers: Nigerian businesses and foreign clients.
+- No prices anywhere. Prices negotiated after contact. Contact form has a budget selector with ranges in NGN or USD (ranges from Uzoma).
+- Currency default from visitor country (Cloudflare geo), manual toggle persists.
+- Ads (Google first, Meta second) are the revenue engine. Every page is a landing page. Ads budget starts after launch.
+
+## Look
+- Fonts: Bricolage Grotesque (display, H1 750), IBM Plex Sans (body), IBM Plex Mono (labels). Matches Automaark minus Instrument Serif, which was dropped as an AI-slop indicator.
+- Colors: Paper `#F2F1EE` background, Basalt `#222226` text and dark bands, Oxblood `#8A1C2C` accent (`#D96A7A` on dark). Full tokens in DESIGN.md.
+  - Why Paper: Sandstone read as cream (slop indicator); Concrete compared and rejected as too dark for the main background.
+  - Why Oxblood: visible but not shouty; Copper compared and rejected.
+  - Avoided on purpose: blue accents, aqua/teal (Pantone 2027 Aqua Splash will be everywhere), neon/acid lime, navy+orange.
+- Formula from Uzoma's references: two bases + one accent (about 60/30/10); accent only on primary actions.
+- Navigation: logo left, centered links (Capabilities, Approach, Studio, Insights), "Talk to us" right. No numbering.
+
+## Hero
+- Software-company style with light 3D: the "Layered system" stack (Infrastructure, Backend, Interface, Your product) in stone, aluminium, ceramic and true dark oxblood. Tilts toward the cursor; layers separate with labels on hover/tap.
+- The 3D never delays the headline or CTA; static poster fallback.
+- Headline follows Automaark's pattern (short declarative phrase, period, separate lines; plain paragraph with search terms; two CTAs; real facts row).
+- Rejected: photoreal scroll-scrubbed video hero (product-brand style, heavy). It becomes a separate demo page later to sell the effect to clients.
+
+## Hero update (24 Dec 2026)
+- Hero look LOCKED: "design 4", the dark Basalt gradient with oxblood light rising from the corner, copy left, 3D layered system right. Content sections stay on Paper. Approved override of the "no glow" rule, limited to the hero, dark bands and footer.
+- Buttons: primary is a solid fill with no border; secondary is a text link with a bottom border only.
+- Removed from the hero: founding year (moves to Studio page) and headquarters. Don't lead with Nigeria in global copy, because it can put some foreign clients off; Nigeria stays on Nigeria-targeted pages, local SEO and legal details.
+- Uzoma wants bold animation and 3D effects; Claude Code builds them within the performance budgets.
+- Rejected for the hero: Mist/Steel/Lime (reads as a generic AI startup), Monestra-style green (new palette, too close to Pantone 2027 aqua), flat Paper hero (kept for content sections).
+
+## Content
+- No projects page (client work isn't Tavnit's to publish); "case studies shared on request".
+- Real testimonials only, with written permission.
+- No fake or mock data anywhere.
+- Clean stock photography, graded to the palette, licences recorded.
+- Anti-slop rules for design and copy (DESIGN.md section 9, CONTENT.md section 4), from Uzoma's reference list.
+
+## Stack and hosting
+- Next.js static export + TypeScript + Tailwind, GSAP + Lenis, React Three Fiber for the hero.
+- No backend, no database. Supabase dropped (not needed; free projects pause when inactive). Leads go by email through Resend.
+- One Cloudflare Worker for `/api/contact` and `/api/geo`.
+- Hosting on Cloudflare, not Vercel: Vercel's free plan forbids commercial use; static export avoids the Next.js-on-Cloudflare adapter, which is not guaranteed on Windows. Confirm Cloudflare plan terms before launch.
+- Domain and DNS on Cloudflare (a `.ng` domain would be bought elsewhere, DNS still on Cloudflare). Subdomains planned: `portfolio.`, `institute.`.
+- Email: Cloudflare Email Routing for receiving; a mailbox provider (Zoho/Google Workspace) for sending as the domain; Resend for site emails.
+
+## Compliance
+- Privacy, Terms, Cookies pages; consent banner with reject as easy as accept; Consent Mode v2; NDPA 2023 + GDPR; CAC details in footer; data deletion route; lawyer review recommended.
+
+## Status of inputs (as of 19 Dec 2026)
+- Logo: designer working on it (direction leaning toward the pattern-T mark).
+- Domain: being bought.
+- CAC registration: to be completed before the project ends.
+- Ads budget: after launch.
+
+## Build setup (26 Dec 2026)
+- Repo lives at `tavnit-site/`, private on GitHub. Docs and CLAUDE.md are committed with the code.
+- Versions: every tool at current stable, pinned exactly. Held back on purpose: TypeScript 5.9 (not 7) and ESLint 9 (not 10), because `eslint-config-next` 16 and typescript-eslint do not support them yet. Revisit when they do. Node 22 (matches the dev machine, supported to April 2027); move to 24 after launch.
+- One Worker config at the repo root (`wrangler.jsonc`): static assets from `out/`, the Worker runs first only for `/api/*`. Replaces the separate `worker/wrangler.toml` in ARCHITECTURE.md; the code still lives in `worker/src`.
+- Security headers live in `public/_headers` (Next static export ignores `headers()`). CSP starts report-only.
+- pnpm 10 blocks install scripts by default, so `pnpm.onlyBuiltDependencies` lists the packages that need them.
+- GitHub Actions: CI, CodeQL, preview (per PR), deploy (main). All actions pinned to commit SHAs, default permissions read-only. Preview and deploy stay off until the repo variable `CLOUDFLARE_ENABLED=true` and the Cloudflare secrets exist.
+- Dependabot weekly for npm and for Actions.
+- Coming-soon page carries only the name; no claims, no contact details until supplied. `robots.txt` blocks all crawling until launch day.
