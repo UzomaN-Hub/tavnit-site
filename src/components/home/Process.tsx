@@ -1,0 +1,51 @@
+import { Button } from '@/components/ui/Button';
+import { Section } from '@/components/layout/Section';
+
+const steps = [
+  {
+    name: 'Define',
+    body: 'We learn the business problem, the constraints and the systems already in place. You receive a written scope that states what will be built and what will not.',
+  },
+  {
+    name: 'Design',
+    body: 'We design the architecture, the data model and the integrations. You receive a system design to review before any build begins.',
+  },
+  {
+    name: 'Build',
+    body: 'We build in short increments, with working software at each stage, so you can see and test progress as it happens.',
+  },
+  {
+    name: 'Run',
+    body: 'We deploy, monitor and support the system after launch, and plan its next stage of growth with you.',
+  },
+];
+
+export function Process() {
+  return (
+    <Section tone="alt" space="md" labelledBy="process-title">
+      <div className="grid gap-12 md:grid-cols-12 md:gap-8">
+        <div className="md:col-span-4">
+          <h2 id="process-title" className="h2">
+            How an engagement runs.
+          </h2>
+          <div className="mt-8">
+            <Button href="/approach/" variant="secondary">
+              Read our approach
+            </Button>
+          </div>
+        </div>
+        <ol className="md:col-span-8">
+          {steps.map((s) => (
+            <li
+              key={s.name}
+              className="grid gap-3 border-t border-ink/25 py-8 first:border-t-0 first:pt-0 md:grid-cols-8 md:gap-8"
+            >
+              <h3 className="h3 md:col-span-2">{s.name}</h3>
+              <p className="max-w-xl md:col-span-6">{s.body}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </Section>
+  );
+}
