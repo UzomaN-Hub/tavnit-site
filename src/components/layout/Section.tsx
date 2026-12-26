@@ -8,11 +8,7 @@ const tones = {
 } as const;
 
 /** Vertical rhythm varies on purpose (DESIGN.md section 3): pick a size per section. */
-const spaces = {
-  sm: 'py-16 md:py-24',
-  md: 'py-20 md:py-32',
-  lg: 'py-24 md:py-40',
-} as const;
+const spaces = { sm: 'sec-sm', md: 'sec', lg: 'sec-lg' } as const;
 
 export function Section({
   tone = 'paper',
@@ -21,6 +17,7 @@ export function Section({
   className = '',
   id,
   labelledBy,
+  grid = false,
 }: {
   tone?: keyof typeof tones;
   space?: keyof typeof spaces;
@@ -28,12 +25,15 @@ export function Section({
   className?: string;
   id?: string;
   labelledBy?: string;
+  /** Faint blueprint grid behind the content. */
+  grid?: boolean;
 }) {
+  const gridCls = grid ? `grid-bg ${tone === 'dark' ? '' : 'on-paper'}` : '';
   return (
     <section
       id={id}
       aria-labelledby={labelledBy}
-      className={`${tones[tone]} ${spaces[space]} ${className}`}
+      className={`${tones[tone]} ${spaces[space]} ${gridCls} ${className}`}
     >
       <Container>{children}</Container>
     </section>
