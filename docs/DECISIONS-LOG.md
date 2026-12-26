@@ -69,3 +69,15 @@ Every locked decision and why. Newest state is what counts. Planning sessions: 1
 - GitHub Actions: CI, CodeQL, preview (per PR), deploy (main). All actions pinned to commit SHAs, default permissions read-only. Preview and deploy stay off until the repo variable `CLOUDFLARE_ENABLED=true` and the Cloudflare secrets exist.
 - Dependabot weekly for npm and for Actions.
 - Coming-soon page carries only the name; no claims, no contact details until supplied. `robots.txt` blocks all crawling until launch day.
+
+## Contact, repo and process updates (26 Dec 2026)
+- Positioning confirmed by Uzoma: the site must read as a large, established firm. Interpreted as: the voice, structure (departments, process, standards) and breadth of capability carry the authority. No invented years, client counts, team sizes or offices, because No fake data still applies.
+- Company-first, not founder-first: no personal profile of Uzoma on the site. The Studio page speaks about the company, its principles and its engineering approach.
+- No founding year and no location in the hero (reconfirmed).
+- Contact: phone and WhatsApp +234 904 522 4918. Email must be on the company domain (domain pending). Reply time: 5 minutes (to be worded carefully, as a response target).
+- Budget ranges: Claude drafts them, Uzoma corrects.
+- SEO geography: target Nigeria-wide, priority Lagos, Abuja, Port Harcourt, then Enugu, Owerri, Uyo, Kano, Ibadan. Nigeria-targeted landing pages are in scope (see SEO-ADS section 3).
+- Articles: 2 to 3 Insights articles at launch, topics proposed by Claude, approved by Uzoma.
+- Repo is public during the build (so tooling works: branch protection, secret scanning, CodeQL). It will be switched to private after launch. Planning docs are therefore public until then; they contain no secrets. Commits use the GitHub no-reply address.
+- Branch protection on `main`: required checks verify, secrets-scan, analyze; no force-push.
+- Private components page is a dev-only route (`page.dev.tsx`), registered only in `next dev` or when `DEV_PAGES=1`. Production builds do not contain the route.
