@@ -22,10 +22,10 @@ const steps = [
 
 export function Process() {
   return (
-    <Section tone="alt" space="md" labelledBy="process-title">
+    <Section space="md" labelledBy="process-title">
       <div className="grid gap-12 md:grid-cols-12 md:gap-8">
         <div className="md:col-span-4">
-          <h2 id="process-title" className="h2">
+          <h2 id="process-title" data-lines className="h2">
             How an engagement runs.
           </h2>
           <div className="mt-8">

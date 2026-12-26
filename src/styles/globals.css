@@ -485,7 +485,7 @@ body {
   margin-inline: auto;
   perspective: 1800px;
   --sep: 40px;
-  animation: assemble 1500ms var(--ease-out) 250ms both;
+  animation: assemble 1500ms var(--ease-out) 250ms backwards;
 }
 @keyframes assemble {
   from {
@@ -511,7 +511,7 @@ body {
 }
 .stack {
   position: absolute;
-  left: 38%;
+  left: 36%;
   top: 56%;
   width: var(--size);
   height: var(--size);
@@ -561,7 +561,9 @@ body {
 }
 .stack-label {
   position: absolute;
-  left: 63%;
+  left: 70%;
+  white-space: nowrap;
+  font-size: 0.6875rem;
   top: calc(56% + (1.5 - var(--i)) * var(--sep) * 0.62 + 4%);
   display: flex;
   align-items: center;
@@ -570,13 +572,23 @@ body {
 }
 .stack-label::before {
   content: '';
-  width: clamp(1.5rem, 4vw, 3.5rem);
+  width: clamp(1rem, 2.4vw, 2.25rem);
   height: 1px;
   background: var(--d-muted);
   opacity: 0.7;
 }
 .stack-label.is-product {
   color: var(--d-accent);
+}
+.draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: draw 1.4s var(--ease-out) backwards;
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
 }
 .scene-draw {
   position: absolute;
@@ -682,6 +694,19 @@ body {
   height: 1px;
   background: var(--line-strong);
   transform-origin: left;
+}
+
+.rule-top::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: var(--line-strong);
+  transform: scaleX(var(--rs, 1));
+  transform-origin: left;
+}
+.on-dark .rule-top::before {
+  background: rgba(242, 241, 238, 0.3);
 }
 
 /* ---------- FAQ ---------- */

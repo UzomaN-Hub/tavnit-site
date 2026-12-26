@@ -21,8 +21,8 @@ const principles = [
 
 export function Principles() {
   return (
-    <Section space="md" labelledBy="principles-title">
-      <h2 id="principles-title" className="h2 max-w-3xl">
+    <Section tone="alt" space="md" labelledBy="principles-title">
+      <h2 id="principles-title" data-lines className="h2 max-w-3xl">
         Working principles.
       </h2>
       <dl className="mt-14 grid gap-x-16 gap-y-10 md:grid-cols-2">

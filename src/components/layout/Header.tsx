@@ -40,7 +40,9 @@ export function Header({ tone = 'light' }: { tone?: 'light' | 'dark' }) {
           : 'bg-transparent text-d-text'
       } ${overDark ? 'on-dark' : ''}`}
     >
-      <Container className={`flex items-center justify-between transition-[height] duration-300 ${scrolled ? 'h-14' : 'h-[4.25rem]'}`}>
+      <Container
+        className={`flex items-center justify-between transition-[height] duration-300 ${scrolled ? 'h-14' : 'h-[4.25rem]'}`}
+      >
         <Logo />
 
         <nav aria-label="Main" className="hidden items-center gap-9 md:flex">

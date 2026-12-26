@@ -4,14 +4,19 @@ import { join } from 'node:path';
 
 // Automated check of CONTENT.md section 4 (copy anti-slop rules) and "no prices".
 // Scans the files that carry visitor-facing copy. Comments are ignored.
-const FILES = [
-  'src/app/page.tsx',
-  'src/app/not-found.tsx',
-  'src/config/capabilities.ts',
-  'src/components/layout/Footer.tsx',
-  'src/components/layout/MobileMenu.tsx',
-  ...readdirSync('src/components/home').map((f) => join('src/components/home', f)),
-].filter((f) => statSync(f).isFile());
+function walk(dir: string): string[] {
+  return readdirSync(dir).flatMap((f) => {
+    const p = join(dir, f);
+    return statSync(p).isDirectory() ? walk(p) : [p];
+  });
+}
+
+const FILES = [...walk('src/components'), ...walk('src/app'), 'src/config/capabilities.ts'].filter(
+  (f) => {
+    const p = f.split('\\').join('/');
+    return /\.tsx?$/.test(p) && !p.endsWith('.dev.tsx') && !p.includes('/dev/');
+  },
+);
 
 const BANNED = new Set([
   'real',
@@ -42,7 +47,13 @@ const EM_DASH = String.fromCharCode(0x2014);
 
 /** Whole words only: "real" is caught, "realm" and "real-time" are not. */
 export function bannedWords(text: string): string[] {
-  const words = text.toLowerCase().match(/[a-z0-9_-]+/g) ?? [];
+  // "Real estate" is an industry name, not the banned filler word.
+  const words =
+    text
+      .toLowerCase()
+      .split('real estate')
+      .join('realestate')
+      .match(/[a-z0-9_-]+/g) ?? [];
   return [...new Set(words.filter((w) => BANNED.has(w)))];
 }
 
