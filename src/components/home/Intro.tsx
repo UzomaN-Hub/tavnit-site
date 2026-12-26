@@ -1,5 +1,6 @@
 import { Picture } from '@/components/ui/Picture';
 import { Section } from '@/components/layout/Section';
+import { Drop } from '@/components/ui/Drop';
 
 export function Intro() {
   return (
@@ -7,9 +8,12 @@ export function Intro() {
       <div className="grid items-center gap-12 md:grid-cols-12 md:gap-8">
         <div className="md:col-span-6">
           <p className="label-mono text-accent">What we do</p>
-          <h2 id="intro-title" data-lines className="h2-xl mt-5">
-            Software that runs the business, built to last.
-          </h2>
+          <Drop
+            as="h2"
+            id="intro-title"
+            className="h2-xl mt-5"
+            text="Software that runs the business, built to last."
+          />
           <p className="lead mt-7 max-w-xl text-muted">
             Most failures in software are decided early, in how the system is shaped. We start with
             the architecture: how data moves, where services meet and what happens when something

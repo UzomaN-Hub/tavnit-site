@@ -1,4 +1,5 @@
 import { Section } from '@/components/layout/Section';
+import { Drop } from '@/components/ui/Drop';
 
 const industries = [
   ['Hospital and healthcare', 'Patient records, scheduling, billing and reporting systems.'],
@@ -17,9 +18,7 @@ export function Industries() {
       <div className="grid gap-10 md:grid-cols-12 md:gap-8">
         <div className="md:col-span-4">
           <p className="label-mono text-accent">Where we work</p>
-          <h2 id="ind-title" data-lines className="h2 mt-5">
-            Industries we can serve.
-          </h2>
+          <Drop as="h2" id="ind-title" className="h2 mt-5" text="Industries we can serve." />
           <p className="mt-5 max-w-sm text-muted">
             Our job is to get the job done, whatever the sector. If your business runs on software,
             we can build or fix it.
@@ -32,9 +31,11 @@ export function Industries() {
               className="group relative grid gap-1 py-5 md:grid-cols-2 md:gap-8 md:py-6"
             >
               <span className="rule absolute inset-x-0 top-0" data-rule />
-              <h3 className="h3 transition-transform duration-500 group-hover:translate-x-2">
-                {name}
-              </h3>
+              <Drop
+                as="h3"
+                className="h3 transition-transform duration-500 group-hover:translate-x-2"
+                text={name}
+              />
               <p className="text-muted">{note}</p>
             </li>
           ))}

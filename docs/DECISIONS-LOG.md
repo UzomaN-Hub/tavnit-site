@@ -114,3 +114,6 @@ Every locked decision and why. Newest state is what counts. Planning sessions: 1
 
 ## 2026-12-26: Cursor dot
 - A small dot follows the pointer tip on mouse and trackpad devices only. Oxblood on light surfaces, paper on dark ones, with a thin outline so it stays visible over photos. It grows over links and buttons. The system cursor stays visible. Touch devices never see it.
+
+## 2026-12-26: Heading animation
+- Every heading (h1, h2 and the smaller section titles) drops in letter by letter, almost together and fast (about 0.5s per letter, 9ms between letters). It is made on the server and animated in CSS, so it plays on load with no script. The Motion layer replays it each time a heading comes back into view. Screen readers receive the plain text. Replaces the earlier hero line slide-up.

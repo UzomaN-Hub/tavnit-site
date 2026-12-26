@@ -1,6 +1,7 @@
 import { Button } from '@/components/ui/Button';
 import { Picture } from '@/components/ui/Picture';
 import { Section } from '@/components/layout/Section';
+import { Drop } from '@/components/ui/Drop';
 
 const points = [
   [
@@ -41,9 +42,12 @@ export function Websites() {
         </div>
         <div className="order-1 md:order-2 md:col-span-5 md:col-start-8">
           <p className="label-mono text-accent">For growing businesses</p>
-          <h2 id="web-title" data-lines className="h2 mt-5">
-            Starting out? Start with a website that works for you.
-          </h2>
+          <Drop
+            as="h2"
+            id="web-title"
+            className="h2 mt-5"
+            text="Starting out? Start with a website that works for you."
+          />
           <p className="lead mt-6 max-w-xl text-muted">
             A small business needs a website that loads fast, shows up in search and brings in
             enquiries. We build these properly, at the scale you are at today.
@@ -51,7 +55,7 @@ export function Websites() {
           <dl className="mt-8">
             {points.map(([t, d]) => (
               <div key={t} className="rule-top relative py-5" data-ruled>
-                <dt className="h3">{t}</dt>
+                <Drop as="dt" className="h3" text={t} />
                 <dd className="mt-1.5 max-w-md text-muted">{d}</dd>
               </div>
             ))}

@@ -1,5 +1,6 @@
 import { Button } from '@/components/ui/Button';
 import { Section } from '@/components/layout/Section';
+import { DropText } from '@/components/ui/Drop';
 import { site, whatsappUrl } from '@/config/site';
 
 export function Remote() {
@@ -8,8 +9,13 @@ export function Remote() {
       <div className="grid gap-12 md:grid-cols-12 md:gap-8">
         <div className="md:col-span-7">
           <p className="label-mono text-d-accent">Reach</p>
-          <h2 id="remote-title" className="h2-xl mt-5">
-            We work <span className="em-word">remotely</span>, with clients anywhere.
+          <h2 id="remote-title" data-drop className="h2-xl drop-run mt-5">
+            <span className="sr-only">We work remotely, with clients anywhere.</span>
+            <DropText text="We work " />
+            <span className="em-word" aria-hidden="true">
+              <DropText text="remotely" offset={8} />
+            </span>
+            <DropText text=", with clients anywhere." offset={16} />
           </h2>
           <p className="lead mt-7 max-w-xl text-d-muted">
             Design, build and support all run over secure online channels, so you never need to

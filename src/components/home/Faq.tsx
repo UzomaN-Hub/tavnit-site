@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Section } from '@/components/layout/Section';
+import { Drop } from '@/components/ui/Drop';
 import { homeFaq } from '@/config/faq';
 
 /** Opens on hover with a mouse, on tap or Enter otherwise. Only one answer is open at a time. */
@@ -11,9 +12,7 @@ export function Faq() {
   return (
     <Section tone="alt" space="md" labelledBy="faq-title" id="faq" className="scroll-mt-14">
       <div className="grid gap-12 md:grid-cols-12 md:gap-8">
-        <h2 id="faq-title" data-lines className="h2 md:col-span-4">
-          Questions, answered.
-        </h2>
+        <Drop as="h2" id="faq-title" className="h2 md:col-span-4" text="Questions, answered." />
         <ul className="md:col-span-8">
           {homeFaq.map((f, i) => {
             const isOpen = open === i;

@@ -1,5 +1,6 @@
 import { Button } from '@/components/ui/Button';
 import { whatsappUrl } from '@/config/site';
+import { DropText } from '@/components/ui/Drop';
 import { HeroStack } from './HeroStack';
 
 const lines = ['We Engineer', 'Software', 'Systems.'];
@@ -19,13 +20,11 @@ export function Hero() {
           >
             Systems architecture and software engineering
           </p>
-          <h1 id="hero-title" className="h1 mt-6">
+          <h1 id="hero-title" data-drop className="h1 drop-run mt-6">
+            <span className="sr-only">We Engineer Software Systems.</span>
             {lines.map((l, i) => (
-              <span key={l}>
-                <span className="reveal-line" style={{ '--i': i } as React.CSSProperties}>
-                  <span>{l}</span>
-                </span>
-                {i < lines.length - 1 ? ' ' : null}
+              <span key={l} className="block">
+                <DropText text={l} offset={lines.slice(0, i).join('').length} />
               </span>
             ))}
           </h1>

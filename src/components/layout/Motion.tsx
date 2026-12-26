@@ -42,48 +42,32 @@ export function Motion() {
       }
 
       const ctx = gsap.context(() => {
-        // Headings: every word drops in together, fast, each time the heading enters view.
-        gsap.utils.toArray<HTMLElement>('[data-lines]').forEach((el) => {
-          const text = el.textContent ?? '';
-          if (!text.trim()) return;
-          const units: Node[] = [];
-          el.childNodes.forEach((n) => {
-            if (n.nodeType === 3) {
-              (n.textContent ?? '')
-                .split(/\s+/)
-                .filter(Boolean)
-                .forEach((w) => units.push(document.createTextNode(w)));
-            } else units.push(n);
-          });
-          el.setAttribute('aria-label', text.replace(/\s+/g, ' ').trim());
-          el.textContent = '';
-          const inners: HTMLElement[] = [];
-          units.forEach((node, i) => {
-            const mask = document.createElement('span');
-            mask.setAttribute('aria-hidden', 'true');
-            mask.style.cssText =
-              'display:inline-block;overflow:hidden;vertical-align:top;padding:.04em 0 .16em;margin:-.04em 0 -.16em';
-            const inner = document.createElement('span');
-            inner.style.display = 'inline-block';
-            inner.append(node);
-            mask.append(inner);
-            el.append(mask);
-            if (i < units.length - 1) el.append(' ');
-            inners.push(inner);
-          });
-          const drop = gsap.fromTo(
-            inners,
-            { yPercent: -125 },
-            { yPercent: 0, duration: 0.6, ease: 'power3.out', paused: true },
-          );
+        // Headings: letters drop in together each time the heading comes into view.
+        // The first play already happened in CSS on load, so skip it for headings visible right now.
+        gsap.utils.toArray<HTMLElement>('[data-drop]').forEach((el) => {
+          const r = el.getBoundingClientRect();
+          let skipFirst = r.top < window.innerHeight * 0.92 && r.bottom > 0;
+          const play = () => {
+            if (skipFirst) {
+              skipFirst = false;
+              return;
+            }
+            el.classList.remove('drop-run');
+            void el.offsetWidth;
+            el.classList.add('drop-run');
+          };
+          const reset = () => {
+            skipFirst = false;
+            el.classList.remove('drop-run');
+          };
           ScrollTrigger.create({
             trigger: el,
             start: 'top 92%',
             end: 'bottom 8%',
-            onEnter: () => drop.restart(),
-            onEnterBack: () => drop.restart(),
-            onLeave: () => drop.pause(0),
-            onLeaveBack: () => drop.pause(0),
+            onEnter: play,
+            onEnterBack: play,
+            onLeave: reset,
+            onLeaveBack: reset,
           });
         });
 

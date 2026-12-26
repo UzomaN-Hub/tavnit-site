@@ -1,6 +1,7 @@
 import { Button } from '@/components/ui/Button';
 import { Picture } from '@/components/ui/Picture';
 import { Section } from '@/components/layout/Section';
+import { Drop } from '@/components/ui/Drop';
 
 const steps = [
   {
@@ -26,9 +27,7 @@ export function Process() {
     <Section space="md" labelledBy="process-title">
       <div className="grid gap-12 md:grid-cols-12 md:gap-8">
         <div className="md:col-span-4">
-          <h2 id="process-title" data-lines className="h2">
-            How an engagement runs.
-          </h2>
+          <Drop as="h2" id="process-title" className="h2" text="How an engagement runs." />
           <div className="mt-8">
             <Button href="/approach/" variant="secondary">
               Read our approach
@@ -53,7 +52,7 @@ export function Process() {
               key={s.name}
               className="grid gap-3 border-t border-ink/25 py-8 first:border-t-0 first:pt-0 md:grid-cols-8 md:gap-8"
             >
-              <h3 className="h3 md:col-span-2">{s.name}</h3>
+              <Drop as="h3" className="h3 md:col-span-2" text={s.name} />
               <p className="max-w-xl md:col-span-6">{s.body}</p>
             </li>
           ))}
