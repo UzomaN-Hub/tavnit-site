@@ -19,3 +19,8 @@ test('home has no axe violations', async ({ page }) => {
     .analyze();
   expect(results.violations).toEqual([]);
 });
+
+test('private component page is not in the production build', async ({ page }) => {
+  const res = await page.goto('/dev/components/');
+  expect(res?.status()).toBe(404);
+});
