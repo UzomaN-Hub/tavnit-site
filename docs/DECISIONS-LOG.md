@@ -90,3 +90,17 @@ Every locked decision and why. Newest state is what counts. Planning sessions: 1
 - Copy rules are enforced by `tests/unit/copy-rules.test.ts` (em dashes, banned words, "not X but Y", prices) on all visitor-facing copy files.
 - Lighthouse now runs with mobile settings and scores the median run, not the best run. SEO is a warning until launch because the site is deliberately noindex and Disallow until then.
 - Found and fixed in testing: the split headline read as "engineersoftwaresystems" to screen readers and crawlers; real spaces now separate the lines.
+
+## 2026-12-26: Blueprint redesign of Home (branch feat/redesign-blueprint)
+- Header is now sticky and always visible (overrides DESIGN.md hide-on-scroll). Transparent over the hero, solid once scrolled.
+- Logo interim lockup: "Tavnit" with small tracked "Technologies" beneath, until the designer's logo arrives.
+- Side margins widened to a fluid ~124px at 1440; section padding tightened; type scale and weights reduced.
+- Hero H1 in Title Case: "We Engineer Software Systems." Websites are mentioned in the hero paragraph and have their own "for growing businesses" section; systems remain the headline.
+- "Industries we can serve" list added (supersedes the earlier decision not to list industries), at Uzoma's request.
+- Remote section added: reply within 5 minutes, 6am to 10pm West Africa Time, overnight messages answered next morning. One italic word ("remotely") is an accepted exception to the no-italics preference; IBM Plex Sans Italic is loaded for it because Bricolage Grotesque has no italic.
+- Button family: rolling-label primary (magnetic), outline with wipe, ink with trailing line, WhatsApp, compact nav button, underline link. No arrows.
+- GSAP, ScrollTrigger and Lenis added (loaded after idle, skipped under reduced motion, Lenis on fine pointers only). Reason: motion bar set by Uzoma's portfolio and Aliquot projects.
+- Marquee (services row, tools row) has a Pause motion button (WCAG 2.2.2). Tools listed come from Uzoma's portfolio and Aliquot repos only.
+- Hero stack is CSS 3D slabs (no WebGL); static under reduced motion.
+- sharp added as a dev dependency for the image pipeline (`pnpm images`); photos self-hosted, licences in docs/image-licences.md.
+- copy-rules test now scans all of src/components and src/app (excluding dev pages); "real estate" is allowed as an industry name.

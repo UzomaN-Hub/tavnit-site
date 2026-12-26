@@ -4,7 +4,7 @@ import AxeBuilder from '@axe-core/playwright';
 test('home renders with one h1', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('h1')).toHaveCount(1);
-  await expect(page.locator('h1')).toContainText('engineer software systems');
+  await expect(page.locator('h1')).toContainText(/engineer software systems/i);
 });
 
 test('unknown route shows 404 content', async ({ page }) => {

@@ -11,6 +11,7 @@ const display = Bricolage_Grotesque({
 const sans = IBM_Plex_Sans({
   subsets: ['latin'],
   weight: ['400', '500', '600'],
+  style: ['normal', 'italic'],
   display: 'swap',
   variable: '--font-plex-sans',
 });
