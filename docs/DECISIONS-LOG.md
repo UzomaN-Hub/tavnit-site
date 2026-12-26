@@ -81,3 +81,12 @@ Every locked decision and why. Newest state is what counts. Planning sessions: 1
 - Repo is public during the build (so tooling works: branch protection, secret scanning, CodeQL). It will be switched to private after launch. Planning docs are therefore public until then; they contain no secrets. Commits use the GitHub no-reply address.
 - Branch protection on `main`: required checks verify, secrets-scan, analyze; no force-push.
 - Private components page is a dev-only route (`page.dev.tsx`), registered only in `next dev` or when `DEV_PAGES=1`. Production builds do not contain the route.
+
+## Phase 2: Home page (26 Dec 2026)
+- Headline "We engineer software systems." follows the Automaark hero pattern: short declarative lines, period, no promise. Search terms live in the hero paragraph and the title and meta description.
+- Hero reveal is pure CSS (mask reveal), not GSAP. Reason: zero JavaScript cost, headline is in the HTML from the first byte, protects mobile Lighthouse. GSAP is added only when an effect needs it.
+- Hero image is an SVG poster of the four-layer stack for now; the 3D scene replaces it in Phase 3.
+- Sections that need facts from Uzoma are not rendered: industries served, markets and working model, testimonials.
+- Copy rules are enforced by `tests/unit/copy-rules.test.ts` (em dashes, banned words, "not X but Y", prices) on all visitor-facing copy files.
+- Lighthouse now runs with mobile settings and scores the median run, not the best run. SEO is a warning until launch because the site is deliberately noindex and Disallow until then.
+- Found and fixed in testing: the split headline read as "engineersoftwaresystems" to screen readers and crawlers; real spaces now separate the lines.
