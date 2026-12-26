@@ -24,15 +24,16 @@ export function Intro() {
           <div className="crop">
             <div className="frame-img aspect-[4/5]" data-clip>
               <Picture
-                name="circuit"
-                width={1600}
-                height={1067}
-                alt="Close view of connectors on a dark circuit board"
-                sizes="(min-width: 768px) 40vw, 90vw"
+                widths={[800, 1300, 2000]}
+                name="systems-cubes"
+                width={2000}
+                height={2000}
+                alt="Rows of dark metal blocks joined by glowing lines, like connected systems"
+                sizes="(min-width: 768px) 700px, 100vw"
               />
             </div>
           </div>
-          <p className="label-mono mt-4 text-subtle">Detail, board level</p>
+          <p className="label-mono mt-4 text-subtle">Connected systems, modelled</p>
         </div>
       </div>
     </Section>

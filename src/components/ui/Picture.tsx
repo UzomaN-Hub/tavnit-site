@@ -7,9 +7,9 @@ type Props = {
   sizes?: string;
   priority?: boolean;
   className?: string;
+  /** Widths made by `pnpm images` for this file (see scripts/optimize-images.mjs). */
+  widths?: readonly number[];
 };
-
-const WIDTHS = [640, 1024, 1600];
 
 /** AVIF with WebP fallback, responsive srcset, explicit size (no layout shift). */
 export function Picture({
@@ -20,14 +20,15 @@ export function Picture({
   sizes = '100vw',
   priority = false,
   className = '',
+  widths = [640, 1024],
 }: Props) {
-  const set = (ext: string) => WIDTHS.map((w) => `/images/${name}-${w}.${ext} ${w}w`).join(', ');
+  const set = (ext: string) => widths.map((w) => `/images/${name}-${w}.${ext} ${w}w`).join(', ');
   return (
     <picture>
       <source type="image/avif" srcSet={set('avif')} sizes={sizes} />
       <source type="image/webp" srcSet={set('webp')} sizes={sizes} />
       <img
-        src={`/images/${name}-1024.webp`}
+        src={`/images/${name}-${widths[Math.floor((widths.length - 1) / 2)]}.webp`}
         alt={alt}
         width={width}
         height={height}
