@@ -1,26 +1,8 @@
 import { Button } from '@/components/ui/Button';
 import { Picture } from '@/components/ui/Picture';
 import { Section } from '@/components/layout/Section';
+import { processSteps as steps } from '@/config/process';
 import { Drop } from '@/components/ui/Drop';
-
-const steps = [
-  {
-    name: 'Define',
-    body: 'We learn the business problem, the constraints and the systems already in place. You receive a written scope that states what will be built and what will not.',
-  },
-  {
-    name: 'Design',
-    body: 'We design the architecture, the data model and the integrations. You receive a system design to review before any build begins.',
-  },
-  {
-    name: 'Build',
-    body: 'We build in short increments, with working software at each stage, so you can see and test progress as it happens.',
-  },
-  {
-    name: 'Run',
-    body: 'We deploy, monitor and support the system after launch, and plan its next stage of growth with you.',
-  },
-];
 
 export function Process() {
   return (
@@ -52,7 +34,7 @@ export function Process() {
               key={s.name}
               className="grid gap-3 border-t border-ink/25 py-8 first:border-t-0 first:pt-0 md:grid-cols-8 md:gap-8"
             >
-              <Drop as="h3" className="h3 md:col-span-2" text={s.name} />
+              <Drop by="word" as="h3" className="h3 md:col-span-2" text={s.name} />
               <p className="max-w-xl md:col-span-6">{s.body}</p>
             </li>
           ))}

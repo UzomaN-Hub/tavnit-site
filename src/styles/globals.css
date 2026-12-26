@@ -516,7 +516,11 @@ summary,
 }
 .drop-char {
   display: inline-block;
-  transform: translateY(-130%);
+}
+@media (scripting: enabled) {
+  .drop-char {
+    transform: translateY(-130%);
+  }
 }
 .drop-run .drop-char {
   animation: drop 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -843,6 +847,22 @@ details[open] .faq-plus-v {
 }
 .spinner {
   animation: spin 0.8s linear infinite;
+}
+
+/* Phones and touch screens: lighter page. Headings show as plain text, the hero stack stays still. */
+@media (max-width: 767px), (hover: none) {
+  .drop-char,
+  .drop-run .drop-char {
+    transform: none !important;
+    animation: none !important;
+  }
+  .stack-float,
+  .slab {
+    animation: none !important;
+  }
+  .hero-fade {
+    animation-duration: 500ms;
+  }
 }
 
 /* Reduced motion: no loops, no smooth scroll, final states only */

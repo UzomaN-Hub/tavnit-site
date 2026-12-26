@@ -55,7 +55,7 @@ export function Websites() {
           <dl className="mt-8">
             {points.map(([t, d]) => (
               <div key={t} className="rule-top relative py-5" data-ruled>
-                <Drop as="dt" className="h3" text={t} />
+                <Drop by="word" as="dt" className="h3" text={t} />
                 <dd className="mt-1.5 max-w-md text-muted">{d}</dd>
               </div>
             ))}

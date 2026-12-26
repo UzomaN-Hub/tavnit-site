@@ -117,3 +117,12 @@ Every locked decision and why. Newest state is what counts. Planning sessions: 1
 
 ## 2026-12-26: Heading animation
 - Every heading (h1, h2 and the smaller section titles) drops in letter by letter, almost together and fast (about 0.5s per letter, 9ms between letters). It is made on the server and animated in CSS, so it plays on load with no script. The Motion layer replays it each time a heading comes back into view. Screen readers receive the plain text. Replaces the earlier hero line slide-up.
+
+## 2026-12-27: Phase 4, inner pages
+- Pages added: Capabilities index, six capability pages (one template, content in `src/config/capabilities.ts`), Approach and Studio. Capability pages are also the ad landing pages: each has a search-led title and description, a plain-language intro, who it is for, what we deliver, how the work runs, a short FAQ, related capabilities and a closing call to action. On phones a sticky bar offers "Start a project" and WhatsApp after the first screen.
+- Studio is company-first, as agreed: no founder biography, no founding year, no location, no CAC details until supplied. It explains what the name means (Hebrew for pattern or blueprint), the working principles and the remote working model.
+- Phones and touch screens get a lighter page: no heading drops, no parallax, no automatic stack spin, and the hero stack stays still. Reason: the Lighthouse mobile run is the performance gate, and phones are where effects cost most.
+- Letters drop on the hero headline and section titles; smaller titles drop by whole word to keep the page light.
+- Logo link takes its accessible name from its visible text ("Tavnit Technologies, home"), fixing the "label in name" accessibility rule.
+- **To confirm with Uzoma:** (1) the statement that code and IP ownership is set out in the written agreement before work begins; (2) the update rhythm wording on the Approach page; (3) that "Cloudflare, Vercel and Render" may be named as providers we use.
+- **Deferred:** BreadcrumbList and Service structured data need the final domain, so they are added in Phase 7 with the rest of the SEO work. Visible breadcrumbs are in place.

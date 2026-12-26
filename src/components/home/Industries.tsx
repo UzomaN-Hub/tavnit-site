@@ -32,6 +32,7 @@ export function Industries() {
             >
               <span className="rule absolute inset-x-0 top-0" data-rule />
               <Drop
+                by="word"
                 as="h3"
                 className="h3 transition-transform duration-500 group-hover:translate-x-2"
                 text={name}

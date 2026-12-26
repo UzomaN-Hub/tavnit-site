@@ -120,6 +120,21 @@ Every locked decision and why. Newest state is what counts. Planning sessions: 1
 - `pnpm images` builds into a temporary folder and swaps it in, so a running site never loses images mid-build.
 - `marked` added as a dev dependency (about 40KB, build-time only) for `pnpm docs:pdf`, which produces the decisions and learning guide as Markdown and PDF.
 
+## 2026-12-26: Cursor dot
+- A small dot follows the pointer tip on mouse and trackpad devices only. Oxblood on light surfaces, paper on dark ones, with a thin outline so it stays visible over photos. It grows over links and buttons. The system cursor stays visible. Touch devices never see it.
+
+## 2026-12-26: Heading animation
+- Every heading (h1, h2 and the smaller section titles) drops in letter by letter, almost together and fast (about 0.5s per letter, 9ms between letters). It is made on the server and animated in CSS, so it plays on load with no script. The Motion layer replays it each time a heading comes back into view. Screen readers receive the plain text. Replaces the earlier hero line slide-up.
+
+## 2026-12-27: Phase 4, inner pages
+- Pages added: Capabilities index, six capability pages (one template, content in `src/config/capabilities.ts`), Approach and Studio. Capability pages are also the ad landing pages: each has a search-led title and description, a plain-language intro, who it is for, what we deliver, how the work runs, a short FAQ, related capabilities and a closing call to action. On phones a sticky bar offers "Start a project" and WhatsApp after the first screen.
+- Studio is company-first, as agreed: no founder biography, no founding year, no location, no CAC details until supplied. It explains what the name means (Hebrew for pattern or blueprint), the working principles and the remote working model.
+- Phones and touch screens get a lighter page: no heading drops, no parallax, no automatic stack spin, and the hero stack stays still. Reason: the Lighthouse mobile run is the performance gate, and phones are where effects cost most.
+- Letters drop on the hero headline and section titles; smaller titles drop by whole word to keep the page light.
+- Logo link takes its accessible name from its visible text ("Tavnit Technologies, home"), fixing the "label in name" accessibility rule.
+- **To confirm with Uzoma:** (1) the statement that code and IP ownership is set out in the written agreement before work begins; (2) the update rhythm wording on the Approach page; (3) that "Cloudflare, Vercel and Render" may be named as providers we use.
+- **Deferred:** BreadcrumbList and Service structured data need the final domain, so they are added in Phase 7 with the rest of the SEO work. Visible breadcrumbs are in place.
+
 
 
 ---
@@ -189,6 +204,7 @@ Rotate it at the provider first, update the stored copy, redeploy, then review l
 ## Motion, images and SEO: what we built and why
 
 ## Motion
+
 - **GSAP, ScrollTrigger and Lenis** are loaded only after the visitor first interacts (or after 9 seconds). The hero animates in plain CSS, so the first paint never waits for JavaScript. This keeps Lighthouse performance high.
 - Everything is skipped when the visitor has "reduce motion" switched on. Smooth scrolling (Lenis) runs only with a mouse or trackpad.
 - Only `transform`, `opacity` and `clip-path` are animated. These run on the graphics card and do not slow the page.
@@ -197,17 +213,20 @@ Rotate it at the provider first, update the stored copy, redeploy, then review l
 - **The marquee** has a "Pause motion" button (WCAG 2.2.2: moving content must be pausable).
 
 ## Images
+
 - Photos come from Unsplash and are listed with photographer and photo id in `docs/image-licences.md`.
 - Originals live in `assets/images-src/`. Run `pnpm images` to make the website versions in `public/images/`.
 - Each photo is exported as **AVIF** (smallest, served first) and **WebP** (fallback), in two or three widths, so a phone downloads a small file and a large screen a sharp one. Quality is set high on purpose.
 - The script builds into a temporary folder and swaps it in, so a running site never loses images mid-build.
 
 ## SEO rules for images
+
 - Every image has meaningful `alt` text, an explicit width and height (no layout shift), and lazy loading below the fold.
 - File names describe the content. Google indexes AVIF and WebP.
 - Photos stay below the first screen so the largest paint on mobile is text, which is fastest.
 
 ## How to regenerate the PDF
+
 Run `pnpm docs:pdf`. It rebuilds `docs/tavnit-decisions-and-learning.md` and `docs/tavnit-decisions-and-learning.pdf` from the learning notes and the decisions log.
 
 

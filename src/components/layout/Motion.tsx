@@ -14,6 +14,8 @@ export function Motion() {
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    // Phones and touch screens get a lighter page: no heading drops, parallax or automatic spin.
+    const lite = window.matchMedia('(max-width: 767px), (hover: none)').matches;
     let dispose = () => {};
     let dead = false;
 
@@ -43,33 +45,37 @@ export function Motion() {
 
       const ctx = gsap.context(() => {
         // Headings: letters drop in together each time the heading comes into view.
-        // The first play already happened in CSS on load, so skip it for headings visible right now.
-        gsap.utils.toArray<HTMLElement>('[data-drop]').forEach((el) => {
-          const r = el.getBoundingClientRect();
-          let skipFirst = r.top < window.innerHeight * 0.92 && r.bottom > 0;
-          const play = () => {
-            if (skipFirst) {
+        // The hero headline already played in CSS on load, so its first play is skipped.
+        if (!lite)
+          gsap.utils.toArray<HTMLElement>('[data-drop]').forEach((el) => {
+            const r = el.getBoundingClientRect();
+            let skipFirst =
+              el.classList.contains('drop-run') &&
+              r.top < window.innerHeight * 0.92 &&
+              r.bottom > 0;
+            const play = () => {
+              if (skipFirst) {
+                skipFirst = false;
+                return;
+              }
+              el.classList.remove('drop-run');
+              void el.offsetWidth;
+              el.classList.add('drop-run');
+            };
+            const reset = () => {
               skipFirst = false;
-              return;
-            }
-            el.classList.remove('drop-run');
-            void el.offsetWidth;
-            el.classList.add('drop-run');
-          };
-          const reset = () => {
-            skipFirst = false;
-            el.classList.remove('drop-run');
-          };
-          ScrollTrigger.create({
-            trigger: el,
-            start: 'top 92%',
-            end: 'bottom 8%',
-            onEnter: play,
-            onEnterBack: play,
-            onLeave: reset,
-            onLeaveBack: reset,
+              el.classList.remove('drop-run');
+            };
+            ScrollTrigger.create({
+              trigger: el,
+              start: 'top 92%',
+              end: 'bottom 8%',
+              onEnter: play,
+              onEnterBack: play,
+              onLeave: reset,
+              onLeaveBack: reset,
+            });
           });
-        });
 
         // Rules draw themselves.
         gsap.utils.toArray<HTMLElement>('[data-rule]').forEach((el) => {
@@ -107,7 +113,7 @@ export function Motion() {
             },
           );
           const img = el.querySelector('img');
-          if (img) {
+          if (img && fine && !lite) {
             gsap.fromTo(
               img,
               { yPercent: -4, scale: 1.08 },
@@ -205,11 +211,13 @@ export function Motion() {
               gsap.to(scene, { '--sep': restSep(), duration: 1, ease: 'expo.inOut' });
             });
         };
-        const every = gsap.delayedCall(9, function tick() {
-          if (!document.hidden) spin();
-          every.restart(true);
-        });
-        cleanups.push(() => every.kill());
+        if (fine && !lite) {
+          const every = gsap.delayedCall(9, function tick() {
+            if (!document.hidden) spin();
+            every.restart(true);
+          });
+          cleanups.push(() => every.kill());
+        }
         if (fine) {
           const onMove = (e: PointerEvent) => {
             const r = hero.getBoundingClientRect();

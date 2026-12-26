@@ -27,6 +27,7 @@ export function Capabilities() {
               className="group grid gap-4 py-6 md:grid-cols-12 md:gap-8 md:py-8"
             >
               <Drop
+                by="word"
                 as="h3"
                 className="h3 md:col-span-6 group-hover:underline group-hover:decoration-accent group-hover:decoration-[1.5px] group-hover:underline-offset-8"
                 text={c.title}

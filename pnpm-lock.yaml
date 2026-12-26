@@ -55,7 +55,7 @@ importers:
         specifier: 16.5.3
         version: 16.5.3(@typescript-eslint/parser@8.77.0(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3)
       marked:
-        specifier: ^18.4.4
+        specifier: 18.4.4
         version: 18.4.4
       prettier:
         specifier: 3.10.3
