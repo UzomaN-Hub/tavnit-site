@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect, useRef } from 'react';
 import { navLinks } from '@/config/nav';
 import { Button } from '@/components/ui/Button';
+import { Logo } from './Logo';
 import { CloseIcon } from '@/components/ui/icons';
 
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -66,7 +67,7 @@ export function MobileMenu({
       className="on-dark fixed inset-0 z-50 flex flex-col bg-ink px-6 pb-8 pt-4 text-d-text"
     >
       <div className="flex min-h-14 items-center justify-between">
-        <span className="font-display text-xl font-bold tracking-tight">Tavnit</span>
+        <Logo />
         <button
           type="button"
           onClick={onClose}
@@ -83,7 +84,7 @@ export function MobileMenu({
             href={l.href}
             onClick={onClose}
             aria-current={currentPath.startsWith(l.href) ? 'page' : undefined}
-            className="font-display text-4xl font-bold tracking-tight py-2 aria-[current=page]:underline aria-[current=page]:decoration-d-accent aria-[current=page]:decoration-[2px] aria-[current=page]:underline-offset-8"
+            className="font-display text-3xl font-semibold tracking-tight py-2 aria-[current=page]:underline aria-[current=page]:decoration-d-accent aria-[current=page]:decoration-[2px] aria-[current=page]:underline-offset-8"
           >
             {l.label}
           </Link>
