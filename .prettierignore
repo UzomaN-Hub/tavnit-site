@@ -1,0 +1,5 @@
+out
+.next
+pnpm-lock.yaml
+docs/*.md
+CLAUDE.md
