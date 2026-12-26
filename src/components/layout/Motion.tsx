@@ -126,10 +126,10 @@ export function Motion() {
           if (img) {
             gsap.fromTo(
               img,
-              { yPercent: -7, scale: 1.16 },
+              { yPercent: -4, scale: 1.08 },
               {
-                yPercent: 7,
-                scale: 1.16,
+                yPercent: 4,
+                scale: 1.08,
                 ease: 'none',
                 scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true },
               },

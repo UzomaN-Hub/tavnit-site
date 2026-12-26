@@ -104,3 +104,10 @@ Every locked decision and why. Newest state is what counts. Planning sessions: 1
 - Hero stack is CSS 3D slabs (no WebGL); static under reduced motion.
 - sharp added as a dev dependency for the image pipeline (`pnpm images`); photos self-hosted, licences in docs/image-licences.md.
 - copy-rules test now scans all of src/components and src/app (excluding dev pages); "real estate" is allowed as an industry name.
+
+## 2026-12-26: Photos and image format
+- Four photos on Home, chosen by Uzoma from Unsplash: connected blocks (What we do), salon till (growing businesses), meeting room (how an engagement runs), dual-monitor code setup (full-width band). A fifth (phone call) is spare.
+- Format: AVIF first, WebP fallback, in two or three widths per photo. Quality is set high (AVIF 70, WebP 86) because image clarity matters more than the last few kilobytes; each visitor still downloads one file of roughly 80 to 300KB per photo.
+- `sizes` attributes state the true display size including crop and parallax zoom, so browsers pick a sharp file on high-density screens. Parallax zoom reduced from 1.16 to 1.08.
+- `pnpm images` builds into a temporary folder and swaps it in, so a running site never loses images mid-build.
+- `marked` added as a dev dependency (about 40KB, build-time only) for `pnpm docs:pdf`, which produces the decisions and learning guide as Markdown and PDF.

@@ -34,14 +34,15 @@ export function Process() {
               Read our approach
             </Button>
           </div>
-          <div className="crop mt-12 hidden md:block">
-            <div className="frame-img aspect-[4/5]" data-clip>
+          <div className="crop mt-12">
+            <div className="frame-img aspect-[4/3]" data-clip>
               <Picture
-                name="code-web"
+                widths={[640, 1000, 1500]}
+                name="meeting"
                 width={1600}
                 height={1067}
-                alt="Lines of source code on a screen"
-                sizes="30vw"
+                alt="A project briefing around a meeting table with laptops open"
+                sizes="(min-width: 768px) 520px, 100vw"
               />
             </div>
           </div>

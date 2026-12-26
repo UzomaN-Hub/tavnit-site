@@ -28,12 +28,13 @@ export function Websites() {
               data-clip
             >
               <Picture
-                name="code-warm"
+                widths={[900, 1500, 2200]}
+                name="salon-pos"
                 width={1600}
                 height={1067}
-                alt="A code editor open on a monitor in a dim room"
-                sizes="(min-width: 768px) 50vw, 90vw"
-                className="h-full w-full"
+                alt="A salon owner taking a card payment from a customer on a tablet till"
+                sizes="(min-width: 768px) 1400px, 100vw"
+                className="h-full w-full object-[62%_50%]"
               />
             </div>
           </div>
