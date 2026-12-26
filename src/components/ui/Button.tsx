@@ -1,110 +1,94 @@
 import Link from 'next/link';
-import type { ButtonHTMLAttributes, ReactNode } from 'react';
+import type { ButtonHTMLAttributes } from 'react';
+
+export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ink' | 'whatsapp' | 'nav';
 
 type Common = {
-  variant?: 'primary' | 'secondary';
+  variant?: ButtonVariant;
   /** 'dark' for use on Basalt bands and the hero. */
   tone?: 'light' | 'dark';
   loading?: boolean;
   /** When set the control is disabled and the reason is shown and announced. */
   disabledReason?: string;
-  children: ReactNode;
+  /** Plain text: it is rendered twice for the rolling hover effect. */
+  children: string;
   className?: string;
 };
 
-type ButtonProps = Common &
-  Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> & { href?: undefined };
-type LinkProps = Common & { href: string; onClick?: () => void };
+type AsButton = Common & Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children' | 'className'> & { href?: undefined };
+type AsLink = Common & { href: string; onClick?: () => void };
 
-const base =
-  'relative inline-flex items-center justify-center font-medium transition-colors duration-200 select-none';
+const variantClass: Record<ButtonVariant, string> = {
+  primary: 'btn btn-primary',
+  secondary: 'link',
+  outline: 'btn btn-outline',
+  ink: 'btn btn-ink',
+  whatsapp: 'btn btn-whatsapp',
+  nav: 'btn btn-nav',
+};
 
-function classes(variant: 'primary' | 'secondary', tone: 'light' | 'dark', blocked: boolean) {
-  if (variant === 'primary') {
-    const ok =
-      tone === 'dark'
-        ? 'bg-d-accent text-ink hover:bg-d-accent-hover active:bg-d-accent-hover active:translate-y-px'
-        : 'bg-accent text-on-accent hover:bg-accent-hover active:bg-accent-hover active:translate-y-px';
-    const off =
-      tone === 'dark'
-        ? 'bg-ink text-d-muted cursor-not-allowed ring-1 ring-d-muted/40'
-        : 'bg-surface-alt text-muted cursor-not-allowed';
-    return `${base} min-h-12 rounded-[6px] px-6 ${blocked ? off : ok}`;
-  }
-  const text = tone === 'dark' ? 'text-d-text' : 'text-ink';
-  return `${base} min-h-11 px-0.5 ${text} underline decoration-[1.5px] underline-offset-4 ${
-    blocked
-      ? 'cursor-not-allowed opacity-60'
-      : 'hover:decoration-[3px] hover:underline-offset-[5px] active:opacity-80'
-  }`;
+function WhatsAppGlyph() {
+  return (
+    <svg className="glyph" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.26-1.38A9.9 9.9 0 1 0 12.04 2Zm0 1.8a8.1 8.1 0 1 1-4.13 15.06l-.3-.17-3.12.82.83-3.04-.2-.31A8.1 8.1 0 0 1 12.04 3.8Zm-3.2 3.9c-.16 0-.42.06-.64.3-.22.25-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.66 2.64 4.1 3.6 2.02.8 2.43.64 2.87.6.44-.04 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28-.24-.12-1.42-.7-1.64-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.42-1.34-1.66-.14-.24-.02-.37.1-.49.1-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.46-.4-.4-.54-.4Z" />
+    </svg>
+  );
+}
+
+function Label({ children, variant }: { children: string; variant: ButtonVariant }) {
+  if (variant === 'secondary') return <>{children}</>;
+  return (
+    <>
+      {variant === 'whatsapp' ? <WhatsAppGlyph /> : null}
+      <span className="btn-clip">
+        <span className="roll" data-label={children}>
+          {children}
+        </span>
+      </span>
+      {variant === 'ink' ? <span className="bar" aria-hidden="true" /> : null}
+    </>
+  );
 }
 
 function Spinner() {
   return (
     <svg className="spinner h-4 w-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
       <circle cx="10" cy="10" r="7.5" stroke="currentColor" strokeOpacity="0.3" strokeWidth="2.5" />
-      <path
-        d="M17.5 10a7.5 7.5 0 0 0-7.5-7.5"
-        stroke="currentColor"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-      />
+      <path d="M17.5 10a7.5 7.5 0 0 0-7.5-7.5" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
     </svg>
   );
 }
 
-/** The label is always rendered (invisible while loading) so the width never changes. */
-function Content({ loading, children }: { loading?: boolean; children: ReactNode }) {
-  return (
-    <span className="grid place-items-center">
-      <span className={`col-start-1 row-start-1 ${loading ? 'invisible' : ''}`}>{children}</span>
-      {loading ? (
-        <span className="col-start-1 row-start-1 inline-flex items-center gap-2">
-          <Spinner />
-          <span className="sr-only">Loading</span>
-        </span>
-      ) : null}
-    </span>
-  );
-}
-
-export function Button(props: ButtonProps | LinkProps) {
-  const {
-    variant = 'primary',
-    tone = 'light',
-    loading = false,
-    disabledReason,
-    className = '',
-    children,
-  } = props;
+export function Button(props: AsButton | AsLink) {
+  const { variant = 'primary', tone = 'light', loading = false, disabledReason, className = '', children } = props;
   const blocked = Boolean(disabledReason) || loading;
-  const cls = `${classes(variant, tone, Boolean(disabledReason))} ${loading ? 'cursor-progress' : ''} ${className}`;
-  const reasonId = disabledReason ? `${Math.abs(hash(disabledReason))}-reason` : undefined;
+  const cls = [variantClass[variant], tone === 'dark' ? 'on-dark-btn' : '', className].join(' ').trim();
+  const magnetic = variant === 'primary' || variant === 'ink' ? { 'data-magnetic': '' } : {};
 
-  if ('href' in props && props.href !== undefined) {
-    return (
-      <Link href={props.href} className={cls} onClick={props.onClick}>
-        <Content>{children}</Content>
+  if (props.href !== undefined) {
+    const external = /^(https?:|tel:|mailto:)/.test(props.href);
+    const content = <Label variant={variant}>{children}</Label>;
+    return external ? (
+      <a href={props.href} className={cls} target={props.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" {...magnetic}>
+        {content}
+      </a>
+    ) : (
+      <Link href={props.href} className={cls} onClick={props.onClick} {...magnetic}>
+        {content}
       </Link>
     );
   }
 
-  const { onClick, type = 'button', ...rest } = props as ButtonProps;
-  const {
-    variant: _v,
-    tone: _t,
-    loading: _l,
-    disabledReason: _d,
-    className: _c,
-    children: _ch,
-    ...native
-  } = rest as Record<string, unknown>;
-  void [_v, _t, _l, _d, _c, _ch];
+  const { onClick, type = 'button', ...rest } = props;
+  const native = { ...rest } as Record<string, unknown>;
+  for (const k of ['variant', 'tone', 'loading', 'disabledReason', 'className', 'children']) delete native[k];
+  const reasonId = disabledReason ? `reason-${children.replace(/ /g, '-').toLowerCase()}` : undefined;
 
   return (
     <>
       <button
         {...(native as ButtonHTMLAttributes<HTMLButtonElement>)}
+        {...magnetic}
         type={type}
         className={cls}
         aria-disabled={blocked || undefined}
@@ -118,22 +102,20 @@ export function Button(props: ButtonProps | LinkProps) {
           onClick?.(e);
         }}
       >
-        <Content loading={loading}>{children}</Content>
+        {loading ? (
+          <span className="inline-flex items-center gap-2">
+            <Spinner />
+            <span>{children}</span>
+          </span>
+        ) : (
+          <Label variant={variant}>{children}</Label>
+        )}
       </button>
       {disabledReason ? (
-        <span
-          id={reasonId}
-          className={`mt-2 block text-sm ${tone === 'dark' ? 'text-d-muted' : 'text-muted'}`}
-        >
+        <span id={reasonId} className={`mt-2 block text-sm ${tone === 'dark' ? 'text-d-muted' : 'text-muted'}`}>
           {disabledReason}
         </span>
       ) : null}
     </>
   );
-}
-
-function hash(s: string) {
-  let h = 0;
-  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
-  return h;
 }

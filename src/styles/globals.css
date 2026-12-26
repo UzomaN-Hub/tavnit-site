@@ -22,6 +22,12 @@
   --d-error: #f0705a;
   --d-success: #5fc48a;
   --d-warning: #e6b04a;
+
+  /* Layout: generous, fluid side margins (about 124px at 1440 wide) */
+  --pad: clamp(1.25rem, 8.6vw, 7.75rem);
+  --maxw: 1320px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-roll: cubic-bezier(0.7, 0, 0.2, 1);
 }
 
 @theme inline {
@@ -60,7 +66,8 @@ html {
 }
 body {
   line-height: 1.65;
-  font-size: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
+  font-size: 1rem;
+  font-weight: 400;
 }
 
 /* Focus: 2px accent outline, 2px offset. Lighter accent on dark surfaces. */
@@ -72,35 +79,73 @@ body {
   outline-color: var(--d-accent);
 }
 
-/* Type scale (DESIGN.md section 2) */
+/* ---------- Layout ---------- */
+.wrap {
+  width: min(100% - 2 * var(--pad), var(--maxw));
+  margin-inline: auto;
+}
+.sec-sm {
+  padding-block: clamp(3rem, 2.4rem + 3vw, 5rem);
+}
+.sec {
+  padding-block: clamp(4rem, 3rem + 4.5vw, 7rem);
+}
+.sec-lg {
+  padding-block: clamp(5rem, 3.5rem + 6vw, 9rem);
+}
+
+/* ---------- Type scale (DESIGN.md section 2, tuned) ---------- */
 .h1 {
   font-family: var(--font-display);
-  font-weight: 750;
-  font-size: clamp(2.75rem, 1.6rem + 5vw, 6rem);
-  line-height: 0.97;
+  font-weight: 700;
+  font-size: clamp(2.5rem, 1.35rem + 4.1vw, 5rem);
+  line-height: 1;
   letter-spacing: -0.03em;
 }
 .h2 {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(1.875rem, 1.3rem + 2.4vw, 3.25rem);
-  line-height: 1.05;
+  font-weight: 600;
+  font-size: clamp(1.75rem, 1.25rem + 1.6vw, 2.75rem);
+  line-height: 1.1;
   letter-spacing: -0.02em;
+}
+.h2-xl {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.125rem, 1.4rem + 2.6vw, 3.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
 }
 .h3 {
   font-family: var(--font-display);
-  font-weight: 650;
-  font-size: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);
-  line-height: 1.15;
+  font-weight: 600;
+  font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.4rem);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
 }
 .lead {
-  font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem);
-  line-height: 1.5;
+  font-size: clamp(1rem, 0.96rem + 0.25vw, 1.1875rem);
+  line-height: 1.6;
 }
 .label-mono {
   font-family: var(--font-mono);
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
+  font-weight: 500;
   line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+/* One emphasised word in a headline: a true italic (Plex Sans), larger, in the accent. */
+.em-word {
+  font-family: var(--font-sans);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.16em;
+  letter-spacing: -0.01em;
+  color: var(--accent);
+}
+.on-dark .em-word {
+  color: var(--d-accent);
 }
 
 .skip-link {
@@ -117,6 +162,562 @@ body {
   top: 1rem;
 }
 
+/* ---------- Buttons: a family, not one shape ---------- */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 3rem;
+  padding-inline: 1.375rem;
+  border-radius: 6px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    background-color 0.3s,
+    color 0.3s,
+    border-color 0.3s;
+  will-change: transform;
+}
+.btn:active:not([aria-disabled='true']) {
+  transform: translateY(1px);
+}
+/* Rolling label: the text slides up and an identical label rolls in from below. */
+.btn-clip {
+  position: relative;
+  display: block;
+  height: 3rem;
+  overflow: hidden;
+}
+.roll {
+  display: block;
+  line-height: 3rem;
+  transition: transform 0.45s var(--ease-roll);
+}
+.roll::after {
+  content: attr(data-label);
+  position: absolute;
+  left: 0;
+  top: 100%;
+  line-height: 3rem;
+}
+.btn:hover:not([aria-disabled='true']) .roll,
+.btn:focus-visible:not([aria-disabled='true']) .roll {
+  transform: translateY(-100%);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.btn-primary:hover:not([aria-disabled='true']) {
+  background: var(--accent-hover);
+}
+.btn-primary.on-dark-btn {
+  background: var(--d-accent);
+  color: var(--ink);
+}
+.btn-primary.on-dark-btn:hover:not([aria-disabled='true']) {
+  background: var(--d-accent-hover);
+}
+
+/* Outline with a colour wipe from the left */
+.btn-outline {
+  border: 1px solid currentColor;
+  color: var(--ink);
+}
+.btn-outline::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s var(--ease-roll);
+}
+.btn-outline:hover:not([aria-disabled='true']) {
+  color: var(--d-text);
+}
+.btn-outline:hover:not([aria-disabled='true'])::before {
+  transform: scaleX(1);
+}
+.btn-outline.on-dark-btn {
+  color: var(--d-text);
+}
+.btn-outline.on-dark-btn::before {
+  background: var(--d-text);
+}
+.btn-outline.on-dark-btn:hover:not([aria-disabled='true']) {
+  color: var(--ink);
+}
+
+/* Large solid ink with a trailing line that extends on hover (no arrow) */
+.btn-ink {
+  height: 3.5rem;
+  padding-inline: 1.75rem 1.5rem;
+  gap: 0.875rem;
+  background: var(--ink);
+  color: var(--d-text);
+  font-size: 1rem;
+}
+.btn-ink .btn-clip,
+.btn-ink .roll,
+.btn-ink .roll::after {
+  height: 3.5rem;
+  line-height: 3.5rem;
+}
+.btn-ink::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--accent);
+  transform: translateY(101%);
+  transition: transform 0.45s var(--ease-roll);
+}
+.btn-ink:hover:not([aria-disabled='true'])::before {
+  transform: none;
+}
+.btn-ink .bar {
+  width: 1.125rem;
+  height: 1.5px;
+  background: currentColor;
+  transition: width 0.4s var(--ease-roll);
+}
+.btn-ink:hover:not([aria-disabled='true']) .bar {
+  width: 1.75rem;
+}
+
+/* WhatsApp: surface with the green glyph (success token) */
+.btn-whatsapp {
+  gap: 0.625rem;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  padding-inline: 1rem 1.25rem;
+}
+.btn-whatsapp .glyph {
+  color: var(--success);
+  flex: none;
+}
+.btn-whatsapp:hover:not([aria-disabled='true']) {
+  border-color: var(--ink);
+}
+.btn-whatsapp.on-dark-btn {
+  background: transparent;
+  color: var(--d-text);
+  border-color: rgba(242, 241, 238, 0.4);
+}
+.btn-whatsapp.on-dark-btn .glyph {
+  color: var(--d-success);
+}
+.btn-whatsapp.on-dark-btn:hover:not([aria-disabled='true']) {
+  border-color: var(--d-text);
+}
+
+/* Compact header button */
+.btn-nav {
+  height: 2.25rem;
+  padding-inline: 0.875rem;
+  font-size: 0.8125rem;
+  border: 1px solid currentColor;
+}
+.btn-nav .btn-clip,
+.btn-nav .roll,
+.btn-nav .roll::after {
+  height: 2.25rem;
+  line-height: 2.25rem;
+}
+.btn-nav::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: currentColor;
+  transform: translateY(101%);
+  transition: transform 0.35s var(--ease-roll);
+}
+.btn-nav:hover::before {
+  transform: none;
+}
+
+/* Text link with a sweeping underline */
+.link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 calc(50% + 0.85rem);
+  background-size: 100% 1.5px;
+  transition: background-size 0.4s var(--ease-roll);
+}
+.link:hover {
+  background-size: 0% 1.5px;
+  background-position: 100% calc(50% + 0.85rem);
+}
+
+.btn[aria-disabled='true'] {
+  cursor: not-allowed;
+}
+.btn-primary[aria-disabled='true'] {
+  background: var(--surface-alt);
+  color: var(--muted);
+}
+
+/* ---------- Header ---------- */
+.nav-link {
+  position: relative;
+  padding-block: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s var(--ease-roll);
+}
+.on-dark .nav-link::after {
+  background: var(--d-accent);
+}
+.nav-link:hover::after,
+.nav-link[aria-current='page']::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* ---------- Hero ---------- */
+.hero-bg {
+  position: relative;
+  background-color: #151517;
+  background-image:
+    radial-gradient(60% 75% at 100% 100%, rgba(138, 28, 44, 0.95) 0%, rgba(138, 28, 44, 0) 70%),
+    radial-gradient(35% 50% at 100% 62%, rgba(217, 106, 122, 0.16) 0%, rgba(217, 106, 122, 0) 75%),
+    radial-gradient(65% 65% at 0% 0%, #26262b 0%, rgba(38, 38, 43, 0) 70%),
+    linear-gradient(#0f0f11, #0f0f11);
+}
+/* Blueprint grid: faint drafting lines that fade toward the edges */
+.grid-bg {
+  position: relative;
+}
+.grid-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--grid-line, rgba(242, 241, 238, 0.06)) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line, rgba(242, 241, 238, 0.06)) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(75% 85% at 50% 40%, #000 20%, transparent 85%);
+  mask-image: radial-gradient(75% 85% at 50% 40%, #000 20%, transparent 85%);
+}
+.grid-bg.on-paper {
+  --grid-line: rgba(34, 34, 38, 0.07);
+}
+.grid-bg > * {
+  position: relative;
+}
+
+/* Headline line reveal. Text is in the DOM and readable without animation support. */
+.reveal-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.reveal-line > span {
+  display: block;
+  animation: line-up 800ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 100ms + 80ms);
+}
+@keyframes line-up {
+  from {
+    transform: translateY(108%);
+  }
+  to {
+    transform: none;
+  }
+}
+.hero-fade {
+  animation: hero-in 900ms var(--ease-out) both;
+  animation-delay: calc(var(--d, 0) * 1ms + 450ms);
+}
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Layered system (CSS 3D, no WebGL) ---------- */
+@property --sep {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 40px;
+}
+.scene {
+  --size: clamp(11rem, 25vw, 20.5rem);
+  --t: calc(var(--size) * 0.085);
+  position: relative;
+  width: 100%;
+  max-width: 36rem;
+  aspect-ratio: 1 / 0.92;
+  margin-inline: auto;
+  perspective: 1800px;
+  --sep: 40px;
+  animation: assemble 1500ms var(--ease-out) 250ms both;
+}
+@keyframes assemble {
+  from {
+    --sep: 0px;
+  }
+  to {
+    --sep: 40px;
+  }
+}
+.stack-float {
+  position: absolute;
+  inset: 0;
+  animation: bob 9s ease-in-out infinite;
+}
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+.stack {
+  position: absolute;
+  left: 38%;
+  top: 56%;
+  width: var(--size);
+  height: var(--size);
+  margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx, 58deg)) rotateZ(var(--rz, -38deg));
+  will-change: transform;
+}
+.slab {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: translateZ(calc(var(--i) * var(--sep)));
+}
+.face {
+  position: absolute;
+}
+.face-top {
+  inset: 0;
+  transform: translateZ(var(--t));
+  background: var(--top);
+  border: 1px solid rgba(242, 241, 238, 0.18);
+}
+.face-front {
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: var(--t);
+  transform-origin: bottom;
+  transform: rotateX(-90deg);
+  background: var(--edge);
+}
+.face-side {
+  right: 0;
+  top: 0;
+  width: var(--t);
+  height: 100%;
+  transform-origin: right;
+  transform: rotateY(90deg);
+  background: var(--edge);
+  filter: brightness(0.82);
+}
+.stack-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.stack-label {
+  position: absolute;
+  left: 63%;
+  top: calc(56% + (1.5 - var(--i)) * var(--sep) * 0.62 + 4%);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--d-text);
+}
+.stack-label::before {
+  content: '';
+  width: clamp(1.5rem, 4vw, 3.5rem);
+  height: 1px;
+  background: var(--d-muted);
+  opacity: 0.7;
+}
+.stack-label.is-product {
+  color: var(--d-accent);
+}
+.scene-draw {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ---------- Marquee ---------- */
+.marq {
+  position: relative;
+  overflow: hidden;
+}
+.marq-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+.marq-left {
+  animation: marq-l 60s linear infinite;
+}
+.marq-right {
+  animation: marq-r 75s linear infinite;
+}
+.marq-half {
+  display: flex;
+  flex: none;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.marq-half li {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.marq-half li::after {
+  content: '/';
+  font-family: var(--font-mono);
+  color: var(--d-accent);
+  padding-inline: 1.1em;
+}
+@keyframes marq-l {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+@keyframes marq-r {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+.marq[data-paused='true'] .marq-track {
+  animation-play-state: paused;
+}
+
+/* ---------- Image frames with drafting corner marks ---------- */
+.crop {
+  --c: var(--line-strong);
+  position: relative;
+}
+.crop::before,
+.crop::after {
+  content: '';
+  position: absolute;
+  inset: -10px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--c), var(--c)) top left / 16px 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) top left / 1px 16px no-repeat,
+    linear-gradient(var(--c), var(--c)) top right / 16px 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) top right / 1px 16px no-repeat;
+}
+.crop::after {
+  transform: scaleY(-1);
+}
+.on-dark .crop,
+.crop.on-dark-crop {
+  --c: rgba(242, 241, 238, 0.5);
+}
+.frame-img {
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--ink);
+}
+.frame-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Rules that draw themselves */
+.rule {
+  height: 1px;
+  background: var(--line-strong);
+  transform-origin: left;
+}
+
+/* ---------- FAQ ---------- */
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details[open] .faq-plus-v {
+  opacity: 0;
+}
+
+/* Scroll progress bar: pure CSS where supported */
+.progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 2px;
+  z-index: 60;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+@supports (animation-timeline: scroll()) {
+  .progress {
+    animation: prog linear both;
+    animation-timeline: scroll(root);
+  }
+  @keyframes prog {
+    to {
+      transform: scaleX(1);
+    }
+  }
+}
+
 @keyframes spin {
   to {
     transform: rotate(360deg);
@@ -126,56 +727,23 @@ body {
   animation: spin 0.8s linear infinite;
 }
 
+/* Reduced motion: no loops, no smooth scroll, final states only */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .spinner {
-    animation: none;
+  .marq-track {
+    animation: none !important;
   }
-}
-
-/* Hero (DESIGN.md 7a, locked "design 4"): oxblood reads as light rising from the corner. */
-.hero-bg {
-  background-color: #151517;
-  background-image:
-    radial-gradient(60% 75% at 100% 100%, rgba(138, 28, 44, 0.95) 0%, rgba(138, 28, 44, 0) 70%),
-    radial-gradient(35% 50% at 100% 62%, rgba(217, 106, 122, 0.16) 0%, rgba(217, 106, 122, 0) 75%),
-    radial-gradient(65% 65% at 0% 0%, #26262b 0%, rgba(38, 38, 43, 0) 70%),
-    linear-gradient(#0f0f11, #0f0f11);
-}
-
-/* Headline line reveal. Text is in the DOM and readable without CSS animation support. */
-.reveal-line {
-  display: block;
-  overflow: hidden;
-  padding-bottom: 0.1em;
-  margin-bottom: -0.1em;
-}
-.reveal-line > span {
-  display: block;
-  animation: line-up 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: calc(var(--i, 0) * 90ms);
-}
-@keyframes line-up {
-  from {
-    transform: translateY(105%);
+  .stack-float {
+    animation: none !important;
   }
-  to {
-    transform: none;
+  .progress {
+    display: none;
   }
-}
-
-details > summary {
-  list-style: none;
-}
-details > summary::-webkit-details-marker {
-  display: none;
-}
-details[open] .faq-plus-v {
-  opacity: 0;
 }

@@ -1,5 +1,6 @@
 import type { ElementType, ReactNode } from 'react';
 
+/** Fluid side margins (about 124px at 1440 wide) and a max content width of 1320px. */
 export function Container({
   children,
   className = '',
@@ -9,7 +10,5 @@ export function Container({
   className?: string;
   as?: ElementType;
 }) {
-  return (
-    <Tag className={`mx-auto w-full max-w-[1280px] px-6 lg:px-8 ${className}`}>{children}</Tag>
-  );
+  return <Tag className={`wrap ${className}`}>{children}</Tag>;
 }
