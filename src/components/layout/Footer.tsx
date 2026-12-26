@@ -3,6 +3,7 @@ import { capabilities } from '@/config/capabilities';
 import { legalLinks, navLinks } from '@/config/nav';
 import { site, whatsappUrl } from '@/config/site';
 import { Container } from './Container';
+import { Logo } from './Logo';
 
 const link =
   'inline-flex min-h-11 items-center text-d-muted underline-offset-4 hover:text-d-text hover:underline';
@@ -11,10 +12,10 @@ const heading = 'label-mono mb-3 text-d-muted';
 export function Footer() {
   return (
     <footer className="on-dark bg-ink text-d-text">
-      <Container className="py-20 md:py-28">
+      <Container className="py-16 md:py-24">
         <div className="grid gap-14 md:grid-cols-12">
           <div className="md:col-span-5">
-            <p className="font-display text-3xl font-bold tracking-tight">{site.name}</p>
+            <Logo />
             <p className="mt-4 max-w-sm text-d-muted">
               A systems architecture and software engineering company.
             </p>
