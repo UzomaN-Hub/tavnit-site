@@ -79,6 +79,15 @@ body {
   outline-color: var(--d-accent);
 }
 
+button:not(:disabled),
+[role='button'],
+summary,
+.btn,
+.link,
+[data-hover] {
+  cursor: pointer;
+}
+
 /* ---------- Layout ---------- */
 .wrap {
   width: min(100% - 2 * var(--pad), var(--maxw));
@@ -306,6 +315,7 @@ body {
   flex: none;
 }
 .btn-whatsapp:hover:not([aria-disabled='true']) {
+  background: var(--surface-alt);
   border-color: var(--ink);
 }
 .btn-whatsapp.on-dark-btn {
@@ -317,7 +327,12 @@ body {
   color: var(--d-success);
 }
 .btn-whatsapp.on-dark-btn:hover:not([aria-disabled='true']) {
+  background: var(--d-text);
+  color: var(--ink);
   border-color: var(--d-text);
+}
+.btn-whatsapp.on-dark-btn:hover:not([aria-disabled='true']) .glyph {
+  color: var(--success);
 }
 
 /* Compact header button */
@@ -476,7 +491,8 @@ body {
   initial-value: 40px;
 }
 .scene {
-  --size: clamp(11rem, 25vw, 20.5rem);
+  --size: clamp(9rem, 22vw, 17.5rem);
+  --sx: 30%;
   --t: calc(var(--size) * 0.085);
   position: relative;
   width: 100%;
@@ -485,14 +501,10 @@ body {
   margin-inline: auto;
   perspective: 1800px;
   --sep: 40px;
-  animation: assemble 1500ms var(--ease-out) 250ms backwards;
 }
 @keyframes assemble {
   from {
-    --sep: 0px;
-  }
-  to {
-    --sep: 40px;
+    transform: translateZ(0);
   }
 }
 .stack-float {
@@ -511,7 +523,7 @@ body {
 }
 .stack {
   position: absolute;
-  left: 36%;
+  left: var(--sx);
   top: 56%;
   width: var(--size);
   height: var(--size);
@@ -525,6 +537,7 @@ body {
   inset: 0;
   transform-style: preserve-3d;
   transform: translateZ(calc(var(--i) * var(--sep)));
+  animation: assemble 1500ms var(--ease-out) 250ms backwards;
 }
 .face {
   position: absolute;
@@ -561,10 +574,12 @@ body {
 }
 .stack-label {
   position: absolute;
-  left: 70%;
+  /* x: right corner of the slab. y: that corner, lifted by the slab height (cos 58deg = 0.53). */
+  left: calc(var(--sx) + var(--size) * 0.702);
+  top: calc(56% - var(--size) * 0.03 - (var(--i) * var(--sep) + var(--t) * 0.5) * 0.53);
+  transform: translateY(-50%);
   white-space: nowrap;
-  font-size: 0.6875rem;
-  top: calc(56% + (1.5 - var(--i)) * var(--sep) * 0.62 + 4%);
+  font-size: 0.625rem;
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -572,10 +587,22 @@ body {
 }
 .stack-label::before {
   content: '';
-  width: clamp(1rem, 2.4vw, 2.25rem);
+  width: clamp(0.75rem, 2vw, 2rem);
   height: 1px;
   background: var(--d-muted);
   opacity: 0.7;
+}
+.stack-label::before {
+  box-shadow: -3px 0 0 0 currentColor;
+}
+.stack-labels {
+  transition: opacity 0.35s;
+}
+.is-spinning .stack-labels {
+  opacity: 0;
+}
+.scene {
+  cursor: pointer;
 }
 .stack-label.is-product {
   color: var(--d-accent);

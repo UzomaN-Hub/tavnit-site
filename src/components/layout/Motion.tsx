@@ -42,32 +42,48 @@ export function Motion() {
       }
 
       const ctx = gsap.context(() => {
-        // Headline word masks: words rise out of a clipped line.
+        // Headings: every word drops in together, fast, each time the heading enters view.
         gsap.utils.toArray<HTMLElement>('[data-lines]').forEach((el) => {
           const text = el.textContent ?? '';
-          if (!text.trim() || el.children.length) return;
-          el.setAttribute('aria-label', text);
+          if (!text.trim()) return;
+          const units: Node[] = [];
+          el.childNodes.forEach((n) => {
+            if (n.nodeType === 3) {
+              (n.textContent ?? '')
+                .split(/\s+/)
+                .filter(Boolean)
+                .forEach((w) => units.push(document.createTextNode(w)));
+            } else units.push(n);
+          });
+          el.setAttribute('aria-label', text.replace(/\s+/g, ' ').trim());
           el.textContent = '';
           const inners: HTMLElement[] = [];
-          text.split(' ').forEach((word, i, all) => {
+          units.forEach((node, i) => {
             const mask = document.createElement('span');
             mask.setAttribute('aria-hidden', 'true');
             mask.style.cssText =
-              'display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em';
+              'display:inline-block;overflow:hidden;vertical-align:top;padding:.04em 0 .16em;margin:-.04em 0 -.16em';
             const inner = document.createElement('span');
             inner.style.display = 'inline-block';
-            inner.textContent = word;
+            inner.append(node);
             mask.append(inner);
             el.append(mask);
-            if (i < all.length - 1) el.append(' ');
+            if (i < units.length - 1) el.append(' ');
             inners.push(inner);
           });
-          gsap.from(inners, {
-            yPercent: 112,
-            duration: 1,
-            ease: 'expo.out',
-            stagger: 0.045,
-            scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+          const drop = gsap.fromTo(
+            inners,
+            { yPercent: -125 },
+            { yPercent: 0, duration: 0.6, ease: 'power3.out', paused: true },
+          );
+          ScrollTrigger.create({
+            trigger: el,
+            start: 'top 92%',
+            end: 'bottom 8%',
+            onEnter: () => drop.restart(),
+            onEnterBack: () => drop.restart(),
+            onLeave: () => drop.pause(0),
+            onLeaveBack: () => drop.pause(0),
           });
         });
 
@@ -151,10 +167,31 @@ export function Motion() {
       const scene = hero?.querySelector<HTMLElement>('[data-scene]');
       const stack = hero?.querySelector<HTMLElement>('[data-stack]');
       if (hero && scene && stack) {
-        const s = { rx: 58, rz: -38, scroll: 0 };
+        const s = { rx: 58, rz: -38, scroll: 0, spin: 0 };
         const apply = () => {
-          stack.style.transform = `rotateX(${s.rx}deg) rotateZ(${s.rz + s.scroll * 28}deg)`;
+          stack.style.transform = `rotateX(${s.rx}deg) rotateZ(${s.rz + s.scroll * 28 + s.spin}deg)`;
         };
+        let spinning = false;
+        const spin = () => {
+          if (spinning) return;
+          spinning = true;
+          scene.classList.add('is-spinning');
+          gsap.to(s, {
+            spin: s.spin + 360,
+            duration: 2.4,
+            ease: 'power3.inOut',
+            onUpdate: apply,
+            onComplete: () => {
+              spinning = false;
+              scene.classList.remove('is-spinning');
+            },
+          });
+        };
+        const every = gsap.delayedCall(9, function tick() {
+          if (!document.hidden) spin();
+          every.restart(true);
+        });
+        cleanups.push(() => every.kill());
         if (fine) {
           const onMove = (e: PointerEvent) => {
             const r = hero.getBoundingClientRect();
@@ -170,7 +207,10 @@ export function Motion() {
             });
           };
           hero.addEventListener('pointermove', onMove);
-          const open = () => gsap.to(scene, { '--sep': '66px', duration: 0.9, ease: 'expo.out' });
+          const open = () => {
+            gsap.to(scene, { '--sep': '66px', duration: 0.9, ease: 'expo.out' });
+            spin();
+          };
           const close = () => gsap.to(scene, { '--sep': '40px', duration: 0.9, ease: 'expo.out' });
           scene.addEventListener('pointerenter', open);
           scene.addEventListener('pointerleave', close);
@@ -213,13 +253,24 @@ export function Motion() {
       dispose = () => cleanups.forEach((fn) => fn());
     };
 
-    const idle = (window as Window & { requestIdleCallback?: (cb: () => void) => number })
-      .requestIdleCallback;
-    const timer = idle ? idle(() => void boot()) : window.setTimeout(() => void boot(), 200);
+    // Start on the first interaction (or after a long fallback) so the libraries never compete
+    // with the first load. The hero animates in pure CSS meanwhile.
+    const events = ['pointermove', 'pointerdown', 'scroll', 'keydown', 'touchstart'] as const;
+    let started = false;
+    const start = () => {
+      if (started) return;
+      started = true;
+      events.forEach((e) => window.removeEventListener(e, start));
+      window.clearTimeout(timer);
+      void boot();
+    };
+    events.forEach((e) => window.addEventListener(e, start, { passive: true, once: true }));
+    const timer = window.setTimeout(start, 9000);
 
     return () => {
       dead = true;
-      if (!idle) window.clearTimeout(timer);
+      window.clearTimeout(timer);
+      events.forEach((e) => window.removeEventListener(e, start));
       dispose();
     };
   }, [pathname]);

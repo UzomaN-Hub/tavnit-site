@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { SiteShell } from '@/components/layout/SiteShell';
+import { Band } from '@/components/home/Band';
 import { Capabilities } from '@/components/home/Capabilities';
 import { ClosingCta } from '@/components/home/ClosingCta';
 import { Faq } from '@/components/home/Faq';
@@ -30,6 +31,7 @@ export default function Home() {
       <Industries />
       <Process />
       <Principles />
+      <Band />
       <Remote />
       <Faq />
       <ClosingCta />

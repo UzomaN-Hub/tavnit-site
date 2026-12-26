@@ -13,52 +13,6 @@ export function HeroStack() {
       data-scene
       aria-label="Four layers of one system: infrastructure, backend and data, interface, and your product"
     >
-      <svg
-        className="scene-draw"
-        viewBox="0 0 100 92"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-      >
-        <g
-          fill="none"
-          stroke="rgba(169,166,160,0.55)"
-          strokeWidth="1"
-          vectorEffect="non-scaling-stroke"
-        >
-          <path
-            className="draw"
-            pathLength={1}
-            style={{ animationDelay: '900ms' }}
-            d="M6 22V80"
-            vectorEffect="non-scaling-stroke"
-          />
-          <path
-            className="draw"
-            pathLength={1}
-            style={{ animationDelay: '1100ms' }}
-            d="M3.5 22h5M3.5 80h5"
-            vectorEffect="non-scaling-stroke"
-          />
-          <path
-            className="draw"
-            pathLength={1}
-            style={{ animationDelay: '1200ms' }}
-            d="M12 88h58"
-            vectorEffect="non-scaling-stroke"
-          />
-          <path
-            className="draw"
-            pathLength={1}
-            style={{ animationDelay: '1400ms' }}
-            d="M12 85.5v5M70 85.5v5"
-            vectorEffect="non-scaling-stroke"
-          />
-        </g>
-        <g fill="#d96a7a">
-          <circle cx="6" cy="22" r="0.9" />
-          <circle cx="6" cy="80" r="0.9" />
-        </g>
-      </svg>
       <div className="stack-float">
         <div className="stack" data-stack>
           {layers.map((l, i) => (
@@ -73,18 +27,21 @@ export function HeroStack() {
             </div>
           ))}
         </div>
+        <ul
+          className="stack-labels label-mono"
+          style={{ listStyle: 'none', margin: 0, padding: 0 }}
+        >
+          {layers.map((l, i) => (
+            <li
+              key={l.name}
+              className={`stack-label ${i === 3 ? 'is-product' : ''}`}
+              style={{ '--i': i } as React.CSSProperties}
+            >
+              {l.name}
+            </li>
+          ))}
+        </ul>
       </div>
-      <ul className="stack-labels label-mono" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
-        {layers.map((l, i) => (
-          <li
-            key={l.name}
-            className={`stack-label ${i === 3 ? 'is-product' : ''}`}
-            style={{ '--i': i } as React.CSSProperties}
-          >
-            {l.name}
-          </li>
-        ))}
-      </ul>
       <figcaption className="label-mono absolute bottom-0 left-[12%] translate-y-1 text-[0.625rem] text-d-muted">
         Elevation, one system
       </figcaption>

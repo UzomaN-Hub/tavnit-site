@@ -21,7 +21,7 @@ export function Remote() {
               Message us on WhatsApp
             </Button>
             <Button href={`tel:${site.phoneTel}`} variant="outline" tone="dark">
-              {`Call ${site.phoneDisplay}`}
+              Call us
             </Button>
             <Button href="/start/" variant="secondary" tone="dark">
               Or use the project form
@@ -35,7 +35,7 @@ export function Remote() {
           </div>
           <div className="rule-top relative py-5" data-ruled>
             <dt className="label-mono text-d-muted">Hours</dt>
-            <dd className="h3 mt-2">6am to 10pm, West Africa Time</dd>
+            <dd className="h3 mt-2">6am to 10pm WAT</dd>
           </div>
           <div className="rule-top relative py-5" data-ruled>
             <dt className="label-mono text-d-muted">Outside those hours</dt>

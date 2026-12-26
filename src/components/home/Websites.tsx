@@ -20,21 +20,25 @@ const points = [
 export function Websites() {
   return (
     <Section space="md" labelledBy="web-title">
-      <div className="grid items-center gap-12 md:grid-cols-12 md:gap-8">
-        <div className="order-2 md:order-1 md:col-span-5">
-          <div className="crop">
-            <div className="frame-img aspect-[5/4]" data-clip>
+      <div className="grid items-stretch gap-12 md:grid-cols-12 md:gap-8">
+        <div className="order-2 self-stretch md:order-1 md:col-span-6">
+          <div className="crop h-full">
+            <div
+              className="frame-img aspect-[4/3] md:aspect-auto md:h-full md:min-h-[32rem]"
+              data-clip
+            >
               <Picture
-                name="code-web"
+                name="code-warm"
                 width={1600}
                 height={1067}
-                alt="Website code open on a laptop screen"
-                sizes="(min-width: 768px) 40vw, 90vw"
+                alt="A code editor open on a monitor in a dim room"
+                sizes="(min-width: 768px) 50vw, 90vw"
+                className="h-full w-full"
               />
             </div>
           </div>
         </div>
-        <div className="order-1 md:order-2 md:col-span-6 md:col-start-7">
+        <div className="order-1 md:order-2 md:col-span-5 md:col-start-8">
           <p className="label-mono text-accent">For growing businesses</p>
           <h2 id="web-title" data-lines className="h2 mt-5">
             Starting out? Start with a website that works for you.

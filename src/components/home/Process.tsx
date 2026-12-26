@@ -1,4 +1,5 @@
 import { Button } from '@/components/ui/Button';
+import { Picture } from '@/components/ui/Picture';
 import { Section } from '@/components/layout/Section';
 
 const steps = [
@@ -32,6 +33,17 @@ export function Process() {
             <Button href="/approach/" variant="secondary">
               Read our approach
             </Button>
+          </div>
+          <div className="crop mt-12 hidden md:block">
+            <div className="frame-img aspect-[4/5]" data-clip>
+              <Picture
+                name="code-web"
+                width={1600}
+                height={1067}
+                alt="Lines of source code on a screen"
+                sizes="30vw"
+              />
+            </div>
           </div>
         </div>
         <ol className="md:col-span-8">

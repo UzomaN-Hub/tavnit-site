@@ -52,7 +52,7 @@ export function Hero() {
             className="hero-fade mt-5 font-mono text-xs tracking-wide text-d-muted"
             style={{ '--d': 500 } as React.CSSProperties}
           >
-            Replies within 5 minutes, 6am to 10pm West Africa Time.
+            Replies within 5 minutes, 6am to 10pm WAT.
           </p>
         </div>
         <div className="hero-fade md:col-span-5" style={{ '--d': 200 } as React.CSSProperties}>
