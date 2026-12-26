@@ -111,3 +111,6 @@ Every locked decision and why. Newest state is what counts. Planning sessions: 1
 - `sizes` attributes state the true display size including crop and parallax zoom, so browsers pick a sharp file on high-density screens. Parallax zoom reduced from 1.16 to 1.08.
 - `pnpm images` builds into a temporary folder and swaps it in, so a running site never loses images mid-build.
 - `marked` added as a dev dependency (about 40KB, build-time only) for `pnpm docs:pdf`, which produces the decisions and learning guide as Markdown and PDF.
+
+## 2026-12-26: Cursor dot
+- A small dot follows the pointer tip on mouse and trackpad devices only. Oxblood on light surfaces, paper on dark ones, with a thin outline so it stays visible over photos. It grows over links and buttons. The system cursor stays visible. Touch devices never see it.

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { CursorDot } from './CursorDot';
 import { Footer } from './Footer';
 import { Header } from './Header';
 import { Motion } from './Motion';
@@ -14,6 +15,7 @@ export function SiteShell({
   return (
     <>
       <Motion />
+      <CursorDot />
       <Header tone={headerTone} />
       <main id="main" className={headerTone === 'light' ? 'pt-[4.25rem]' : undefined}>
         {children}
