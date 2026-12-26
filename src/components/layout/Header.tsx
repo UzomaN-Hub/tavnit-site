@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import { NavLink } from './NavLink';
 import { usePathname } from 'next/navigation';
 import { useCallback, useEffect, useState } from 'react';
 import { navLinks } from '@/config/nav';
@@ -47,14 +47,14 @@ export function Header({ tone = 'light' }: { tone?: 'light' | 'dark' }) {
 
         <nav aria-label="Main" className="hidden items-center gap-9 md:flex">
           {navLinks.map((l) => (
-            <Link
+            <NavLink
               key={l.href}
               href={l.href}
               aria-current={pathname.startsWith(l.href) ? 'page' : undefined}
               className="nav-link"
             >
               {l.label}
-            </Link>
+            </NavLink>
           ))}
         </nav>
 

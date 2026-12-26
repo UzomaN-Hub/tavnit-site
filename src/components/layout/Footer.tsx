@@ -5,6 +5,7 @@ import { site, whatsappUrl } from '@/config/site';
 import { Button } from '@/components/ui/Button';
 import { Container } from './Container';
 import { Logo } from './Logo';
+import { NavLink } from './NavLink';
 
 const link =
   'inline-flex min-h-9 items-center text-[0.9375rem] text-d-muted underline-offset-4 transition-colors hover:text-d-text hover:underline';
@@ -51,9 +52,9 @@ export function Footer() {
             <ul>
               {navLinks.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className={link}>
+                  <NavLink href={l.href} className={link}>
                     {l.label}
-                  </Link>
+                  </NavLink>
                 </li>
               ))}
               <li>

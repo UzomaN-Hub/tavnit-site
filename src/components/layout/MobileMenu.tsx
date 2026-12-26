@@ -1,10 +1,10 @@
 'use client';
 
-import Link from 'next/link';
 import { useEffect, useRef } from 'react';
 import { navLinks } from '@/config/nav';
 import { Button } from '@/components/ui/Button';
 import { Logo } from './Logo';
+import { NavLink } from './NavLink';
 import { CloseIcon } from '@/components/ui/icons';
 
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -79,7 +79,7 @@ export function MobileMenu({
       </div>
       <nav aria-label="Mobile" className="mt-10 flex flex-1 flex-col gap-2">
         {navLinks.map((l) => (
-          <Link
+          <NavLink
             key={l.href}
             href={l.href}
             onClick={onClose}
@@ -87,7 +87,7 @@ export function MobileMenu({
             className="font-display text-3xl font-semibold tracking-tight py-2 aria-[current=page]:underline aria-[current=page]:decoration-d-accent aria-[current=page]:decoration-[2px] aria-[current=page]:underline-offset-8"
           >
             {l.label}
-          </Link>
+          </NavLink>
         ))}
       </nav>
       <Button href="/start/" tone="dark" onClick={onClose} className="w-full">
