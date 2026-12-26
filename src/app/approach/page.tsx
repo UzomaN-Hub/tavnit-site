@@ -17,17 +17,17 @@ const notes = [
   {
     id: 'comms',
     title: 'How we keep you informed.',
-    body: 'We agree an update rhythm at the start. Each update is written, short and specific: what was done, what comes next and what we need from you. Calls are available whenever you prefer to talk.',
+    body: 'You get short written updates throughout: what was done, what comes next and anything we need from you. If you would rather talk, we are happy to jump on a call.',
   },
   {
     id: 'ownership',
     title: 'Code and ownership.',
-    body: 'The written agreement states who owns the code and the intellectual property before any work begins. We document the system so that you are never dependent on us to understand it.',
+    body: 'Everything is agreed in writing before work starts, including who owns the code. We also document the system, so you are never dependent on us to understand it.',
   },
   {
     id: 'after',
     title: 'After launch.',
-    body: 'We monitor the system, fix faults and plan its next stage of growth with you, under a support arrangement agreed in advance.',
+    body: 'We monitor the system, fix faults and plan its next stage of growth with you, with support that suits how you work.',
   },
 ] as const;
 

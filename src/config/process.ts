@@ -26,6 +26,6 @@ export const processSteps = [
     body: 'We deploy, monitor and support the system after launch, and plan its next stage of growth with you.',
     receive: 'A live system with monitoring and documentation.',
     detail:
-      'Launch is a stage, not the end of the work. We monitor the system, fix faults and plan what comes next, under a support arrangement agreed in advance.',
+      'Launch is a stage, not the end of the work. We monitor the system, fix faults and plan what comes next, with support that suits how you work.',
   },
 ] as const;

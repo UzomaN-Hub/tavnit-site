@@ -124,5 +124,5 @@ Every locked decision and why. Newest state is what counts. Planning sessions: 1
 - Phones and touch screens get a lighter page: no heading drops, no parallax, no automatic stack spin, and the hero stack stays still. Reason: the Lighthouse mobile run is the performance gate, and phones are where effects cost most.
 - Letters drop on the hero headline and section titles; smaller titles drop by whole word to keep the page light.
 - Logo link takes its accessible name from its visible text ("Tavnit Technologies, home"), fixing the "label in name" accessibility rule.
-- **To confirm with Uzoma:** (1) the statement that code and IP ownership is set out in the written agreement before work begins; (2) the update rhythm wording on the Approach page; (3) that "Cloudflare, Vercel and Render" may be named as providers we use.
+- **Confirmed by Uzoma (27 Dec 2026):** code and IP ownership is set out in the written agreement; clients get written updates; provider names are not listed, because Tavnit works with whatever tools the client points to. Pages are worded to invite clients in, with few formal rules on show.
 - **Deferred:** BreadcrumbList and Service structured data need the final domain, so they are added in Phase 7 with the rest of the SEO work. Visible breadcrumbs are in place.

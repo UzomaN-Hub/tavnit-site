@@ -62,7 +62,7 @@ export const capabilities: readonly Capability[] = [
       },
       {
         q: 'Who owns the code?',
-        a: 'Ownership of the code is stated in the written agreement before any work begins.',
+        a: 'You will know before we start. Ownership of the code is written into our agreement.',
       },
       {
         q: 'Can you build on software we already have?',
@@ -165,8 +165,8 @@ export const capabilities: readonly Capability[] = [
     ],
     faq: [
       {
-        q: 'Which cloud providers do you work with?',
-        a: 'We choose the provider to fit the system and your budget. Cloudflare, Vercel and Render are among those we use, and we explain the choice.',
+        q: 'Can you work with the tools we already use?',
+        a: 'Yes. We work with the tools and platforms you already use or prefer, and we only suggest a different one when there is a clear reason, which we explain.',
       },
       {
         q: 'Can you reduce our hosting cost?',
