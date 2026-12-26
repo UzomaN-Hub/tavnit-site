@@ -524,7 +524,7 @@ summary,
 .stack {
   position: absolute;
   left: var(--sx);
-  top: 56%;
+  top: 60%;
   width: var(--size);
   height: var(--size);
   margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
@@ -567,6 +567,14 @@ summary,
   background: var(--edge);
   filter: brightness(0.82);
 }
+.corner {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  transform: translateZ(calc(var(--t) * 0.5));
+}
 .stack-labels {
   position: absolute;
   inset: 0;
@@ -576,7 +584,7 @@ summary,
   position: absolute;
   /* x: right corner of the slab. y: that corner, lifted by the slab height (cos 58deg = 0.53). */
   left: calc(var(--sx) + var(--size) * 0.702);
-  top: calc(56% - var(--size) * 0.03 - (var(--i) * var(--sep) + var(--t) * 0.5) * 0.53);
+  top: calc(60% - var(--size) * 0.03 - (var(--i) * var(--sep) + var(--t) * 0.5) * 0.53);
   transform: translateY(-50%);
   white-space: nowrap;
   font-size: 0.625rem;
