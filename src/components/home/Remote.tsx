@@ -23,6 +23,8 @@ export function Remote() {
             <Button href={`tel:${site.phoneTel}`} variant="outline" tone="dark">
               Call us
             </Button>
+          </div>
+          <div className="mt-3">
             <Button href="/start/" variant="secondary" tone="dark">
               Or use the project form
             </Button>
