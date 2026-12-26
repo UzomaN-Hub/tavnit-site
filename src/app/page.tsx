@@ -1,27 +1,33 @@
-export default function ComingSoon() {
+import type { Metadata } from 'next';
+import { SiteShell } from '@/components/layout/SiteShell';
+import { Brief } from '@/components/home/Brief';
+import { Capabilities } from '@/components/home/Capabilities';
+import { ClosingCta } from '@/components/home/ClosingCta';
+import { Faq } from '@/components/home/Faq';
+import { Hero } from '@/components/home/Hero';
+import { Positioning } from '@/components/home/Positioning';
+import { Principles } from '@/components/home/Principles';
+import { Process } from '@/components/home/Process';
+
+export const metadata: Metadata = {
+  title: 'Systems Architecture and Software Engineering | Tavnit',
+  description:
+    'Tavnit Technologies is a systems architecture and software engineering company. Custom software, cloud infrastructure, integrations and system recovery.',
+};
+
+// Sections that need facts from Uzoma are intentionally absent until supplied:
+// industries served, markets and working model, testimonials (real only).
+export default function Home() {
   return (
-    <main
-      id="main"
-      className="flex min-h-screen flex-col justify-center px-6 py-24"
-      style={{ background: '#151517', color: 'var(--d-text)' }}
-    >
-      <div className="mx-auto w-full max-w-5xl">
-        <h1
-          className="font-display text-[clamp(44px,9vw,96px)] leading-[0.98] tracking-[-0.03em]"
-          style={{ fontWeight: 750 }}
-        >
-          Tavnit Technologies.
-        </h1>
-        <p className="mt-6 max-w-xl text-lg" style={{ color: 'var(--d-muted)' }}>
-          Our new site is on its way.
-        </p>
-        <p className="mt-10 text-base">
-          {/* TODO_ASK_UZOMA: contact email */}
-          <span style={{ color: 'var(--d-muted)' }}>
-            Contact details will be published at launch.
-          </span>
-        </p>
-      </div>
-    </main>
+    <SiteShell headerTone="dark">
+      <Hero />
+      <Brief />
+      <Positioning />
+      <Capabilities />
+      <Process />
+      <Principles />
+      <Faq />
+      <ClosingCta />
+    </SiteShell>
   );
 }
