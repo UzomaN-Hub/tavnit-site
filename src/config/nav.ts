@@ -5,6 +5,7 @@ export const navLinks = [
   { href: '/capabilities/', label: 'Capabilities' },
   { href: '/approach/', label: 'Approach' },
   { href: '/studio/', label: 'Studio' },
+  { href: '/#faq', label: 'FAQs' },
   ...(publishedArticles > 0 ? [{ href: '/insights/', label: 'Insights' }] : []),
 ];
 
