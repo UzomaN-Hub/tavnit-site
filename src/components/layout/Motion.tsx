@@ -167,25 +167,59 @@ export function Motion() {
       const scene = hero?.querySelector<HTMLElement>('[data-scene]');
       const stack = hero?.querySelector<HTMLElement>('[data-stack]');
       if (hero && scene && stack) {
-        const s = { rx: 58, rz: -38, scroll: 0, spin: 0 };
+        const s = { rx: 58, rz: -38, scroll: 0, spin: 0, scale: 1 };
+        const labels = Array.from(scene.querySelectorAll<HTMLElement>('.stack-label'));
+        const corners = Array.from(scene.querySelectorAll<HTMLElement>('.corner'));
         const apply = () => {
-          stack.style.transform = `rotateX(${s.rx}deg) rotateZ(${s.rz + s.scroll * 28 + s.spin}deg)`;
+          stack.style.transform = `rotateX(${s.rx}deg) rotateZ(${s.rz + s.scroll * 28 + s.spin}deg) scale(${s.scale})`;
         };
+        // Labels follow the real projected corner of each layer, every frame, so they always point at it.
+        const place = () => {
+          labels.forEach((l, i) => {
+            const c = corners[i];
+            const parent = l.parentElement;
+            if (!c || !parent) return;
+            const cr = c.getBoundingClientRect();
+            const pr = parent.getBoundingClientRect();
+            l.style.left = `${cr.left - pr.left}px`;
+            l.style.top = `${cr.top - pr.top}px`;
+          });
+        };
+        gsap.ticker.add(place);
+        cleanups.push(() => gsap.ticker.remove(place));
+
+        let hovering = false;
         let spinning = false;
+        const restSep = () => (hovering ? '66px' : '40px');
+        // Expand the layers, turn the whole stack a full circle while expanded, then settle.
         const spin = () => {
           if (spinning) return;
           spinning = true;
-          scene.classList.add('is-spinning');
-          gsap.to(s, {
-            spin: s.spin + 360,
-            duration: 2.4,
-            ease: 'power3.inOut',
-            onUpdate: apply,
+          const tl = gsap.timeline({
             onComplete: () => {
               spinning = false;
               scene.classList.remove('is-spinning');
             },
           });
+          tl.to(scene, { '--sep': '92px', duration: 0.9, ease: 'power3.out' })
+            .add(() => scene.classList.add('is-spinning'))
+            .to(s, { spin: s.spin + 360, duration: 2.8, ease: 'power2.inOut', onUpdate: apply })
+            .to(
+              s,
+              {
+                scale: 1.07,
+                duration: 1.2,
+                ease: 'sine.inOut',
+                yoyo: true,
+                repeat: 1,
+                onUpdate: apply,
+              },
+              '<',
+            )
+            .add(() => scene.classList.remove('is-spinning'))
+            .add(() => {
+              gsap.to(scene, { '--sep': restSep(), duration: 1, ease: 'expo.inOut' });
+            });
         };
         const every = gsap.delayedCall(9, function tick() {
           if (!document.hidden) spin();
@@ -208,10 +242,14 @@ export function Motion() {
           };
           hero.addEventListener('pointermove', onMove);
           const open = () => {
-            gsap.to(scene, { '--sep': '66px', duration: 0.9, ease: 'expo.out' });
+            hovering = true;
+            if (spinning) return;
             spin();
           };
-          const close = () => gsap.to(scene, { '--sep': '40px', duration: 0.9, ease: 'expo.out' });
+          const close = () => {
+            hovering = false;
+            if (!spinning) gsap.to(scene, { '--sep': '40px', duration: 0.9, ease: 'expo.out' });
+          };
           scene.addEventListener('pointerenter', open);
           scene.addEventListener('pointerleave', close);
           cleanups.push(() => {

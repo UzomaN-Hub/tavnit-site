@@ -24,6 +24,7 @@ export function HeroStack() {
               <span className="face face-side" />
               <span className="face face-front" />
               <span className="face face-top" />
+              <span className="corner" />
             </div>
           ))}
         </div>
