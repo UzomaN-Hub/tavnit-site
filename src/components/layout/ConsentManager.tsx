@@ -12,7 +12,7 @@ import type { Consent } from '@/lib/consent';
  * Cookie banner, settings dialog, tag loading and link-click events.
  * Nothing third party loads until the visitor chooses (Consent Mode v2 starts denied).
  */
-export function ConsentManager() {
+export function ConsentManager({ openOnMount = false }: { openOnMount?: boolean }) {
   const [ready, setReady] = useState(false);
   const [choice, setChoice] = useState<Consent | null>(null);
   const [panel, setPanel] = useState({ analytics: false, marketing: false });
@@ -27,6 +27,8 @@ export function ConsentManager() {
     setReady(true);
     /* eslint-enable react-hooks/set-state-in-effect */
     applyConsent(saved);
+    if (openOnMount) dialog.current?.showModal();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const decide = useCallback((c: Consent) => {
