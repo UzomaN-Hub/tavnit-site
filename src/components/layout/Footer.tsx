@@ -3,6 +3,7 @@ import { capabilities } from '@/config/capabilities';
 import { legalLinks, navLinks } from '@/config/nav';
 import { site, whatsappUrl } from '@/config/site';
 import { Button } from '@/components/ui/Button';
+import { BackToTop } from './BackToTop';
 import { CookieSettingsButton } from './CookieSettingsButton';
 import { Container } from './Container';
 import { Logo } from './Logo';
@@ -51,6 +52,11 @@ export function Footer() {
           <nav aria-label="Company" className="md:col-span-3 md:col-start-6">
             <h2 className={heading}>Company</h2>
             <ul>
+              <li>
+                <Link href="/" className={link}>
+                  Home
+                </Link>
+              </li>
               {navLinks.map((l) => (
                 <li key={l.href}>
                   <NavLink href={l.href} className={link}>
@@ -88,9 +94,12 @@ export function Footer() {
         </div>
 
         <div className="flex flex-col gap-3 border-t border-d-text/15 py-6 text-sm text-d-muted md:flex-row md:items-center md:justify-between">
-          <p>
-            &copy; {new Date().getFullYear()} {site.name}
-          </p>
+          <div className="flex flex-wrap items-center gap-x-6">
+            <p>
+              &copy; {new Date().getFullYear()} {site.name}
+            </p>
+            <BackToTop className={`${link} gap-2`} />
+          </div>
           <nav aria-label="Legal">
             <ul className="flex flex-wrap gap-x-6">
               {legalLinks.map((l) => (

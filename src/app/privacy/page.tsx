@@ -64,9 +64,9 @@ export default function PrivacyPage() {
                 us which advertising and pages bring useful enquiries.
               </p>
               <p>
-                Our spam check, provided by Cloudflare, looks at your browser to tell people from
-                automated programs. If you accept optional cookies, Google and Meta also receive
-                information about how you use the site, as the Cookies page describes.
+                Our spam check looks at your browser to tell people from automated programs. If you
+                accept optional cookies, Google and Meta also receive information about how you use
+                the site, as the Cookies page describes.
               </p>
             </>
           ),
@@ -99,8 +99,10 @@ export default function PrivacyPage() {
                 processes information only to provide its service to us.
               </p>
               <ul className="list-disc pl-5">
-                <li>Cloudflare hosts the website and runs the spam check.</li>
-                <li>Resend delivers the emails we receive and the confirmation we send you.</li>
+                <li>
+                  Our hosting, spam protection and email delivery providers, who keep the website
+                  running and deliver the messages we receive and send.
+                </li>
                 <li>
                   Google receives analytics and advertising data if you accept analytics or
                   marketing cookies.

@@ -13,7 +13,7 @@ async function toStep2(page: Page) {
 async function toStep3(page: Page) {
   await toStep2(page);
   await page
-    .getByLabel('Describe what you need')
+    .getByLabel('Tell us what you have in mind')
     .fill('We need a system that connects our clinics and keeps records in one place.');
   await page.getByLabel('When do you need it?').selectOption('asap');
   await page.getByRole('button', { name: 'Continue' }).click();
@@ -29,8 +29,8 @@ async function toStep4(page: Page) {
 
 async function fillDetails(page: Page) {
   await page.getByLabel('Full name').fill('Ada Obi');
-  await page.getByLabel('Work email').fill('ada@example.com');
-  await page.getByLabel('Country').fill('Nigeria');
+  await page.getByLabel('Country').selectOption('Nigeria');
+  await page.getByLabel('Phone or WhatsApp').fill('+234 801 234 5678');
   await page.getByRole('checkbox').check();
 }
 
@@ -40,7 +40,7 @@ test.beforeEach(async ({ page }) => {
 
 test('Continue is never disabled and says what is missing', async ({ page }) => {
   await page.getByRole('button', { name: 'Continue' }).click();
-  await expect(page.getByRole('alert').first()).toContainText('Choose at least one option');
+  await expect(page.getByText('Choose at least one option')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Continue' })).toBeEnabled();
 });
 
@@ -51,18 +51,43 @@ test('?capability= preselects the capability', async ({ page }) => {
 
 test('draft is restored with a notice and can be cleared', async ({ page }) => {
   await toStep2(page);
-  await page.getByLabel('Describe what you need').fill('A half written description');
+  await page.getByLabel('Tell us what you have in mind').fill('A half written description');
   await page.reload();
   await expect(page.getByText('We restored your answers.')).toBeVisible();
   await page.getByRole('button', { name: 'Start over' }).click();
   await expect(page.getByRole('heading', { name: 'What do you need?' })).toBeVisible();
 });
 
-test('step 2 shows a clear message for a short description', async ({ page }) => {
+test('step 2 asks for a few words, and one word is enough', async ({ page }) => {
   await toStep2(page);
-  await page.getByLabel('Describe what you need').fill('Too short');
+  await page.getByLabel('When do you need it?').selectOption('asap');
   await page.getByRole('button', { name: 'Continue' }).click();
-  await expect(page.getByRole('alert').first()).toContainText('at least 30 characters');
+  await expect(page.getByText('Tell us a few words about what you need.')).toBeVisible();
+  await expect(page.getByLabel('Tell us what you have in mind')).toBeFocused();
+  await page.getByLabel('Tell us what you have in mind').fill('Website');
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await expect(page.getByRole('heading', { name: 'Budget.' })).toBeVisible();
+});
+
+test('errors show under their own field, with no pop-up box', async ({ page }) => {
+  await toStep4(page);
+  await page.getByRole('button', { name: 'Send request' }).click();
+  await expect(page.getByText('Enter your full name.')).toBeVisible();
+  await expect(page.getByText('Choose your country.')).toBeVisible();
+  await expect(page.getByText('Enter a phone or WhatsApp number.')).toBeVisible();
+  await expect(page.getByText('Please check the following')).toHaveCount(0);
+  await expect(page.getByLabel('Full name')).toBeFocused();
+});
+
+test('step 1 leaves out cloud infrastructure and lists websites third', async ({ page }) => {
+  await expect(page.locator('main label', { hasText: 'Cloud infrastructure' })).toHaveCount(0);
+  const labels = await page.locator('main fieldset label').allInnerTexts();
+  expect(labels[2]).toContain('Websites and digital presence');
+});
+
+test('the first budget range starts under 500', async ({ page }) => {
+  await toStep3(page);
+  await expect(page.locator('main label', { hasText: /^Under (₦500,000|\$500)$/ })).toBeVisible();
 });
 
 test('a full submission goes to the thank-you page', async ({ page }) => {
@@ -90,6 +115,9 @@ for (const [status, message] of [
     await fillDetails(page);
     await page.getByRole('button', { name: 'Send request' }).click();
     await expect(page.getByRole('alert').filter({ hasText: message })).toBeVisible();
+    // A short line under the button, not a large box
+    const box = await page.getByRole('alert').filter({ hasText: message }).boundingBox();
+    expect(box?.height ?? 999).toBeLessThan(110);
     await expect(page.getByLabel('Full name')).toHaveValue('Ada Obi');
   });
 }
@@ -104,7 +132,7 @@ test('server field errors send the visitor back to the right step', async ({ pag
   await toStep4(page);
   await fillDetails(page);
   await page.getByRole('button', { name: 'Send request' }).click();
-  await expect(page.getByRole('alert').first()).toContainText('Enter a valid email address.');
+  await expect(page.getByText('Enter a valid email address.')).toBeVisible();
 });
 
 test('offline: warns, then sends once when the connection returns', async ({ page }) => {
@@ -146,7 +174,7 @@ test('every step, and the error state, has no axe violations', async ({ page }) 
   await page.getByRole('button', { name: 'Continue' }).click();
   await check();
   await page
-    .getByLabel('Describe what you need')
+    .getByLabel('Tell us what you have in mind')
     .fill('We need a system that connects our clinics.');
   await page.getByLabel('When do you need it?').selectOption('asap');
   await page.getByRole('button', { name: 'Continue' }).click();

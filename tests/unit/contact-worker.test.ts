@@ -23,6 +23,7 @@ const valid = {
   name: 'Ada Obi',
   email: 'ada@example.com',
   country: 'Nigeria',
+  phone: '+234 801 234 5678',
   consent: true,
   turnstileToken: 'token',
 };
@@ -79,15 +80,11 @@ describe('POST /api/contact', () => {
   });
 
   it('returns field errors with 422', async () => {
-    const res = await handleContact(
-      req({ ...valid, email: 'nope', description: 'short' }),
-      env,
-      okFetch(),
-    );
+    const res = await handleContact(req({ ...valid, email: 'nope', phone: 'abc' }), env, okFetch());
     expect(res.status).toBe(422);
     const body = (await res.json()) as { errors: Record<string, string> };
     expect(body.errors.email).toBeTruthy();
-    expect(body.errors.description).toBeTruthy();
+    expect(body.errors.phone).toBeTruthy();
   });
 
   it('requires consent', async () => {
@@ -156,6 +153,55 @@ describe('POST /api/contact', () => {
   });
 });
 
+describe('form rules', () => {
+  const parse = (over: Record<string, unknown>) => contactSchema.safeParse({ ...valid, ...over });
+
+  it('accepts a one-word description', () => {
+    expect(parse({ description: 'Website' }).success).toBe(true);
+  });
+
+  it('rejects an empty description', () => {
+    expect(parse({ description: '  ' }).success).toBe(false);
+  });
+
+  it('allows an email to be left out, and sends only the team notification then', async () => {
+    const f = okFetch();
+    const { email: _email, ...noEmail } = valid;
+    void _email;
+    const res = await handleContact(req(noEmail), env, f);
+    expect(res.status).toBe(200);
+    const mail = (f as unknown as ReturnType<typeof vi.fn>).mock.calls.filter(
+      (c) => host(c[0]) === 'api.resend.com',
+    );
+    expect(mail).toHaveLength(1);
+  });
+
+  it('requires a phone or WhatsApp number', () => {
+    expect(parse({ phone: '' }).success).toBe(false);
+    expect(parse({ phone: 'call me' }).success).toBe(false);
+  });
+
+  it('only accepts countries from the list', () => {
+    expect(parse({ country: 'Atlantis' }).success).toBe(false);
+  });
+
+  it('only accepts listed answers to how you heard about us', () => {
+    expect(parse({ heardFrom: 'facebook' }).success).toBe(true);
+    expect(parse({ heardFrom: '<script>' }).success).toBe(false);
+  });
+
+  it('turns away messages stuffed with web links', () => {
+    const links = 'see https://a.example https://b.example https://c.example';
+    expect(parse({ description: links }).success).toBe(false);
+    expect(parse({ description: 'Our site is https://a.example' }).success).toBe(true);
+  });
+
+  it('removes control characters from the description', () => {
+    const r = parse({ description: 'Hello\u0000 there\u0007' });
+    expect(r.success && r.data.description).toBe('Hello there');
+  });
+});
+
 describe('email safety', () => {
   it('escapes HTML in every user field', () => {
     const evil = '<script>alert(1)</script>';
@@ -163,7 +209,6 @@ describe('email safety', () => {
       ...valid,
       name: `Ada ${evil}`,
       description: `${evil} `.repeat(5),
-      company: evil,
     });
     const { html } = notificationEmail(data);
     expect(html).not.toContain('<script>');

@@ -30,10 +30,10 @@ const rows = [
     'This visit only',
   ],
   [
-    'Spam check (Cloudflare Turnstile)',
+    'Spam check',
     'Necessary',
     'Tells people from automated programs on the project form.',
-    'Set by Cloudflare',
+    'Set by our spam-check provider',
   ],
   [
     '_ga and _ga_ cookies (Google Analytics)',

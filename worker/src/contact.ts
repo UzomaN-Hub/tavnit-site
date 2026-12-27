@@ -27,7 +27,7 @@ export async function sha256Hex(value: string): Promise<string> {
 async function sendMetaLead(
   fetcher: typeof fetch,
   env: ContactEnv,
-  data: { email: string; eventId?: string },
+  data: { email?: string; phone: string; eventId?: string },
   request: Request,
 ) {
   if (!env.META_PIXEL_ID || !env.META_CAPI_TOKEN) return;
@@ -46,7 +46,8 @@ async function sendMetaLead(
               action_source: 'website',
               event_source_url: request.headers.get('Origin') ?? undefined,
               user_data: {
-                em: [await sha256Hex(data.email)],
+                ...(data.email ? { em: [await sha256Hex(data.email.toLowerCase())] } : {}),
+                ph: [await sha256Hex(data.phone.replace(/[^0-9]/g, ''))],
                 client_ip_address: request.headers.get('CF-Connecting-IP') ?? undefined,
                 client_user_agent: request.headers.get('User-Agent') ?? undefined,
               },
@@ -206,12 +207,14 @@ export async function handleContact(
   }
 
   // The confirmation is a courtesy. If it fails the enquiry is already safely with us.
-  const confirmed = await sendEmail(fetcher, env.RESEND_API_KEY, {
-    from,
-    to: data.email,
-    ...confirm,
-  });
-  if (!confirmed) console.error('contact: confirmation email failed');
+  if (data.email) {
+    const confirmed = await sendEmail(fetcher, env.RESEND_API_KEY, {
+      from,
+      to: data.email,
+      ...confirm,
+    });
+    if (!confirmed) console.error('contact: confirmation email failed');
+  }
 
   if (data.marketingConsent) await sendMetaLead(fetcher, env, data, request);
 

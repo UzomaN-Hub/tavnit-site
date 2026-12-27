@@ -16,7 +16,7 @@ export const Checkbox = forwardRef<HTMLInputElement, Props>(function Checkbox(
   const id = useId();
   const errId = `${id}-error`;
   return (
-    <div className={`flex flex-col gap-2 ${className}`}>
+    <div className={`flex flex-col gap-1.5 ${className}`}>
       <label
         htmlFor={id}
         className={`flex items-start gap-3 ${disabled ? 'cursor-not-allowed text-muted' : 'cursor-pointer'}`}
@@ -36,11 +36,11 @@ export const Checkbox = forwardRef<HTMLInputElement, Props>(function Checkbox(
           />
           <TickIcon className="pointer-events-none relative h-4 w-4 text-on-accent opacity-0 peer-checked:opacity-100" />
         </span>
-        <span className="text-[0.9375rem] leading-snug">{label}</span>
+        <span className="text-sm leading-snug">{label}</span>
       </label>
       {error ? (
-        <p id={errId} className="flex items-start gap-2 text-sm font-medium text-error">
-          <ErrorIcon className="mt-0.5 h-4 w-4 shrink-0" />
+        <p id={errId} className="flex items-start gap-1.5 text-[0.8125rem] font-medium text-error">
+          <ErrorIcon className="mt-0.5 h-3.5 w-3.5 shrink-0" />
           <span>{error}</span>
         </p>
       ) : null}

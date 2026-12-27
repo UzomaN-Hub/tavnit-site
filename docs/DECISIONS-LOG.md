@@ -158,3 +158,13 @@ Every locked decision and why. Newest state is what counts. Planning sessions: 1
 - Cross-browser: `pnpm e2e:browsers` runs the whole browser suite on Firefox, the Safari engine (desktop) and the iPhone Safari engine as well as Chrome. All pass. One check (skip link) is skipped on Safari because Safari does not Tab to links by default.
 - CSP stays in report-only mode on purpose. It should be switched to enforcing only after a preview deployment with the real analytics and spam-check keys shows no violations.
 - **Still needs a live site or a person:** Observatory and securityheaders scans, NVDA and VoiceOver passes, a real mid-range Android over 4G, uptime monitor, DNS email records (SPF, DKIM, DMARC) and removal of every `TODO_ASK_UZOMA` marker.
+
+## 2026-12-27: Review round after Uzoma's first look
+- **Ad landing pages:** each capability page stays the landing page for its own ad group, because a visitor who searched "build me a website" should land on the websites page, not a general Home page. Home is the landing page for brand searches and broad campaigns. The choice is made per ad in Google Ads and Meta, so the site supports both.
+- Cookie banner made small, uses the hero gradient, smaller type.
+- Websites and digital presence is now second in the capabilities list (index, footer, Home grid). In the project form it is third, and Cloud infrastructure is not a choice there (the page still exists).
+- Privacy and Cookies pages no longer name hosting, spam-check or email providers; they say "our hosting, spam protection and email delivery providers". Google and Meta stay named because they set cookies and consent has to say who receives data.
+- Footer: Home link on every page and a "Back to top" control.
+- Type scale down one step: base size 15px instead of 16px, everything in rem follows.
+- Project form shortened: step 4 is Full name, Country (list), Phone or WhatsApp (required), Email (optional, the confirmation email is sent only when given), How did you hear about us (list). Company and the existing-site link were removed. Description accepts a single word. Errors show under their field; sending problems show as one short line under the button, never as a box. Budget now starts at Under ₦500,000 / Under $500 (six ranges each; draft, review).
+- Form safety: text only (no file uploads), at most two web links in the description, control characters stripped, every value validated again on the server against fixed lists, HTML-escaped in emails, spam check and hidden trap field as before.

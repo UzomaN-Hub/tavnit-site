@@ -39,13 +39,14 @@ export function ChipGroup({
 
   return (
     <fieldset
-      className="flex min-w-0 flex-col gap-3"
+      className="flex min-w-0 flex-col gap-2"
+      data-invalid={error ? '' : undefined}
       aria-describedby={
         [hint ? hintId : null, error ? errId : null].filter(Boolean).join(' ') || undefined
       }
       disabled={disabled}
     >
-      <legend className="mb-1 text-[0.9375rem] font-medium">{legend}</legend>
+      <legend className="mb-1 text-sm font-medium">{legend}</legend>
       {hint ? (
         <p id={hintId} className="text-sm text-muted">
           {hint}
@@ -65,7 +66,7 @@ export function ChipGroup({
                 className="peer sr-only"
               />
               <span
-                className={`inline-flex min-h-11 items-center rounded-[6px] border px-4 text-[0.9375rem] transition-colors duration-200 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent ${
+                className={`inline-flex min-h-10 items-center rounded-[6px] border px-3.5 text-sm transition-colors duration-200 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent ${
                   selected
                     ? 'border-ink bg-ink text-d-text'
                     : error
@@ -80,8 +81,8 @@ export function ChipGroup({
         })}
       </div>
       {error ? (
-        <p id={errId} className="flex items-start gap-2 text-sm font-medium text-error">
-          <ErrorIcon className="mt-0.5 h-4 w-4 shrink-0" />
+        <p id={errId} className="flex items-start gap-1.5 text-[0.8125rem] font-medium text-error">
+          <ErrorIcon className="mt-0.5 h-3.5 w-3.5 shrink-0" />
           <span>{error}</span>
         </p>
       ) : null}

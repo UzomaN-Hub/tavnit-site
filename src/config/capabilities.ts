@@ -76,6 +76,60 @@ export const capabilities: readonly Capability[] = [
     related: ['system-architecture', 'integrations-automation', 'cloud-infrastructure'],
   },
   {
+    slug: 'websites',
+    title: 'Websites and digital presence',
+    summary:
+      'Fast, accessible, search-ready websites that sit on the same engineering foundation as everything else we build.',
+    heading: 'Websites and Digital Presence.',
+    seoTitle: 'Website Development Company in Nigeria | Tavnit',
+    seoDescription:
+      'Tavnit Technologies builds fast, search-ready websites for businesses in Nigeria and abroad, from small local businesses to large companies.',
+    intro:
+      'Tavnit Technologies is a website development company that builds fast, accessible, search-ready websites for businesses of every size, on the same engineering foundation as our larger systems.',
+    who: 'New and growing businesses that need a professional site, established companies replacing a slow or outdated one, and businesses that want bookings, orders or enquiries to arrive through the site.',
+    deliver: [
+      {
+        t: 'Design and build',
+        d: 'Responsive pages designed for phones first, because most visitors arrive on one.',
+      },
+      {
+        t: 'Speed',
+        d: 'Pages that open quickly on mobile data.',
+      },
+      {
+        t: 'Search-ready structure',
+        d: 'Clear titles, descriptions, structured data and clean addresses, so search engines understand each page.',
+      },
+      {
+        t: 'Enquiry and booking tools',
+        d: 'Forms, WhatsApp links, bookings or ordering, where your business needs them.',
+      },
+      {
+        t: 'Handover and care',
+        d: 'Clear documentation, and ongoing maintenance if you want it.',
+      },
+    ],
+    faq: [
+      {
+        q: 'How much does a website cost?',
+        a: 'Cost depends on the number of pages and the features you need, so we agree it after a short conversation. The project form includes a budget range selector.',
+      },
+      {
+        q: 'Will people find my website on Google?',
+        a: 'We build in the structure search engines need, with proper titles, descriptions and fast pages. No one can promise a ranking, so we do not.',
+      },
+      {
+        q: 'Do you only build large systems?',
+        a: 'No. We build for businesses at every stage, and a small site gets the same engineering care as a large platform.',
+      },
+      {
+        q: 'Can my website grow into something bigger?',
+        a: 'Yes. Because it sits on a proper foundation, you can add bookings, a shop or a customer portal later without starting over.',
+      },
+    ],
+    related: ['software-platforms', 'integrations-automation', 'cloud-infrastructure'],
+  },
+  {
     slug: 'system-architecture',
     title: 'System architecture and technical consulting',
     summary:
@@ -290,60 +344,6 @@ export const capabilities: readonly Capability[] = [
       },
     ],
     related: ['system-architecture', 'software-platforms', 'cloud-infrastructure'],
-  },
-  {
-    slug: 'websites',
-    title: 'Websites and digital presence',
-    summary:
-      'Fast, accessible, search-ready websites that sit on the same engineering foundation as everything else we build.',
-    heading: 'Websites and Digital Presence.',
-    seoTitle: 'Website Development Company in Nigeria | Tavnit',
-    seoDescription:
-      'Tavnit Technologies builds fast, search-ready websites for businesses in Nigeria and abroad, from small local businesses to large companies.',
-    intro:
-      'Tavnit Technologies is a website development company that builds fast, accessible, search-ready websites for businesses of every size, on the same engineering foundation as our larger systems.',
-    who: 'New and growing businesses that need a professional site, established companies replacing a slow or outdated one, and businesses that want bookings, orders or enquiries to arrive through the site.',
-    deliver: [
-      {
-        t: 'Design and build',
-        d: 'Responsive pages designed for phones first, because most visitors arrive on one.',
-      },
-      {
-        t: 'Speed',
-        d: 'Pages that open quickly on mobile data.',
-      },
-      {
-        t: 'Search-ready structure',
-        d: 'Clear titles, descriptions, structured data and clean addresses, so search engines understand each page.',
-      },
-      {
-        t: 'Enquiry and booking tools',
-        d: 'Forms, WhatsApp links, bookings or ordering, where your business needs them.',
-      },
-      {
-        t: 'Handover and care',
-        d: 'Clear documentation, and ongoing maintenance if you want it.',
-      },
-    ],
-    faq: [
-      {
-        q: 'How much does a website cost?',
-        a: 'Cost depends on the number of pages and the features you need, so we agree it after a short conversation. The project form includes a budget range selector.',
-      },
-      {
-        q: 'Will people find my website on Google?',
-        a: 'We build in the structure search engines need, with proper titles, descriptions and fast pages. No one can promise a ranking, so we do not.',
-      },
-      {
-        q: 'Do you only build large systems?',
-        a: 'No. We build for businesses at every stage, and a small site gets the same engineering care as a large platform.',
-      },
-      {
-        q: 'Can my website grow into something bigger?',
-        a: 'Yes. Because it sits on a proper foundation, you can add bookings, a shop or a customer portal later without starting over.',
-      },
-    ],
-    related: ['software-platforms', 'integrations-automation', 'cloud-infrastructure'],
   },
 ];
 
