@@ -3,6 +3,8 @@ import { handleContact, MAX_BODY_BYTES, type ContactEnv } from '../../worker/src
 import { escapeHtml, notificationEmail, oneLine } from '../../worker/src/email';
 import { contactSchema } from '../../src/lib/contact-schema';
 
+/** Compares the host of a request URL exactly, never by substring. */
+const host = (u: unknown) => new URL(String(u)).hostname;
 const ORIGIN = 'https://tavnit.example';
 const env: ContactEnv = {
   RESEND_API_KEY: 'test-resend',
@@ -40,7 +42,7 @@ function req(body: unknown, init: RequestInit & { origin?: string | null } = {})
 function okFetch() {
   return vi.fn(async (url: string | URL | Request) => {
     const u = String(url);
-    if (u.includes('siteverify')) return Response.json({ success: true });
+    if (host(u) === 'challenges.cloudflare.com') return Response.json({ success: true });
     return Response.json({ id: 'x' });
   }) as unknown as typeof fetch & ReturnType<typeof vi.fn>;
 }
@@ -112,7 +114,7 @@ describe('POST /api/contact', () => {
 
   it('returns 502 with a safe message when Resend fails', async () => {
     const f = vi.fn(async (url: string | URL | Request) =>
-      String(url).includes('siteverify')
+      host(url) === 'challenges.cloudflare.com'
         ? Response.json({ success: true })
         : new Response('boom', { status: 500 }),
     ) as unknown as typeof fetch;
@@ -125,8 +127,8 @@ describe('POST /api/contact', () => {
     const f = okFetch();
     const res = await handleContact(req(valid), env, f);
     expect(res.status).toBe(200);
-    const calls = (f as unknown as ReturnType<typeof vi.fn>).mock.calls.filter((c) =>
-      String(c[0]).includes('resend'),
+    const calls = (f as unknown as ReturnType<typeof vi.fn>).mock.calls.filter(
+      (c) => host(c[0]) === 'api.resend.com',
     );
     expect(calls).toHaveLength(2);
     const first = JSON.parse((calls[0]![1] as RequestInit).body as string);
@@ -142,7 +144,7 @@ describe('POST /api/contact', () => {
   it('logs no personal data on failure', async () => {
     const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
     const f = vi.fn(async (url: string | URL | Request) =>
-      String(url).includes('siteverify')
+      host(url) === 'challenges.cloudflare.com'
         ? Response.json({ success: true })
         : new Response('x', { status: 500 }),
     ) as unknown as typeof fetch;
@@ -180,9 +182,7 @@ describe('email safety', () => {
 describe('Meta Conversions API', () => {
   const metaEnv = { ...env, META_PIXEL_ID: '123', META_CAPI_TOKEN: 'tok' };
   const metaCalls = (f: unknown) =>
-    (f as ReturnType<typeof vi.fn>).mock.calls.filter((c) =>
-      String(c[0]).includes('graph.facebook.com'),
-    );
+    (f as ReturnType<typeof vi.fn>).mock.calls.filter((c) => host(c[0]) === 'graph.facebook.com');
 
   it('sends a Lead with a hashed email only when marketing consent is given', async () => {
     const f = okFetch();
