@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Container } from '@/components/layout/Container';
 import { SiteShell } from '@/components/layout/SiteShell';
+import { LeadEvent } from '@/components/start/LeadEvent';
 import { Button } from '@/components/ui/Button';
 import { site, whatsappUrl } from '@/config/site';
 
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
 export default function ThankYouPage() {
   return (
     <SiteShell>
+      <LeadEvent />
       <section aria-labelledby="thanks-title" className="grid-bg on-paper bg-bg py-24 md:py-32">
         <Container>
           <p className="label-mono text-muted">Request received</p>

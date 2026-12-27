@@ -5,6 +5,9 @@ export interface ContactEnv {
   /** Secrets: set with `wrangler secret put`, never in the repo. */
   RESEND_API_KEY?: string;
   TURNSTILE_SECRET?: string;
+  META_CAPI_TOKEN?: string;
+  /** Plain variable: the Meta Pixel ID. */
+  META_PIXEL_ID?: string;
   /** Plain variables from wrangler.jsonc. */
   NOTIFY_EMAIL?: string;
   FROM_EMAIL?: string;
@@ -12,6 +15,50 @@ export interface ContactEnv {
   ALLOWED_ORIGINS?: string;
   /** Optional Cloudflare rate-limit binding (5 requests a minute per IP). */
   CONTACT_LIMITER?: { limit(options: { key: string }): Promise<{ success: boolean }> };
+}
+
+export async function sha256Hex(value: string): Promise<string> {
+  const bytes = new TextEncoder().encode(value.trim().toLowerCase());
+  const digest = await crypto.subtle.digest('SHA-256', bytes);
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+/** Meta Conversions API Lead event. Only with marketing consent; failure never affects the enquiry. */
+async function sendMetaLead(
+  fetcher: typeof fetch,
+  env: ContactEnv,
+  data: { email: string; eventId?: string },
+  request: Request,
+) {
+  if (!env.META_PIXEL_ID || !env.META_CAPI_TOKEN) return;
+  try {
+    const res = await fetcher(
+      `https://graph.facebook.com/v21.0/${encodeURIComponent(env.META_PIXEL_ID)}/events?access_token=${encodeURIComponent(env.META_CAPI_TOKEN)}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          data: [
+            {
+              event_name: 'Lead',
+              event_time: Math.floor(Date.now() / 1000),
+              event_id: data.eventId,
+              action_source: 'website',
+              event_source_url: request.headers.get('Origin') ?? undefined,
+              user_data: {
+                em: [await sha256Hex(data.email)],
+                client_ip_address: request.headers.get('CF-Connecting-IP') ?? undefined,
+                client_user_agent: request.headers.get('User-Agent') ?? undefined,
+              },
+            },
+          ],
+        }),
+      },
+    );
+    if (!res.ok) console.error('contact: meta event failed');
+  } catch {
+    console.error('contact: meta event failed');
+  }
 }
 
 export const MAX_BODY_BYTES = 16 * 1024;
@@ -165,6 +212,8 @@ export async function handleContact(
     ...confirm,
   });
   if (!confirmed) console.error('contact: confirmation email failed');
+
+  if (data.marketingConsent) await sendMetaLead(fetcher, env, data, request);
 
   return json({ ok: true });
 }

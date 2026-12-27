@@ -176,3 +176,28 @@ describe('email safety', () => {
     expect(oneLine('a\r\nBcc: x@y.z')).not.toMatch(/[\r\n]/);
   });
 });
+
+describe('Meta Conversions API', () => {
+  const metaEnv = { ...env, META_PIXEL_ID: '123', META_CAPI_TOKEN: 'tok' };
+  const metaCalls = (f: unknown) =>
+    (f as ReturnType<typeof vi.fn>).mock.calls.filter((c) =>
+      String(c[0]).includes('graph.facebook.com'),
+    );
+
+  it('sends a Lead with a hashed email only when marketing consent is given', async () => {
+    const f = okFetch();
+    await handleContact(req({ ...valid, marketingConsent: true, eventId: 'abc' }), metaEnv, f);
+    const calls = metaCalls(f);
+    expect(calls).toHaveLength(1);
+    const body = JSON.parse((calls[0]![1] as RequestInit).body as string);
+    expect(body.data[0].event_id).toBe('abc');
+    expect(body.data[0].user_data.em[0]).toMatch(/^[0-9a-f]{64}$/);
+    expect(JSON.stringify(body)).not.toContain('ada@example.com');
+  });
+
+  it('sends nothing to Meta without consent', async () => {
+    const f = okFetch();
+    await handleContact(req({ ...valid, marketingConsent: false }), metaEnv, f);
+    expect(metaCalls(f)).toHaveLength(0);
+  });
+});

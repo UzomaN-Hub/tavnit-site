@@ -94,6 +94,8 @@ export const contactSchema = z.object({
     error: 'Please tick the box so we can contact you about this request.',
   }),
   marketingConsent: z.boolean().optional().default(false),
+  /** Lets Meta match the browser event with the server event. */
+  eventId: z.string().max(80).optional(),
   /** Honeypot: real people never see or fill this. */
   website: z.string().max(200).optional(),
   turnstileToken: z.string().min(1, 'Verification is missing.').max(2048),

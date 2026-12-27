@@ -136,3 +136,11 @@ Every locked decision and why. Newest state is what counts. Planning sessions: 1
 - Rate limiting is a Cloudflare-side rule (5 a minute per IP on `/api/contact`) or the optional `CONTACT_LIMITER` binding; it is not faked in code.
 - Campaign tags (utm_*), landing page and referrer are captured on the first page of a visit and sent with the enquiry.
 - **Blocked on Uzoma:** Resend account and key, Turnstile site key and secret, domain and company email (the from-address and allowed origins depend on it), Cloudflare account. Until then the form is tested against mocked responses only; real emails are untested.
+
+## 2026-12-27: Phase 6, consent and analytics
+- Banner with Accept all, Reject all and Choose (equal weight), a settings dialog (Necessary always on, Analytics, Marketing) and a "Cookie settings" link in the footer. The choice is kept for six months.
+- Google Consent Mode v2 starts denied. Google Analytics, Google Ads and the Meta Pixel scripts are not even requested until the visitor consents to that category, and only when the matching ID is configured (`NEXT_PUBLIC_GA4_ID`, `NEXT_PUBLIC_GOOGLE_ADS_ID`, `NEXT_PUBLIC_GOOGLE_ADS_LABEL_LEAD`, `NEXT_PUBLIC_META_PIXEL_ID`). Tests prove no third-party request is made before a choice.
+- Events: `begin_lead_form` (first touch of the form), `generate_lead` (thank-you page, once per real submission), `whatsapp_click`, `phone_click`, `email_click`.
+- Meta Conversions API: the Worker sends a `Lead` with a hashed email only when the visitor gave marketing consent, deduplicated with the browser event by an event id. Needs `META_PIXEL_ID` and the `META_CAPI_TOKEN` secret.
+- Google Ads enhanced conversions (hashed email) are not built yet: they need the Ads account and conversion label to test properly.
+- **Blocked on Uzoma:** GA4, Google Ads and Meta IDs, so nothing can be seen in DebugView or Events Manager yet. The cookie wording is a draft and should match the privacy policy.
