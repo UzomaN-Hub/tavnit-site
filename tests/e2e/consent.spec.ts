@@ -59,3 +59,11 @@ test('Choose opens settings; footer link reopens them; analytics can be saved al
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();
 });
+
+test('Cookie settings opens even if clicked before the banner code has loaded', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Cookie settings' }).click();
+  await expect(page.getByRole('dialog', { name: 'Cookie settings' })).toBeVisible();
+});
