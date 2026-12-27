@@ -126,3 +126,13 @@ Every locked decision and why. Newest state is what counts. Planning sessions: 1
 - Logo link takes its accessible name from its visible text ("Tavnit Technologies, home"), fixing the "label in name" accessibility rule.
 - **Confirmed by Uzoma (27 Dec 2026):** code and IP ownership is set out in the written agreement; clients get written updates; provider names are not listed, because Tavnit works with whatever tools the client points to. Pages are worded to invite clients in, with few formal rules on show.
 - **Deferred:** BreadcrumbList and Service structured data need the final domain, so they are added in Phase 7 with the rest of the SEO work. Visible breadcrumbs are in place.
+
+## 2026-12-27: Phase 5, start-a-project form and contact endpoint
+- Built: four-step form at `/start/` (drafts saved for the visit, "Continue" never disabled, offline retry, every error state), `/start/thank-you/`, and the `POST /api/contact` Worker route (origin check, 16KB body cap, shared zod schema, Turnstile check, honeypot, Resend emails to the team and a confirmation to the client, no personal data in logs). Capability pages open the form with that capability ticked.
+- New dependency: `zod` 4.6.7 (pinned), about 60KB in the browser form bundle, shared by the form and the Worker so both enforce identical rules.
+- No-JavaScript fallback: a note with WhatsApp and phone links, not a posting form. A plain form post would need the Worker to accept form data and would weaken spam protection. Revisit if wanted.
+- Privacy checkbox links to `/privacy/`, which arrives in Phase 7.
+- Budget ranges in `src/config/budget.ts` are a **draft for Uzoma to review and correct**.
+- Rate limiting is a Cloudflare-side rule (5 a minute per IP on `/api/contact`) or the optional `CONTACT_LIMITER` binding; it is not faked in code.
+- Campaign tags (utm_*), landing page and referrer are captured on the first page of a visit and sent with the enquiry.
+- **Blocked on Uzoma:** Resend account and key, Turnstile site key and secret, domain and company email (the from-address and allowed origins depend on it), Cloudflare account. Until then the form is tested against mocked responses only; real emails are untested.

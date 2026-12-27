@@ -52,7 +52,7 @@ export default async function CapabilityPage({ params }: { params: Promise<{ slu
         heading={c.heading}
         intro={c.intro}
       >
-        <Button href="/start/">Start a project</Button>
+        <Button href={`/start/?capability=${c.slug}`}>Start a project</Button>
         <Button href={whatsappUrl()} variant="whatsapp">
           Message us on WhatsApp
         </Button>
@@ -131,7 +131,7 @@ export default async function CapabilityPage({ params }: { params: Promise<{ slu
       </Section>
 
       <ClosingCta />
-      <StickyCta />
+      <StickyCta capability={c.slug} />
     </SiteShell>
   );
 }

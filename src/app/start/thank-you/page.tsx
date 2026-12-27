@@ -1,0 +1,43 @@
+import type { Metadata } from 'next';
+import { Container } from '@/components/layout/Container';
+import { SiteShell } from '@/components/layout/SiteShell';
+import { Button } from '@/components/ui/Button';
+import { site, whatsappUrl } from '@/config/site';
+
+export const metadata: Metadata = {
+  title: 'Request Received | Tavnit Technologies',
+  robots: { index: false, follow: false },
+};
+
+export default function ThankYouPage() {
+  return (
+    <SiteShell>
+      <section aria-labelledby="thanks-title" className="grid-bg on-paper bg-bg py-24 md:py-32">
+        <Container>
+          <p className="label-mono text-muted">Request received</p>
+          <h1 id="thanks-title" className="h1 mt-4">
+            Thank You.
+          </h1>
+          <p className="lead mt-6 max-w-2xl text-muted">
+            We have your request and a person will read it. We reply within {site.replyTime},
+            between 6am and 10pm WAT. Messages sent overnight are answered first thing in the
+            morning.
+          </p>
+          <ul className="mt-8 max-w-2xl list-disc space-y-2 pl-5 text-muted">
+            <li>A confirmation is on its way to your inbox.</li>
+            <li>We will ask any questions we need answered, then suggest a plan.</li>
+            <li>You can reply to the confirmation email to add details.</li>
+          </ul>
+          <div className="mt-10 flex flex-wrap gap-4">
+            <Button href={whatsappUrl()} variant="whatsapp">
+              Message us on WhatsApp
+            </Button>
+            <Button href="/capabilities/" variant="secondary">
+              See our capabilities
+            </Button>
+          </div>
+        </Container>
+      </section>
+    </SiteShell>
+  );
+}

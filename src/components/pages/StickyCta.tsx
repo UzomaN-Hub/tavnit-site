@@ -8,7 +8,7 @@ import { whatsappUrl } from '@/config/site';
  * Mobile-only bar that appears once the visitor scrolls past the page hero (UX-FLOW.md).
  * Primary action plus a labelled WhatsApp button.
  */
-export function StickyCta() {
+export function StickyCta({ capability }: { capability?: string }) {
   const [show, setShow] = useState(false);
 
   useEffect(() => {
@@ -26,7 +26,7 @@ export function StickyCta() {
       aria-hidden={!show}
       {...(!show ? { inert: true } : {})}
     >
-      <Button href="/start/" className="flex-1">
+      <Button href={capability ? `/start/?capability=${capability}` : '/start/'} className="flex-1">
         Start a project
       </Button>
       <Button href={whatsappUrl()} variant="whatsapp">

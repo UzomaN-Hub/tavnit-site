@@ -10,4 +10,11 @@
     "run_worker_first": ["/api/*"],
   },
   "observability": { "enabled": true },
+  // Plain settings. Secrets (RESEND_API_KEY, TURNSTILE_SECRET) are set with `wrangler secret put`.
+  // TODO_ASK_UZOMA: replace the example domain and email addresses once the domain is chosen.
+  "vars": {
+    "ALLOWED_ORIGINS": "http://localhost:8787,http://localhost:4173,http://localhost:3000",
+    "NOTIFY_EMAIL": "TODO_ASK_UZOMA@example.com",
+    "FROM_EMAIL": "TODO_ASK_UZOMA@example.com",
+  },
 }
