@@ -23,7 +23,7 @@ export function ConsentManager({ openOnMount = false }: { openOnMount?: boolean 
 
   useEffect(() => {
     const saved = readConsent();
-    // Reading sessionStorage is only possible after mount, so state is set here.
+    // Reading localStorage is only possible after mount, so state is set here.
     /* eslint-disable react-hooks/set-state-in-effect */
     setChoice(saved);
     if (saved) setPanel(saved);

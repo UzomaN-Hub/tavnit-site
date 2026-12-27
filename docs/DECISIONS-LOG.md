@@ -162,6 +162,7 @@ Every locked decision and why. Newest state is what counts. Planning sessions: 1
 ## 2026-12-27: Review round after Uzoma's first look
 - **Ad landing pages:** each capability page stays the landing page for its own ad group, because a visitor who searched "build me a website" should land on the websites page, not a general Home page. Home is the landing page for brand searches and broad campaigns. The choice is made per ad in Google Ads and Meta, so the site supports both.
 - Cookie banner made small, uses the hero gradient, smaller type.
+- Cookie choice is remembered for 30 days (was 6 months; "every visit" was considered and dropped because it hides consent from ad measurement). The banner has Accept all, Reject all and a Manage cookie settings link.
 - Websites and digital presence is now second in the capabilities list (index, footer, Home grid). In the project form it is third, and Cloud infrastructure is not a choice there (the page still exists).
 - Privacy and Cookies pages no longer name hosting, spam-check or email providers; they say "our hosting, spam protection and email delivery providers". Google and Meta stay named because they set cookies and consent has to say who receives data.
 - Footer: Home link on every page and a "Back to top" control.

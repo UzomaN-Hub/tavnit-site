@@ -62,7 +62,7 @@ test('Manage cookie settings opens settings; footer link reopens them; analytics
   await dialog.getByRole('button', { name: 'Save choice' }).click();
   await expect(dialog).toBeHidden();
   const saved = await page.evaluate(() =>
-    JSON.parse(sessionStorage.getItem('tavnit.consent') ?? '{}'),
+    JSON.parse(localStorage.getItem('tavnit.consent') ?? '{}'),
   );
   expect(saved).toMatchObject({ analytics: true, marketing: false });
   await page.getByRole('button', { name: 'Cookie settings', exact: true }).click();

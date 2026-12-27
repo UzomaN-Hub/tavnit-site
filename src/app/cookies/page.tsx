@@ -14,8 +14,8 @@ const rows = [
   [
     'Your cookie choice',
     'Necessary',
-    'Remembers what you chose so we do not ask again during this visit.',
-    'This visit only',
+    'Remembers what you chose so we do not ask again for a while.',
+    '30 days',
   ],
   [
     'Currency choice',
@@ -69,9 +69,9 @@ export default function CookiesPage() {
           body: (
             <>
               <p>
-                The first time you visit, a banner lets you accept all, reject all or choose.
-                Rejecting is as easy as accepting. Analytics and marketing cookies stay off until
-                you agree.
+                The first time you visit, a banner lets you accept all, reject all or manage your
+                settings. Rejecting is as easy as accepting. Analytics and marketing cookies stay
+                off until you agree.
               </p>
               <p>
                 <CookieSettingsButton className="link" />
