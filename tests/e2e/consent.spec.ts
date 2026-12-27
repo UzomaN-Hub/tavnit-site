@@ -9,14 +9,19 @@ test('nothing third party is requested before a choice', async ({ page }) => {
     if (THIRD_PARTY.test(r.url())) hits.push(r.url());
   });
   await page.goto('/');
-  await expect(page.getByRole('region', { name: 'Cookie choice' })).toBeVisible();
   await page.waitForTimeout(1500);
+  expect(hits).toEqual([]); // still nothing before any interaction
+  await page.keyboard.press('Shift'); // the banner appears on first interaction
+  await expect(page.getByRole('region', { name: 'Cookie choice' })).toBeVisible();
+  await page.waitForTimeout(1000);
   expect(hits).toEqual([]);
 });
 
 test('banner offers three equal choices and has no axe violations', async ({ page }) => {
   await page.goto('/');
+  await page.keyboard.press('Shift');
   const banner = page.getByRole('region', { name: 'Cookie choice' });
+  await expect(banner).toBeVisible();
   await expect(banner.getByRole('button')).toHaveText(['Accept all', 'Reject all', 'Choose']);
   const r = await new AxeBuilder({ page }).analyze();
   expect(r.violations.map((v) => v.id)).toEqual([]);
