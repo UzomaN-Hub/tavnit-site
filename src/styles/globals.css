@@ -61,7 +61,8 @@ html {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
-  font-size: 100%;
+  /* One step down from the browser default (15px instead of 16px). Everything sized in rem follows. */
+  font-size: 93.75%;
   -webkit-text-size-adjust: 100%;
 }
 body {
@@ -179,7 +180,7 @@ summary,
 }
 .label-mono {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   font-weight: 500;
   line-height: 1.4;
   letter-spacing: 0.12em;

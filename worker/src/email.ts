@@ -30,13 +30,11 @@ function rows(d: ContactData): Row[] {
   return [
     ['Name', d.name],
     ['Email', d.email],
-    ['Company', d.company],
     ['Country', d.country],
     ['Phone or WhatsApp', d.phone],
     ['Needs', capabilityNames(d.capabilities).join(', ')],
     ['Timeline', timelines.find((t) => t.value === d.timeline)?.label ?? d.timeline],
     ['Budget', `${budgetLabel(d.budget)} (${d.currency})`],
-    ['Existing site or app', d.link],
     ['Heard about us', d.heardFrom],
     ['Source', a?.utm_source],
     ['Medium', a?.utm_medium],

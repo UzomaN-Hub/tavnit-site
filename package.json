@@ -21,7 +21,8 @@
     "worker:deploy": "wrangler deploy",
     "images": "node scripts/optimize-images.mjs",
     "docs:pdf": "node scripts/build-docs-pdf.mjs",
-    "og": "node scripts/make-og.mjs"
+    "og": "node scripts/make-og.mjs",
+    "e2e:browsers": "node scripts/e2e-browsers.mjs"
   },
   "pnpm": {
     "onlyBuiltDependencies": [

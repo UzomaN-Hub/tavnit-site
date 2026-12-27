@@ -44,10 +44,10 @@ export const Textarea = forwardRef<
         ref={ref}
         id={id}
         value={value}
-        rows={5}
+        rows={4}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy(id, hint, error)}
-        className={`${controlClass(Boolean(error))} min-h-32 py-3 ${className}`}
+        className={`${controlClass(Boolean(error))} min-h-24 py-2.5 ${className}`}
         {...rest}
       />
     </Field>

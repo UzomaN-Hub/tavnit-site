@@ -8,6 +8,9 @@ import type { EventName } from '@/lib/analytics';
 import { OPEN_SETTINGS_EVENT, readConsent, saveConsent } from '@/lib/consent';
 import type { Consent } from '@/lib/consent';
 
+const bannerButton =
+  'h-8 rounded-[6px] border border-d-text/50 px-3 text-[0.8125rem] font-medium text-d-text transition-colors duration-200 hover:bg-d-text hover:text-ink';
+
 /**
  * Cookie banner, settings dialog, tag loading and link-click events.
  * Nothing third party loads until the visitor chooses (Consent Mode v2 starts denied).
@@ -66,25 +69,34 @@ export function ConsentManager({ openOnMount = false }: { openOnMount?: boolean 
       {ready && !choice ? (
         <section
           aria-label="Cookie choice"
-          className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-3xl rounded-[8px] border border-line-strong bg-surface p-5 shadow-lg md:inset-x-6 md:bottom-6"
+          className="hero-bg on-dark fixed inset-x-3 bottom-3 z-50 overflow-hidden rounded-[8px] border border-d-text/15 px-4 py-3 text-d-text shadow-lg sm:right-auto sm:max-w-sm md:bottom-5 md:left-5"
         >
-          <p className="text-[0.9375rem]">
-            We use a small number of cookies to understand how the site is used and to measure our
-            advertising. Nothing optional runs until you choose.
+          <p className="text-[0.8125rem] leading-snug text-d-text/90">
+            We use a few cookies to see how the site is used and to measure our ads. Nothing
+            optional runs until you choose.
           </p>
-          <div className="mt-4 flex flex-wrap gap-3">
-            <Button variant="outline" onClick={() => decide({ analytics: true, marketing: true })}>
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              className={bannerButton}
+              onClick={() => decide({ analytics: true, marketing: true })}
+            >
               Accept all
-            </Button>
-            <Button
-              variant="outline"
+            </button>
+            <button
+              type="button"
+              className={bannerButton}
               onClick={() => decide({ analytics: false, marketing: false })}
             >
               Reject all
-            </Button>
-            <Button variant="outline" onClick={() => dialog.current?.showModal()}>
-              Choose
-            </Button>
+            </button>
+            <button
+              type="button"
+              className="px-1 py-1 text-[0.8125rem] text-d-text/80 underline underline-offset-4 hover:text-d-text hover:no-underline"
+              onClick={() => dialog.current?.showModal()}
+            >
+              Manage cookie settings
+            </button>
           </div>
         </section>
       ) : null}

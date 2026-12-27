@@ -3,7 +3,6 @@
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
-import { Alert } from '@/components/ui/Alert';
 import { Button } from '@/components/ui/Button';
 import { ChipGroup } from '@/components/ui/ChipGroup';
 import { Checkbox } from '@/components/ui/Checkbox';
@@ -12,27 +11,20 @@ import type { Currency } from '@/components/ui/CurrencyToggle';
 import { Input, Select, Textarea } from '@/components/ui/Input';
 import { budgetRanges, NOT_SURE } from '@/config/budget';
 import { capabilities } from '@/config/capabilities';
+import { countries, countryByCode, heardFromOptions } from '@/config/countries';
 import { site, whatsappUrl } from '@/config/site';
 import { track } from '@/lib/analytics';
 import { readAttribution } from '@/lib/attribution';
 import { readConsent } from '@/lib/consent';
-import {
-  DESCRIPTION_MAX,
-  NOT_SURE_CAPABILITY,
-  contactSchema,
-  fieldErrors,
-  timelines,
-} from '@/lib/contact-schema';
+import { NOT_SURE_CAPABILITY, contactSchema, fieldErrors, timelines } from '@/lib/contact-schema';
 
 type Data = {
   capabilities: string[];
   description: string;
   timeline: string;
-  link: string;
   budget: string;
   name: string;
   email: string;
-  company: string;
   country: string;
   phone: string;
   heardFrom: string;
@@ -43,11 +35,9 @@ const empty: Data = {
   capabilities: [],
   description: '',
   timeline: '',
-  link: '',
   budget: '',
   name: '',
   email: '',
-  company: '',
   country: '',
   phone: '',
   heardFrom: '',
@@ -55,6 +45,14 @@ const empty: Data = {
 };
 
 const DRAFT_KEY = 'tavnit.draft';
+/** The choices on step 1, in the order shown. Cloud infrastructure stays a page but is not a choice here. */
+const FORM_CAPABILITIES = [
+  'software-platforms',
+  'system-architecture',
+  'websites',
+  'integrations-automation',
+  'system-recovery',
+] as const;
 const STEP_TITLES = [
   'What do you need?',
   'About the project.',
@@ -63,9 +61,9 @@ const STEP_TITLES = [
 ] as const;
 const STEP_FIELDS: readonly (readonly (keyof Data)[])[] = [
   ['capabilities'],
-  ['description', 'timeline', 'link'],
+  ['description', 'timeline'],
   ['budget'],
-  ['name', 'email', 'company', 'country', 'phone', 'heardFrom', 'consent'],
+  ['name', 'country', 'phone', 'email', 'heardFrom', 'consent'],
 ];
 
 type Status =
@@ -125,7 +123,7 @@ export function StartForm() {
   const token = SITE_KEY ? widgetToken : NO_TURNSTILE;
   const [honeypot, setHoneypot] = useState('');
   const headingRef = useRef<HTMLHeadingElement>(null);
-  const summaryRef = useRef<HTMLDivElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
   const widgetRef = useRef<HTMLDivElement>(null);
   const widgetId = useRef<string | undefined>(undefined);
   const hydrated = useRef(false);
@@ -188,7 +186,10 @@ export function StartForm() {
           ((await (await fetch('/api/geo')).json()) as { country?: string }).country ??
           'XX';
         if (!cached) sessionStorage.setItem('tavnit.geo', country);
-        if (!cancelled) setGeoDefault(country === 'NG' ? 'NGN' : 'USD');
+        if (cancelled) return;
+        setGeoDefault(country === 'NG' ? 'NGN' : 'USD');
+        const name = countryByCode(country);
+        if (name && country !== 'XX') setData((d) => (d.country ? d : { ...d, country: name }));
       } catch {
         /* default stays USD */
       }
@@ -235,16 +236,20 @@ export function StartForm() {
     const pick = Object.fromEntries(keys.map((k) => [k, true])) as Record<string, true>;
     const probe = {
       ...data,
-      link: data.link || undefined,
-      company: data.company || undefined,
-      phone: data.phone || undefined,
+      email: data.email || undefined,
       heardFrom: data.heardFrom || undefined,
     };
     const res = contactSchema.pick(pick as never).safeParse(probe);
     return res.success ? {} : fieldErrors(res.error);
   }
 
-  const focusSummary = () => setTimeout(() => summaryRef.current?.focus(), 0);
+  // Errors sit under their own fields. Focus moves to the first field that needs attention.
+  const focusSummary = () =>
+    setTimeout(() => {
+      formRef.current
+        ?.querySelector<HTMLElement>('[aria-invalid="true"], fieldset[data-invalid] input')
+        ?.focus();
+    }, 0);
 
   function next() {
     const found = validateStep(step);
@@ -279,14 +284,12 @@ export function StartForm() {
       capabilities: data.capabilities,
       description: data.description,
       timeline: data.timeline,
-      link: data.link || undefined,
       currency,
       budget: data.budget,
       name: data.name,
-      email: data.email,
-      company: data.company || undefined,
+      email: data.email || undefined,
       country: data.country,
-      phone: data.phone || undefined,
+      phone: data.phone,
       heardFrom: data.heardFrom || undefined,
       consent: data.consent,
       marketingConsent: readConsent()?.marketing ?? false,
@@ -384,18 +387,22 @@ export function StartForm() {
     return () => window.removeEventListener('online', online);
   }, [send]);
 
-  const errorEntries = Object.entries(errors).filter(([, v]) => v);
   const budgetOptions = [
     ...budgetRanges[currency].map((b) => ({ value: b.id, label: b.label })),
     { value: NOT_SURE, label: 'Not sure yet' },
   ];
   const capabilityOptions = [
-    ...capabilities.map((c) => ({ value: c.slug, label: c.title })),
+    ...FORM_CAPABILITIES.map((slug) => ({
+      value: slug,
+      label: capabilities.find((c) => c.slug === slug)?.title ?? slug,
+    })),
     { value: NOT_SURE_CAPABILITY, label: 'Not sure yet' },
   ];
+  const countryOptions = countries.map(([, name]) => ({ value: name, label: name }));
 
   return (
     <form
+      ref={formRef}
       onFocus={() => {
         if (started.current) return;
         started.current = true;
@@ -404,73 +411,31 @@ export function StartForm() {
       onSubmit={onSubmit}
       noValidate
       aria-busy={submitting}
-      className="flex flex-col gap-8"
+      className="flex flex-col gap-5"
     >
-      <p className="label-mono text-muted" aria-live="polite">
-        Step {step + 1} of 4
-      </p>
-
-      {restored ? (
-        <Alert
-          kind="info"
-          title="We restored your answers."
-          action={
-            <button type="button" onClick={startOver} className="link">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <p className="label-mono text-muted" aria-live="polite">
+          Step {step + 1} of 4
+        </p>
+        {restored ? (
+          <p className="text-[0.8125rem] text-muted">
+            We restored your answers.{' '}
+            <button
+              type="button"
+              onClick={startOver}
+              className="py-1 font-medium text-ink underline underline-offset-4 hover:no-underline"
+            >
               Start over
             </button>
-          }
-        >
-          You can carry on where you stopped.
-        </Alert>
-      ) : null}
+          </p>
+        ) : null}
+      </div>
 
-      {status.kind === 'offline' ? (
-        <Alert kind="warning" title="You’re offline.">
-          Your answers are saved and will send when you reconnect.
-        </Alert>
-      ) : null}
-
-      {status.kind === 'error' ? (
-        <Alert kind="error" title={status.message}>
-          {status.fallback ? (
-            <>
-              You can press Send again, or{' '}
-              <a className="link" href={whatsappUrl()}>
-                message us on WhatsApp
-              </a>{' '}
-              or call{' '}
-              <a className="link" href={`tel:${site.phoneTel}`}>
-                {site.phoneDisplay}
-              </a>
-              .
-            </>
-          ) : (
-            'Nothing you entered has been lost.'
-          )}
-        </Alert>
-      ) : null}
-
-      {errorEntries.length ? (
-        <div
-          ref={summaryRef}
-          tabIndex={-1}
-          role="alert"
-          className="rounded-[6px] border border-error px-4 py-3"
-        >
-          <p className="font-semibold">Please check the following:</p>
-          <ul className="mt-2 list-disc pl-5 text-sm">
-            {errorEntries.map(([k, v]) => (
-              <li key={k}>{v}</li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
-
-      <h2 ref={headingRef} tabIndex={-1} className="h2 outline-none">
+      <h2 ref={headingRef} tabIndex={-1} className="h3 outline-none">
         {STEP_TITLES[step]}
       </h2>
 
-      <fieldset disabled={submitting} className="flex min-w-0 flex-col gap-7">
+      <fieldset disabled={submitting} className="flex min-w-0 flex-col gap-4">
         {step === 0 ? (
           <ChipGroup
             legend="Choose everything that applies"
@@ -484,10 +449,9 @@ export function StartForm() {
         {step === 1 ? (
           <>
             <Textarea
-              label="Describe what you need"
-              hint="What should the system do, and who will use it?"
+              label="Tell us what you have in mind"
+              hint="A few words is enough. We’ll ask for the rest when we talk."
               value={data.description}
-              max={DESCRIPTION_MAX}
               onChange={(e) => set('description', e.target.value)}
               error={errors.description}
             />
@@ -498,17 +462,6 @@ export function StartForm() {
               value={data.timeline}
               onChange={(e) => set('timeline', e.target.value)}
               error={errors.timeline}
-            />
-            <Input
-              label="Link to an existing site or app"
-              optional
-              type="url"
-              inputMode="url"
-              autoComplete="url"
-              placeholder="https://"
-              value={data.link}
-              onChange={(e) => set('link', e.target.value)}
-              error={errors.link}
             />
           </>
         ) : null}
@@ -529,51 +482,49 @@ export function StartForm() {
 
         {step === 3 ? (
           <>
-            <Input
-              label="Full name"
-              autoComplete="name"
-              value={data.name}
-              onChange={(e) => set('name', e.target.value)}
-              error={errors.name}
-            />
-            <Input
-              label="Work email"
-              type="email"
-              inputMode="email"
-              autoComplete="email"
-              value={data.email}
-              onChange={(e) => set('email', e.target.value)}
-              error={errors.email}
-            />
-            <Input
-              label="Company"
-              optional
-              autoComplete="organization"
-              value={data.company}
-              onChange={(e) => set('company', e.target.value)}
-              error={errors.company}
-            />
-            <Input
-              label="Country"
-              autoComplete="country-name"
-              value={data.country}
-              onChange={(e) => set('country', e.target.value)}
-              error={errors.country}
-            />
-            <Input
-              label="Phone or WhatsApp"
-              optional
-              type="tel"
-              inputMode="tel"
-              autoComplete="tel"
-              hint="Include the country code, for example +234."
-              value={data.phone}
-              onChange={(e) => set('phone', e.target.value)}
-              error={errors.phone}
-            />
-            <Input
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Input
+                label="Full name"
+                autoComplete="name"
+                value={data.name}
+                onChange={(e) => set('name', e.target.value)}
+                error={errors.name}
+              />
+              <Select
+                label="Country"
+                placeholder="Choose your country"
+                autoComplete="country-name"
+                options={countryOptions}
+                value={data.country}
+                onChange={(e) => set('country', e.target.value)}
+                error={errors.country}
+              />
+              <Input
+                label="Phone or WhatsApp"
+                type="tel"
+                inputMode="tel"
+                autoComplete="tel"
+                placeholder="+234 801 234 5678"
+                value={data.phone}
+                onChange={(e) => set('phone', e.target.value)}
+                error={errors.phone}
+              />
+              <Input
+                label="Email"
+                optional
+                type="email"
+                inputMode="email"
+                autoComplete="email"
+                value={data.email}
+                onChange={(e) => set('email', e.target.value)}
+                error={errors.email}
+              />
+            </div>
+            <Select
               label="How did you hear about us?"
               optional
+              placeholder="Choose one"
+              options={heardFromOptions}
               value={data.heardFrom}
               onChange={(e) => set('heardFrom', e.target.value)}
               error={errors.heardFrom}
@@ -599,7 +550,7 @@ export function StartForm() {
               label={
                 <>
                   I agree that Tavnit Technologies may contact me about this request. Read the{' '}
-                  <a href="/privacy/" className="link">
+                  <a href="/privacy/" className="underline underline-offset-4 hover:no-underline">
                     privacy policy
                   </a>
                   .
@@ -611,7 +562,7 @@ export function StartForm() {
         ) : null}
       </fieldset>
 
-      <div className="flex flex-wrap items-center gap-4">
+      <div className="flex flex-wrap items-center gap-3">
         {step > 0 ? (
           <Button type="button" variant="outline" onClick={back}>
             Back
@@ -625,6 +576,45 @@ export function StartForm() {
           </Button>
         )}
       </div>
+
+      {/* Messages about sending sit right under the button, as plain text. */}
+      {errors.turnstile ? (
+        <p role="alert" className="text-[0.8125rem] font-medium text-error">
+          {errors.turnstile}
+        </p>
+      ) : null}
+      {status.kind === 'offline' ? (
+        <p role="status" className="text-[0.8125rem] text-muted">
+          <strong className="font-medium text-ink">You’re offline.</strong> Your answers are saved
+          and will send when you reconnect.
+        </p>
+      ) : null}
+      {status.kind === 'error' ? (
+        <p role="alert" className="text-[0.8125rem] text-muted">
+          <strong className="font-medium text-error">{status.message}</strong>{' '}
+          {status.fallback ? (
+            <>
+              Press Send again, or{' '}
+              <a
+                className="font-medium text-ink underline underline-offset-4 hover:no-underline"
+                href={whatsappUrl()}
+              >
+                message us on WhatsApp
+              </a>{' '}
+              or call{' '}
+              <a
+                className="font-medium text-ink underline underline-offset-4 hover:no-underline"
+                href={`tel:${site.phoneTel}`}
+              >
+                {site.phoneDisplay}
+              </a>
+              .
+            </>
+          ) : (
+            'Nothing you entered has been lost.'
+          )}
+        </p>
+      ) : null}
     </form>
   );
 }

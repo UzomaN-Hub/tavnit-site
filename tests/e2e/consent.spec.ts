@@ -17,12 +17,18 @@ test('nothing third party is requested before a choice', async ({ page }) => {
   expect(hits).toEqual([]);
 });
 
-test('banner offers three equal choices and has no axe violations', async ({ page }) => {
+test('banner offers Accept all and Reject all, plus a link to manage settings and has no axe violations', async ({
+  page,
+}) => {
   await page.goto('/');
   await page.keyboard.press('Shift');
   const banner = page.getByRole('region', { name: 'Cookie choice' });
   await expect(banner).toBeVisible();
-  await expect(banner.getByRole('button')).toHaveText(['Accept all', 'Reject all', 'Choose']);
+  await expect(banner.getByRole('button')).toHaveText([
+    'Accept all',
+    'Reject all',
+    'Manage cookie settings',
+  ]);
   const r = await new AxeBuilder({ page }).analyze();
   expect(r.violations.map((v) => v.id)).toEqual([]);
 });
@@ -43,11 +49,11 @@ test('Reject all hides the banner, is remembered, sets no cookies and loads noth
   expect(hits).toEqual([]);
 });
 
-test('Choose opens settings; footer link reopens them; analytics can be saved alone', async ({
+test('Manage cookie settings opens settings; footer link reopens them; analytics can be saved alone', async ({
   page,
 }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Choose' }).click();
+  await page.getByRole('button', { name: 'Manage cookie settings' }).click();
   const dialog = page.getByRole('dialog', { name: 'Cookie settings' });
   await expect(dialog).toBeVisible();
   const r = await new AxeBuilder({ page }).analyze();
@@ -59,7 +65,7 @@ test('Choose opens settings; footer link reopens them; analytics can be saved al
     JSON.parse(localStorage.getItem('tavnit.consent') ?? '{}'),
   );
   expect(saved).toMatchObject({ analytics: true, marketing: false });
-  await page.getByRole('button', { name: 'Cookie settings' }).click();
+  await page.getByRole('button', { name: 'Cookie settings', exact: true }).click();
   await expect(dialog).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();
@@ -69,6 +75,6 @@ test('Cookie settings opens even if clicked before the banner code has loaded', 
   page,
 }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Cookie settings' }).click();
+  await page.getByRole('button', { name: 'Cookie settings', exact: true }).click();
   await expect(page.getByRole('dialog', { name: 'Cookie settings' })).toBeVisible();
 });

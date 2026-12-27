@@ -18,5 +18,13 @@ export default defineConfig({
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
     { name: 'mobile', use: { ...devices['Pixel 7'] } },
+    // Opt in with CROSS_BROWSER=1: Firefox, desktop Safari engine and iPhone Safari engine.
+    ...(process.env.CROSS_BROWSER === '1'
+      ? [
+          { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
+          { name: 'safari', use: { ...devices['Desktop Safari'] } },
+          { name: 'iphone', use: { ...devices['iPhone 14'] } },
+        ]
+      : []),
   ],
 });
