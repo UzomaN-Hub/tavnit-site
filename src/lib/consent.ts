@@ -1,18 +1,17 @@
-// Cookie choice, stored first party in localStorage for six months, then asked again.
+// Cookie choice, kept for this visit only (sessionStorage). A new visit asks again.
 export type Consent = { analytics: boolean; marketing: boolean };
 type Stored = Consent & { savedAt: number };
 
 export const CONSENT_KEY = 'tavnit.consent';
 export const CONSENT_EVENT = 'tavnit:consent';
 export const OPEN_SETTINGS_EVENT = 'tavnit:open-cookie-settings';
-export const SIX_MONTHS_MS = 1000 * 60 * 60 * 24 * 182;
 
-export function parseConsent(raw: string | null, now = Date.now()): Consent | null {
+export function parseConsent(raw: string | null): Consent | null {
   if (!raw) return null;
   try {
     const v = JSON.parse(raw) as Partial<Stored>;
     if (typeof v.analytics !== 'boolean' || typeof v.marketing !== 'boolean') return null;
-    if (typeof v.savedAt !== 'number' || now - v.savedAt > SIX_MONTHS_MS) return null;
+    if (typeof v.savedAt !== 'number') return null;
     return { analytics: v.analytics, marketing: v.marketing };
   } catch {
     return null;
@@ -21,7 +20,7 @@ export function parseConsent(raw: string | null, now = Date.now()): Consent | nu
 
 export function readConsent(): Consent | null {
   try {
-    return parseConsent(localStorage.getItem(CONSENT_KEY));
+    return parseConsent(sessionStorage.getItem(CONSENT_KEY));
   } catch {
     return null;
   }
@@ -29,7 +28,7 @@ export function readConsent(): Consent | null {
 
 export function saveConsent(c: Consent): void {
   try {
-    localStorage.setItem(CONSENT_KEY, JSON.stringify({ ...c, savedAt: Date.now() }));
+    sessionStorage.setItem(CONSENT_KEY, JSON.stringify({ ...c, savedAt: Date.now() }));
   } catch {
     /* choice still applies for this page view */
   }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { googleConsentState, tagPlan } from '../../src/lib/analytics';
-import { parseConsent, SIX_MONTHS_MS } from '../../src/lib/consent';
+import { parseConsent } from '../../src/lib/consent';
 
 const ids = { ga4: 'G-1', ads: 'AW-1', meta: '99' };
 
@@ -34,15 +34,12 @@ describe('stored choice', () => {
   const now = 1_800_000_000_000;
   const stored = (savedAt: number) =>
     JSON.stringify({ analytics: true, marketing: false, savedAt });
-  it('is remembered for six months', () => {
-    expect(parseConsent(stored(now - 1000), now)).toEqual({ analytics: true, marketing: false });
-  });
-  it('expires after six months', () => {
-    expect(parseConsent(stored(now - SIX_MONTHS_MS - 1), now)).toBeNull();
+  it('is read back for this visit', () => {
+    expect(parseConsent(stored(now - 1000))).toEqual({ analytics: true, marketing: false });
   });
   it('ignores damaged values', () => {
-    expect(parseConsent('{nope', now)).toBeNull();
-    expect(parseConsent(null, now)).toBeNull();
-    expect(parseConsent(JSON.stringify({ analytics: 'yes' }), now)).toBeNull();
+    expect(parseConsent('{nope')).toBeNull();
+    expect(parseConsent(null)).toBeNull();
+    expect(parseConsent(JSON.stringify({ analytics: 'yes' }))).toBeNull();
   });
 });

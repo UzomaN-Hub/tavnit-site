@@ -17,7 +17,7 @@ test('skip link is first in tab order and moves focus to the main content', asyn
 
 test('the cookie settings dialog traps focus and returns it on Escape', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Choose' }).click();
+  await page.getByRole('button', { name: 'Manage cookie settings' }).click();
   const dialog = page.getByRole('dialog', { name: 'Cookie settings' });
   await expect(dialog).toBeVisible();
   for (let i = 0; i < 8; i++) {

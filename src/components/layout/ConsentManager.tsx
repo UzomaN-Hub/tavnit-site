@@ -23,7 +23,7 @@ export function ConsentManager({ openOnMount = false }: { openOnMount?: boolean 
 
   useEffect(() => {
     const saved = readConsent();
-    // Reading localStorage is only possible after mount, so state is set here.
+    // Reading sessionStorage is only possible after mount, so state is set here.
     /* eslint-disable react-hooks/set-state-in-effect */
     setChoice(saved);
     if (saved) setPanel(saved);
@@ -75,7 +75,7 @@ export function ConsentManager({ openOnMount = false }: { openOnMount?: boolean 
             We use a few cookies to see how the site is used and to measure our ads. Nothing
             optional runs until you choose.
           </p>
-          <div className="mt-3 flex flex-wrap gap-2">
+          <div className="mt-3 flex flex-wrap items-center gap-2">
             <button
               type="button"
               className={bannerButton}
@@ -92,10 +92,10 @@ export function ConsentManager({ openOnMount = false }: { openOnMount?: boolean 
             </button>
             <button
               type="button"
-              className={bannerButton}
+              className="px-1 py-1 text-[0.8125rem] text-d-text/80 underline underline-offset-4 hover:text-d-text hover:no-underline"
               onClick={() => dialog.current?.showModal()}
             >
-              Choose
+              Manage cookie settings
             </button>
           </div>
         </section>

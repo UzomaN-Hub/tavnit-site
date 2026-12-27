@@ -14,8 +14,8 @@ const rows = [
   [
     'Your cookie choice',
     'Necessary',
-    'Remembers what you chose so we do not ask again.',
-    'Six months',
+    'Remembers what you chose so we do not ask again during this visit.',
+    'This visit only',
   ],
   [
     'Currency choice',
