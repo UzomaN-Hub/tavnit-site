@@ -3,6 +3,7 @@ import { capabilities } from '@/config/capabilities';
 import { legalLinks, navLinks } from '@/config/nav';
 import { site, whatsappUrl } from '@/config/site';
 import { Button } from '@/components/ui/Button';
+import { CookieSettingsButton } from './CookieSettingsButton';
 import { Container } from './Container';
 import { Logo } from './Logo';
 import { NavLink } from './NavLink';
@@ -99,6 +100,9 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <CookieSettingsButton className={link} />
+              </li>
             </ul>
           </nav>
         </div>

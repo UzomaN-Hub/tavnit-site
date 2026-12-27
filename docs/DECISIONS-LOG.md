@@ -136,3 +136,19 @@ Every locked decision and why. Newest state is what counts. Planning sessions: 1
 - Rate limiting is a Cloudflare-side rule (5 a minute per IP on `/api/contact`) or the optional `CONTACT_LIMITER` binding; it is not faked in code.
 - Campaign tags (utm_*), landing page and referrer are captured on the first page of a visit and sent with the enquiry.
 - **Blocked on Uzoma:** Resend account and key, Turnstile site key and secret, domain and company email (the from-address and allowed origins depend on it), Cloudflare account. Until then the form is tested against mocked responses only; real emails are untested.
+
+## 2026-12-27: Phase 6, consent and analytics
+- Banner with Accept all, Reject all and Choose (equal weight), a settings dialog (Necessary always on, Analytics, Marketing) and a "Cookie settings" link in the footer. The choice is kept for six months.
+- Google Consent Mode v2 starts denied. Google Analytics, Google Ads and the Meta Pixel scripts are not even requested until the visitor consents to that category, and only when the matching ID is configured (`NEXT_PUBLIC_GA4_ID`, `NEXT_PUBLIC_GOOGLE_ADS_ID`, `NEXT_PUBLIC_GOOGLE_ADS_LABEL_LEAD`, `NEXT_PUBLIC_META_PIXEL_ID`). Tests prove no third-party request is made before a choice.
+- Events: `begin_lead_form` (first touch of the form), `generate_lead` (thank-you page, once per real submission), `whatsapp_click`, `phone_click`, `email_click`.
+- Meta Conversions API: the Worker sends a `Lead` with a hashed email only when the visitor gave marketing consent, deduplicated with the browser event by an event id. Needs `META_PIXEL_ID` and the `META_CAPI_TOKEN` secret.
+- Google Ads enhanced conversions (hashed email) are not built yet: they need the Ads account and conversion label to test properly.
+- **Blocked on Uzoma:** GA4, Google Ads and Meta IDs, so nothing can be seen in DebugView or Events Manager yet. The cookie wording is a draft and should match the privacy policy.
+
+## 2026-12-27: Phase 7, legal pages and SEO
+- Added Privacy, Terms and Cookie pages, written from what the site actually does (fields collected, providers used, the cookie table). **They are drafts: a lawyer must review them before launch.** Items to confirm: governing law (written as Nigeria), the 24-month enquiry retention, and the registered name, CAC number, address and privacy email, which are marked `TODO_ASK_UZOMA` in the page source and will block the release test until supplied.
+- SEO: every page now gets a title, description, canonical and social tags from one helper (`src/lib/page-meta.ts`). `sitemap.xml` and `robots.txt` are generated at build. The thank-you page is noindex.
+- Launch switch: the site stays hidden from search engines (robots disallow and noindex) until `NEXT_PUBLIC_INDEXABLE=true` is set for the production build. Set `NEXT_PUBLIC_SITE_URL` to the real domain at the same time; until then canonical links use a placeholder address.
+- Structured data: Organization and ProfessionalService on all pages, BreadcrumbList on inner pages, Service and FAQPage on capability pages, FAQPage on Home (only where the FAQ is visible). Only facts we hold: no logo, address, founding date or ratings. "Area served" is Nigeria plus worldwide; confirm.
+- Social card `public/og.png` is an interim design in brand colours (`pnpm og` rebuilds it). Replace when the logo arrives.
+- Insights (MDX) deferred: the nav link stays hidden until the first article, and the MDX tooling adds a dependency we do not need yet. Add it with the first article.

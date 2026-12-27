@@ -1,17 +1,22 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/page-meta';
 import { Container } from '@/components/layout/Container';
 import { SiteShell } from '@/components/layout/SiteShell';
+import { LeadEvent } from '@/components/start/LeadEvent';
 import { Button } from '@/components/ui/Button';
 import { site, whatsappUrl } from '@/config/site';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: 'Request Received | Tavnit Technologies',
-  robots: { index: false, follow: false },
-};
+  description: 'Thank you. We have your request and will reply shortly.',
+  path: '/start/thank-you/',
+  noindex: true,
+});
 
 export default function ThankYouPage() {
   return (
     <SiteShell>
+      <LeadEvent />
       <section aria-labelledby="thanks-title" className="grid-bg on-paper bg-bg py-24 md:py-32">
         <Container>
           <p className="label-mono text-muted">Request received</p>

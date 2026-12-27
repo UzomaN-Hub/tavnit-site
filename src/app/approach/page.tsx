@@ -1,4 +1,7 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/page-meta';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { breadcrumbs } from '@/lib/jsonld';
 import { ClosingCta } from '@/components/home/ClosingCta';
 import { Section } from '@/components/layout/Section';
 import { SiteShell } from '@/components/layout/SiteShell';
@@ -6,12 +9,12 @@ import { PageHero } from '@/components/pages/PageHero';
 import { Drop } from '@/components/ui/Drop';
 import { processSteps } from '@/config/process';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: 'How We Work: Our Software Engineering Approach | Tavnit',
   description:
     'How a Tavnit Technologies engagement runs: define, design, build and run, with a clear deliverable at every stage and plain-language updates throughout.',
-  alternates: { canonical: '/approach/' },
-};
+  path: '/approach/',
+});
 
 const notes = [
   {
@@ -34,6 +37,12 @@ const notes = [
 export default function ApproachPage() {
   return (
     <SiteShell>
+      <JsonLd
+        data={breadcrumbs([
+          { name: 'Home', path: '/' },
+          { name: 'Approach', path: '/approach/' },
+        ])}
+      />
       <PageHero
         crumbs={[{ label: 'Home', href: '/' }, { label: 'Approach' }]}
         label="Approach"

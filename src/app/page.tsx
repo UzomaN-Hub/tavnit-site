@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/page-meta';
 import { SiteShell } from '@/components/layout/SiteShell';
 import { Band } from '@/components/home/Band';
 import { Capabilities } from '@/components/home/Capabilities';
@@ -10,19 +11,24 @@ import { Intro } from '@/components/home/Intro';
 import { Marquee } from '@/components/home/Marquee';
 import { Remote } from '@/components/home/Remote';
 import { Websites } from '@/components/home/Websites';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { homeFaq } from '@/config/faq';
+import { faqPage } from '@/lib/jsonld';
 import { Principles } from '@/components/home/Principles';
 import { Process } from '@/components/home/Process';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: 'Systems Architecture and Software Engineering | Tavnit',
   description:
     'Tavnit Technologies is a systems architecture and software engineering company. Custom software, cloud infrastructure, integrations and system recovery.',
-};
+  path: '/',
+});
 
 // Testimonials stay absent until real ones are supplied.
 export default function Home() {
   return (
     <SiteShell headerTone="dark">
+      <JsonLd data={faqPage(homeFaq)} />
       <Hero />
       <Marquee />
       <Intro />

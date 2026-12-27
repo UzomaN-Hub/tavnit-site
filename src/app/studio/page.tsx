@@ -1,4 +1,7 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/page-meta';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { breadcrumbs } from '@/lib/jsonld';
 import { ClosingCta } from '@/components/home/ClosingCta';
 import { Remote } from '@/components/home/Remote';
 import { Section } from '@/components/layout/Section';
@@ -7,16 +10,22 @@ import { PageHero } from '@/components/pages/PageHero';
 import { Drop } from '@/components/ui/Drop';
 import { principles } from '@/config/principles';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: 'About Tavnit Technologies | Software Engineering Company',
   description:
     'Tavnit Technologies is a systems architecture and software engineering company. Learn what the name means, how we work and the principles behind our engineering.',
-  alternates: { canonical: '/studio/' },
-};
+  path: '/studio/',
+});
 
 export default function StudioPage() {
   return (
     <SiteShell>
+      <JsonLd
+        data={breadcrumbs([
+          { name: 'Home', path: '/' },
+          { name: 'Studio', path: '/studio/' },
+        ])}
+      />
       <PageHero
         crumbs={[{ label: 'Home', href: '/' }, { label: 'Studio' }]}
         label="Studio"

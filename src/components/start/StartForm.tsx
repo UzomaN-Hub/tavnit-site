@@ -13,7 +13,9 @@ import { Input, Select, Textarea } from '@/components/ui/Input';
 import { budgetRanges, NOT_SURE } from '@/config/budget';
 import { capabilities } from '@/config/capabilities';
 import { site, whatsappUrl } from '@/config/site';
+import { track } from '@/lib/analytics';
 import { readAttribution } from '@/lib/attribution';
+import { readConsent } from '@/lib/consent';
 import {
   DESCRIPTION_MAX,
   NOT_SURE_CAPABILITY,
@@ -129,6 +131,8 @@ export function StartForm() {
   const hydrated = useRef(false);
   const pendingRetry = useRef(false);
   const submitting = status.kind === 'sending';
+  const started = useRef(false);
+  const eventId = useRef('');
 
   // Restore a draft, or start from ?capability=
   useEffect(() => {
@@ -270,6 +274,7 @@ export function StartForm() {
 
   const send = useCallback(async () => {
     setStatus({ kind: 'sending' });
+    if (!eventId.current) eventId.current = crypto.randomUUID();
     const payload = {
       capabilities: data.capabilities,
       description: data.description,
@@ -284,7 +289,8 @@ export function StartForm() {
       phone: data.phone || undefined,
       heardFrom: data.heardFrom || undefined,
       consent: data.consent,
-      marketingConsent: false,
+      marketingConsent: readConsent()?.marketing ?? false,
+      eventId: eventId.current,
       website: honeypot,
       turnstileToken: token,
       attribution: readAttribution(),
@@ -300,6 +306,11 @@ export function StartForm() {
           sessionStorage.removeItem(DRAFT_KEY);
         } catch {
           /* ignore */
+        }
+        try {
+          sessionStorage.setItem('tavnit.lead', eventId.current);
+        } catch {
+          /* the conversion event is optional */
         }
         router.push('/start/thank-you/');
         return;
@@ -384,7 +395,17 @@ export function StartForm() {
   ];
 
   return (
-    <form onSubmit={onSubmit} noValidate aria-busy={submitting} className="flex flex-col gap-8">
+    <form
+      onFocus={() => {
+        if (started.current) return;
+        started.current = true;
+        track('begin_lead_form', readConsent());
+      }}
+      onSubmit={onSubmit}
+      noValidate
+      aria-busy={submitting}
+      className="flex flex-col gap-8"
+    >
       <p className="label-mono text-muted" aria-live="polite">
         Step {step + 1} of 4
       </p>

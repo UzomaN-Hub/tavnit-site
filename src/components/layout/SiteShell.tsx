@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { AttributionCapture } from './AttributionCapture';
+import { LateConsent } from './LateConsent';
 import { CursorDot } from './CursorDot';
 import { Footer } from './Footer';
 import { Header } from './Header';
@@ -23,6 +24,7 @@ export function SiteShell({
         {children}
       </main>
       <Footer />
+      <LateConsent />
     </>
   );
 }
