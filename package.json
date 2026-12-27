@@ -20,7 +20,8 @@
     "worker:dev": "wrangler dev",
     "worker:deploy": "wrangler deploy",
     "images": "node scripts/optimize-images.mjs",
-    "docs:pdf": "node scripts/build-docs-pdf.mjs"
+    "docs:pdf": "node scripts/build-docs-pdf.mjs",
+    "og": "node scripts/make-og.mjs"
   },
   "pnpm": {
     "onlyBuiltDependencies": [

@@ -1,4 +1,7 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/page-meta';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { breadcrumbs, faqPage, service } from '@/lib/jsonld';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ClosingCta } from '@/components/home/ClosingCta';
@@ -27,11 +30,11 @@ export async function generateMetadata({
   const { slug } = await params;
   const c = capabilityBySlug(slug);
   if (!c) return {};
-  return {
+  return pageMeta({
     title: c.seoTitle,
     description: c.seoDescription,
-    alternates: { canonical: `/capabilities/${c.slug}/` },
-  };
+    path: `/capabilities/${c.slug}/`,
+  });
 }
 
 export default async function CapabilityPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -42,6 +45,21 @@ export default async function CapabilityPage({ params }: { params: Promise<{ slu
 
   return (
     <SiteShell>
+      <JsonLd
+        data={[
+          breadcrumbs([
+            { name: 'Home', path: '/' },
+            { name: 'Capabilities', path: '/capabilities/' },
+            { name: c.title, path: `/capabilities/${c.slug}/` },
+          ]),
+          service({
+            name: c.title,
+            description: c.seoDescription,
+            path: `/capabilities/${c.slug}/`,
+          }),
+          faqPage(c.faq),
+        ]}
+      />
       <PageHero
         crumbs={[
           { label: 'Home', href: '/' },

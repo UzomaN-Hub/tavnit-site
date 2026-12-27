@@ -1,4 +1,7 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/page-meta';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { breadcrumbs } from '@/lib/jsonld';
 import Link from 'next/link';
 import { ClosingCta } from '@/components/home/ClosingCta';
 import { Section } from '@/components/layout/Section';
@@ -7,16 +10,22 @@ import { PageHero } from '@/components/pages/PageHero';
 import { Drop } from '@/components/ui/Drop';
 import { capabilities } from '@/config/capabilities';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: 'Software Development and Engineering Capabilities | Tavnit',
   description:
     'What Tavnit Technologies builds and runs: custom software platforms, system architecture, cloud infrastructure, integrations, system recovery and websites.',
-  alternates: { canonical: '/capabilities/' },
-};
+  path: '/capabilities/',
+});
 
 export default function CapabilitiesIndex() {
   return (
     <SiteShell>
+      <JsonLd
+        data={breadcrumbs([
+          { name: 'Home', path: '/' },
+          { name: 'Capabilities', path: '/capabilities/' },
+        ])}
+      />
       <PageHero
         crumbs={[{ label: 'Home', href: '/' }, { label: 'Capabilities' }]}
         label="Capabilities"

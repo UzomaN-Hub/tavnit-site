@@ -1,5 +1,8 @@
 import type { Metadata } from 'next';
 import { Bricolage_Grotesque, IBM_Plex_Sans, IBM_Plex_Mono } from 'next/font/google';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { indexable, siteUrl } from '@/config/seo';
+import { organization } from '@/lib/jsonld';
 import '../styles/globals.css';
 
 const display = Bricolage_Grotesque({
@@ -23,9 +26,10 @@ const mono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: 'Tavnit Technologies',
   description: 'Tavnit Technologies is a systems architecture and software engineering company.',
-  robots: { index: false, follow: false },
+  robots: indexable ? { index: true, follow: true } : { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -35,6 +39,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main" className="skip-link">
           Skip to content
         </a>
+        <JsonLd data={organization()} />
         {children}
       </body>
     </html>

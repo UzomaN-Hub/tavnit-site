@@ -14,6 +14,9 @@ const routes = [
   ...slugs.map((s) => `/capabilities/${s}/`),
   '/approach/',
   '/studio/',
+  '/privacy/',
+  '/terms/',
+  '/cookies/',
 ];
 
 for (const route of routes) {
@@ -53,5 +56,35 @@ test('header nav reaches Capabilities, Approach and Studio', async ({ page, isMo
     await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: label }).click();
     await expect(page).toHaveURL(new RegExp(`${path}$`));
     await page.goto('/');
+  }
+});
+
+test('canonical, social tags and structured data are present on a capability page', async ({
+  page,
+}) => {
+  await page.goto('/capabilities/websites/');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    /\/capabilities\/websites\/$/,
+  );
+  await expect(page.locator('meta[property="og:title"]')).toHaveCount(1);
+  await expect(page.locator('meta[property="og:image"]')).toHaveCount(1);
+  const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
+  const types = blocks.flatMap((b) => {
+    const d = JSON.parse(b);
+    return (Array.isArray(d) ? d : [d]).map((x) => JSON.stringify(x['@type']));
+  });
+  for (const t of ['BreadcrumbList', 'Service', 'FAQPage']) {
+    expect(types.join(' ')).toContain(t);
+  }
+});
+
+test('thank-you page is noindex and the footer links all three legal pages', async ({ page }) => {
+  await page.goto('/start/thank-you/');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+  for (const name of ['Privacy', 'Terms', 'Cookies']) {
+    await expect(
+      page.getByRole('navigation', { name: 'Legal' }).getByRole('link', { name }),
+    ).toBeVisible();
   }
 });

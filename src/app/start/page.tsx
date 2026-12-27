@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/page-meta';
 import { Suspense } from 'react';
 import { Container } from '@/components/layout/Container';
 import { SiteShell } from '@/components/layout/SiteShell';
@@ -6,12 +7,12 @@ import { StartForm } from '@/components/start/StartForm';
 import { Button } from '@/components/ui/Button';
 import { site, whatsappUrl } from '@/config/site';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: 'Start a Project | Tavnit Technologies',
   description:
     'Tell Tavnit Technologies what you need built. Four short steps, and a person replies within minutes between 6am and 10pm WAT.',
-  alternates: { canonical: '/start/' },
-};
+  path: '/start/',
+});
 
 export default function StartPage() {
   return (

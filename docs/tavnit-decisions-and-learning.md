@@ -153,6 +153,14 @@ Every locked decision and why. Newest state is what counts. Planning sessions: 1
 - Google Ads enhanced conversions (hashed email) are not built yet: they need the Ads account and conversion label to test properly.
 - **Blocked on Uzoma:** GA4, Google Ads and Meta IDs, so nothing can be seen in DebugView or Events Manager yet. The cookie wording is a draft and should match the privacy policy.
 
+## 2026-12-27: Phase 7, legal pages and SEO
+- Added Privacy, Terms and Cookie pages, written from what the site actually does (fields collected, providers used, the cookie table). **They are drafts: a lawyer must review them before launch.** Items to confirm: governing law (written as Nigeria), the 24-month enquiry retention, and the registered name, CAC number, address and privacy email, which are marked `TODO_ASK_UZOMA` in the page source and will block the release test until supplied.
+- SEO: every page now gets a title, description, canonical and social tags from one helper (`src/lib/page-meta.ts`). `sitemap.xml` and `robots.txt` are generated at build. The thank-you page is noindex.
+- Launch switch: the site stays hidden from search engines (robots disallow and noindex) until `NEXT_PUBLIC_INDEXABLE=true` is set for the production build. Set `NEXT_PUBLIC_SITE_URL` to the real domain at the same time; until then canonical links use a placeholder address.
+- Structured data: Organization and ProfessionalService on all pages, BreadcrumbList on inner pages, Service and FAQPage on capability pages, FAQPage on Home (only where the FAQ is visible). Only facts we hold: no logo, address, founding date or ratings. "Area served" is Nigeria plus worldwide; confirm.
+- Social card `public/og.png` is an interim design in brand colours (`pnpm og` rebuilds it). Replace when the logo arrives.
+- Insights (MDX) deferred: the nav link stays hidden until the first article, and the MDX tooling adds a dependency we do not need yet. Add it with the first article.
+
 
 
 ---
