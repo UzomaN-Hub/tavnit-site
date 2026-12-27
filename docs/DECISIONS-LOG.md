@@ -152,3 +152,9 @@ Every locked decision and why. Newest state is what counts. Planning sessions: 1
 - Structured data: Organization and ProfessionalService on all pages, BreadcrumbList on inner pages, Service and FAQPage on capability pages, FAQPage on Home (only where the FAQ is visible). Only facts we hold: no logo, address, founding date or ratings. "Area served" is Nigeria plus worldwide; confirm.
 - Social card `public/og.png` is an interim design in brand colours (`pnpm og` rebuilds it). Replace when the logo arrives.
 - Insights (MDX) deferred: the nav link stays hidden until the first article, and the MDX tooling adds a dependency we do not need yet. Add it with the first article.
+
+## 2026-12-27: Phase 8 (part), hardening that does not need a live site
+- Added error pages (a page-level one with Reload, WhatsApp and phone, and a plain last-resort one), keyboard tests (skip link, cookie dialog focus, form with keyboard only) and a 404 test.
+- Cross-browser: `pnpm e2e:browsers` runs the whole browser suite on Firefox, the Safari engine (desktop) and the iPhone Safari engine as well as Chrome. All pass. One check (skip link) is skipped on Safari because Safari does not Tab to links by default.
+- CSP stays in report-only mode on purpose. It should be switched to enforcing only after a preview deployment with the real analytics and spam-check keys shows no violations.
+- **Still needs a live site or a person:** Observatory and securityheaders scans, NVDA and VoiceOver passes, a real mid-range Android over 4G, uptime monitor, DNS email records (SPF, DKIM, DMARC) and removal of every `TODO_ASK_UZOMA` marker.

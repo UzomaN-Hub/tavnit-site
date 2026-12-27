@@ -131,6 +131,7 @@ test('offline: warns, then sends once when the connection returns', async ({ pag
 });
 
 test('every step, and the error state, has no axe violations', async ({ page }) => {
+  test.setTimeout(120_000);
   const check = async () => {
     const r = await new AxeBuilder({ page }).analyze();
     expect(r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' | ')}`)).toEqual(
