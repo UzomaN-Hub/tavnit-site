@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { AttributionCapture } from './AttributionCapture';
 import { CursorDot } from './CursorDot';
 import { Footer } from './Footer';
 import { Header } from './Header';
@@ -15,6 +16,7 @@ export function SiteShell({
   return (
     <>
       <Motion />
+      <AttributionCapture />
       <CursorDot />
       <Header tone={headerTone} />
       <main id="main" className={headerTone === 'light' ? 'pt-[4.25rem]' : undefined}>
