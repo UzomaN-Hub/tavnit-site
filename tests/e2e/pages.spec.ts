@@ -12,6 +12,10 @@ const slugs = [
 const routes = [
   '/capabilities/',
   ...slugs.map((s) => `/capabilities/${s}/`),
+  '/nigeria/',
+  '/nigeria/lagos/',
+  '/nigeria/abuja/',
+  '/nigeria/port-harcourt/',
   '/approach/',
   '/studio/',
   '/privacy/',
@@ -87,4 +91,20 @@ test('thank-you page is noindex and the footer links all three legal pages', asy
       page.getByRole('navigation', { name: 'Legal' }).getByRole('link', { name }),
     ).toBeVisible();
   }
+});
+
+test('city page has Service structured data for its city, and links to the hub', async ({
+  page,
+}) => {
+  await page.goto('/nigeria/lagos/');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    /\/nigeria\/lagos\/$/,
+  );
+  const blocks = await page
+    .locator('script[type="application/ld+json"]')
+    .evaluateAll((els) => els.flatMap((e) => JSON.parse(e.textContent ?? '{}')));
+  const svc = blocks.find((b) => b['@type'] === 'Service');
+  expect(svc.areaServed).toEqual([{ '@type': 'City', name: 'Lagos' }]);
+  await expect(page.locator('main a[href="/nigeria/"]').first()).toBeVisible();
 });

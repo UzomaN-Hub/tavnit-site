@@ -65,6 +65,11 @@ export function Footer() {
                 </li>
               ))}
               <li>
+                <Link href="/nigeria/" className={link}>
+                  Nigeria
+                </Link>
+              </li>
+              <li>
                 <Link href="/start/" className={link}>
                   Start a project
                 </Link>

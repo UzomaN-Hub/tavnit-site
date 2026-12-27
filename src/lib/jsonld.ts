@@ -30,14 +30,22 @@ export const breadcrumbs = (items: readonly { name: string; path: string }[]) =>
   })),
 });
 
-export const service = (s: { name: string; description: string; path: string }) => ({
+export const service = (s: {
+  name: string;
+  description: string;
+  path: string;
+  /** A Nigerian city the service is offered in (remotely). Replaces the default area. */
+  city?: string;
+}) => ({
   '@context': 'https://schema.org',
   '@type': 'Service',
   name: s.name,
   description: s.description,
   url: `${siteUrl}${s.path}`,
   provider: { '@type': 'Organization', name: site.name, url: siteUrl },
-  areaServed: [{ '@type': 'Country', name: 'Nigeria' }, 'Worldwide'],
+  areaServed: s.city
+    ? [{ '@type': 'City', name: s.city }]
+    : [{ '@type': 'Country', name: 'Nigeria' }, 'Worldwide'],
 });
 
 /** Only for FAQs that are visible on the same page. */
