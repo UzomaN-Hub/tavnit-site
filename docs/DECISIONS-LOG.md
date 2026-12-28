@@ -169,3 +169,9 @@ Every locked decision and why. Newest state is what counts. Planning sessions: 1
 - Type scale down one step: base size 15px instead of 16px, everything in rem follows.
 - Project form shortened: step 4 is Full name, Country (list), Phone or WhatsApp (required), Email (optional, the confirmation email is sent only when given), How did you hear about us (list). Company and the existing-site link were removed. Description accepts a single word. Errors show under their field; sending problems show as one short line under the button, never as a box. Budget now starts at Under ₦500,000 / Under $500 (six ranges each; draft, review).
 - Form safety: text only (no file uploads), at most two web links in the description, control characters stripped, every value validated again on the server against fixed lists, HTML-escaped in emails, spam check and hidden trap field as before.
+
+## 2026-12-27: Nigeria city pages
+- Added `/nigeria/` and city pages for Lagos, Abuja and Port Harcourt (`src/config/cities.ts`). Enugu, Owerri, Uyo, Kano and Ibadan wait until these three show results.
+- Risk managed: Google treats near-identical city pages as doorway pages. Each page therefore has its own opening, its own list of what businesses there usually ask for, its own lead capabilities and its own questions. Shared text is limited to how we work.
+- No claims of an office, team, address or local clients. Every page says we work remotely. Structured data uses Service with the city as area served, never LocalBusiness or an address.
+- Websites are never the headline (CLAUDE.md), but they are always one of the first three capabilities on a city page and appear in the title, so "website development" searches still match.
