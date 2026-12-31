@@ -10,6 +10,7 @@ import { Industries } from '@/components/home/Industries';
 import { Intro } from '@/components/home/Intro';
 import { Marquee } from '@/components/home/Marquee';
 import { Remote } from '@/components/home/Remote';
+import { Testimonials } from '@/components/home/Testimonials';
 import { Websites } from '@/components/home/Websites';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { homeFaq } from '@/config/faq';
@@ -24,7 +25,6 @@ export const metadata: Metadata = pageMeta({
   path: '/',
 });
 
-// Testimonials stay absent until real ones are supplied.
 export default function Home() {
   return (
     <SiteShell headerTone="dark">
@@ -39,6 +39,7 @@ export default function Home() {
       <Principles />
       <Band />
       <Remote />
+      <Testimonials />
       <Faq />
       <ClosingCta />
     </SiteShell>
