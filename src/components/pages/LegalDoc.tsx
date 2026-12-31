@@ -30,17 +30,17 @@ export function LegalDoc({
         intro={intro}
       />
       <section
-        className="bg-bg pb-24 pt-4 md:pb-32"
+        className="bg-bg pb-14 pt-2 md:pb-16"
         aria-label={`${name} details`}
         data-path={path}
       >
         <Container>
           <p className="label-mono text-muted">Last updated {updated}</p>
-          <div className="mt-10 grid max-w-3xl gap-12">
+          <div className="mt-6 grid max-w-3xl gap-6">
             {sections.map((s) => (
               <div key={s.title} className="legal">
                 <h2 className="h3">{s.title}</h2>
-                <div className="mt-3 grid gap-3 text-muted">{s.body}</div>
+                <div className="mt-1.5 grid gap-2 text-muted">{s.body}</div>
               </div>
             ))}
           </div>

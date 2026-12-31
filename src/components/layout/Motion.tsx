@@ -43,6 +43,11 @@ export function Motion() {
         });
       }
 
+      if (!lite) {
+        document.documentElement.classList.add('drop-ready');
+        cleanups.push(() => document.documentElement.classList.remove('drop-ready'));
+      }
+
       const ctx = gsap.context(() => {
         // Headings: letters drop in together each time the heading comes into view.
         // The hero headline already played in CSS on load, so its first play is skipped.

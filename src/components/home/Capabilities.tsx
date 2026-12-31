@@ -7,7 +7,7 @@ import { Drop } from '@/components/ui/Drop';
 export function Capabilities() {
   return (
     <Section tone="alt" space="md" labelledBy="capabilities-title">
-      <div className="mb-14 flex flex-wrap items-end justify-between gap-6">
+      <div className="mb-9 flex flex-wrap items-end justify-between gap-6">
         <Drop
           as="h2"
           id="capabilities-title"

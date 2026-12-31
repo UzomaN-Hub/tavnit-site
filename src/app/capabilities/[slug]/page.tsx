@@ -84,7 +84,7 @@ export default async function CapabilityPage({ params }: { params: Promise<{ slu
       </Section>
 
       <Section space="md" labelledBy="deliver-title">
-        <div className="grid gap-10 md:grid-cols-12 md:gap-8">
+        <div className="grid gap-7 md:grid-cols-12 md:gap-8">
           <Drop as="h2" id="deliver-title" className="h2 md:col-span-4" text="What we deliver." />
           <ul className="md:col-span-8">
             {c.deliver.map((d) => (
@@ -98,7 +98,7 @@ export default async function CapabilityPage({ params }: { params: Promise<{ slu
       </Section>
 
       <Section tone="dark" space="md" labelledBy="runs-title" grid>
-        <div className="grid gap-10 md:grid-cols-12 md:gap-8">
+        <div className="grid gap-7 md:grid-cols-12 md:gap-8">
           <div className="md:col-span-4">
             <Drop as="h2" id="runs-title" className="h2" text="How the work runs." />
             <div className="mt-8">
@@ -122,7 +122,7 @@ export default async function CapabilityPage({ params }: { params: Promise<{ slu
       </Section>
 
       <Section tone="alt" space="md" labelledBy="faq-title">
-        <div className="grid gap-12 md:grid-cols-12 md:gap-8">
+        <div className="grid gap-8 md:grid-cols-12 md:gap-8">
           <Drop as="h2" id="faq-title" className="h2 md:col-span-4" text="Common questions." />
           <div className="md:col-span-8">
             <FaqList items={c.faq} prefix="cap" />

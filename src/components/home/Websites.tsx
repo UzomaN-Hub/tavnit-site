@@ -21,7 +21,7 @@ const points = [
 export function Websites() {
   return (
     <Section space="md" labelledBy="web-title">
-      <div className="grid items-stretch gap-12 md:grid-cols-12 md:gap-8">
+      <div className="grid items-stretch gap-8 md:grid-cols-12 md:gap-8">
         <div className="order-2 self-stretch md:order-1 md:col-span-6">
           <div className="crop h-full">
             <div

@@ -98,7 +98,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
       </PageHero>
 
       <Section tone="alt" space="md" labelledBy="asks-title">
-        <div className="grid gap-10 md:grid-cols-12 md:gap-8">
+        <div className="grid gap-7 md:grid-cols-12 md:gap-8">
           <Drop
             as="h2"
             id="asks-title"
@@ -117,7 +117,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
       </Section>
 
       <Section space="md" labelledBy="what-title">
-        <div className="grid gap-10 md:grid-cols-12 md:gap-8">
+        <div className="grid gap-7 md:grid-cols-12 md:gap-8">
           <Drop as="h2" id="what-title" className="h2 md:col-span-4" text="What we build." />
           <ul className="md:col-span-8">
             {ordered.map((cap) => (
@@ -138,7 +138,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
       </Section>
 
       <Section tone="dark" space="md" labelledBy="working-title" grid>
-        <div className="grid gap-10 md:grid-cols-12 md:gap-8">
+        <div className="grid gap-7 md:grid-cols-12 md:gap-8">
           <Drop
             as="h2"
             id="working-title"
@@ -157,7 +157,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
       </Section>
 
       <Section tone="alt" space="md" labelledBy="faq-title">
-        <div className="grid gap-12 md:grid-cols-12 md:gap-8">
+        <div className="grid gap-8 md:grid-cols-12 md:gap-8">
           <Drop as="h2" id="faq-title" className="h2 md:col-span-4" text="Common questions." />
           <div className="md:col-span-8">
             <FaqList items={c.faq} prefix="city" />

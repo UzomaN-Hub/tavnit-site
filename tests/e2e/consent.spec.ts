@@ -33,6 +33,28 @@ test('banner offers Accept all and Reject all, plus a link to manage settings an
   expect(r.violations.map((v) => v.id)).toEqual([]);
 });
 
+test('banner floats over the screen and stays in view while scrolling, until a choice is made', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await page.keyboard.press('Shift');
+  const banner = page.getByRole('region', { name: 'Cookie choice' });
+  await expect(banner).toBeVisible();
+  const inView = async () => {
+    const box = await banner.boundingBox();
+    const vh = page.viewportSize()!.height;
+    return !!box && box.y >= 0 && box.y + box.height <= vh + 1 && box.y > vh / 2;
+  };
+  expect(await banner.evaluate((el) => getComputedStyle(el).position)).toBe('fixed');
+  expect(await inView()).toBe(true);
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight / 2));
+  await page.waitForTimeout(400);
+  expect(await inView()).toBe(true);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForTimeout(400);
+  expect(await inView()).toBe(true);
+});
+
 test('Reject all hides the banner, is remembered, sets no cookies and loads nothing', async ({
   page,
 }) => {

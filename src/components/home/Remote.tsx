@@ -6,7 +6,7 @@ import { site, whatsappUrl } from '@/config/site';
 export function Remote() {
   return (
     <Section tone="dark" space="lg" labelledBy="remote-title" grid>
-      <div className="grid gap-12 md:grid-cols-12 md:gap-8">
+      <div className="grid gap-8 md:grid-cols-12 md:gap-8">
         <div className="md:col-span-7">
           <p className="label-mono text-d-accent">Reach</p>
           <h2 id="remote-title" data-drop className="h2-xl drop-run mt-5">

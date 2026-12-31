@@ -17,7 +17,7 @@ export default function ThankYouPage() {
   return (
     <SiteShell>
       <LeadEvent />
-      <section aria-labelledby="thanks-title" className="grid-bg on-paper bg-bg py-24 md:py-32">
+      <section aria-labelledby="thanks-title" className="grid-bg on-paper bg-bg py-14 md:py-20">
         <Container>
           <p className="label-mono text-muted">Request received</p>
           <h1 id="thanks-title" className="h1 mt-4">

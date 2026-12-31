@@ -12,7 +12,7 @@ export function Hero() {
       aria-labelledby="hero-title"
       className="hero-bg grid-bg on-dark overflow-hidden text-d-text"
     >
-      <div className="wrap grid items-center gap-10 pb-16 pt-32 md:min-h-[44rem] md:grid-cols-12 md:gap-6 md:pb-20 md:pt-36">
+      <div className="wrap grid items-center gap-7 pb-11 pt-28 md:min-h-[36rem] md:grid-cols-12 md:gap-6 md:pb-14 md:pt-32">
         <div className="md:col-span-7">
           <p
             className="label-mono hero-fade text-d-muted"

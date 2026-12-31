@@ -19,10 +19,10 @@ export default function StartPage() {
     <SiteShell>
       <section
         aria-labelledby="start-title"
-        className="grid-bg on-paper bg-bg pb-20 pt-12 md:pb-28 md:pt-16"
+        className="grid-bg on-paper bg-bg pb-12 pt-9 md:pb-16 md:pt-11"
       >
         <Container>
-          <div className="grid gap-12 md:grid-cols-12 md:gap-8">
+          <div className="grid gap-8 md:grid-cols-12 md:gap-8">
             <div className="md:col-span-5">
               <p className="label-mono text-muted">Start a project</p>
               <h1 id="start-title" className="h1 mt-4">

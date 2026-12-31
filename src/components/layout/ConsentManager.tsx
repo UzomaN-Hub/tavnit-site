@@ -69,7 +69,7 @@ export function ConsentManager({ openOnMount = false }: { openOnMount?: boolean 
       {ready && !choice ? (
         <section
           aria-label="Cookie choice"
-          className="hero-bg on-dark fixed inset-x-3 bottom-3 z-50 overflow-hidden rounded-[8px] border border-d-text/15 px-4 py-3 text-d-text shadow-lg sm:right-auto sm:max-w-sm md:bottom-5 md:left-5"
+          className="hero-bg on-dark fixed! inset-x-3 bottom-3 z-50 overflow-hidden rounded-[8px] border border-d-text/15 px-4 py-3 text-d-text shadow-lg sm:right-auto sm:max-w-sm md:bottom-5 md:left-5"
         >
           <p className="text-[0.8125rem] leading-snug text-d-text/90">
             We use a few cookies to see how the site is used and to measure our ads. Nothing
