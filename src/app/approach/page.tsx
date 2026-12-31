@@ -75,7 +75,7 @@ export default function ApproachPage() {
         <h2 id="notes-title" className="sr-only">
           Working practices
         </h2>
-        <div className="grid gap-12 md:grid-cols-3 md:gap-10">
+        <div className="grid gap-8 md:grid-cols-3 md:gap-7">
           {notes.map((n) => (
             <div key={n.id} className="rule-top relative pt-6" data-ruled>
               <Drop as="h3" by="word" className="h3" text={n.title} />

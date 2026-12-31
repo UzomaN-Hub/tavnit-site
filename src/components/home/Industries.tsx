@@ -15,7 +15,7 @@ const industries = [
 export function Industries() {
   return (
     <Section tone="alt" space="md" labelledBy="ind-title">
-      <div className="grid gap-10 md:grid-cols-12 md:gap-8">
+      <div className="grid gap-7 md:grid-cols-12 md:gap-8">
         <div className="md:col-span-4">
           <p className="label-mono text-accent">Where we work</p>
           <Drop as="h2" id="ind-title" className="h2 mt-5" text="Industries we can serve." />

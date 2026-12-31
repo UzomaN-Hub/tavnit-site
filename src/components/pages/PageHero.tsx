@@ -22,10 +22,10 @@ export function PageHero({
   return (
     <section
       aria-labelledby="page-title"
-      className="grid-bg on-paper bg-bg pb-14 pt-12 md:pb-20 md:pt-16"
+      className="grid-bg on-paper bg-bg pb-9 pt-10 md:pb-12 md:pt-12"
     >
       <Container>
-        <nav aria-label="Breadcrumb" className="mb-10 text-sm text-muted">
+        <nav aria-label="Breadcrumb" className="mb-6 text-sm text-muted">
           <ol className="flex flex-wrap items-center gap-x-2">
             {crumbs.map((c, i) => (
               <li key={c.label} className="flex items-center gap-2">

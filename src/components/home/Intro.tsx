@@ -5,7 +5,7 @@ import { Drop } from '@/components/ui/Drop';
 export function Intro() {
   return (
     <Section space="lg" labelledBy="intro-title" grid>
-      <div className="grid items-center gap-12 md:grid-cols-12 md:gap-8">
+      <div className="grid items-center gap-8 md:grid-cols-12 md:gap-8">
         <div className="md:col-span-6">
           <p className="label-mono text-accent">What we do</p>
           <Drop

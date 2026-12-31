@@ -17,7 +17,7 @@ export function Footer() {
   return (
     <footer className="on-dark bg-ink text-d-text">
       <Container>
-        <div className="flex flex-col gap-8 border-b border-d-text/15 py-14 md:flex-row md:items-end md:justify-between md:py-16">
+        <div className="flex flex-col gap-8 border-b border-d-text/15 py-9 md:flex-row md:items-end md:justify-between md:py-11">
           <div>
             <Logo />
             <p className="mt-5 max-w-md text-d-muted">
@@ -35,7 +35,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="grid gap-x-10 gap-y-12 py-14 sm:grid-cols-2 md:grid-cols-12 md:py-16">
+        <div className="grid gap-x-10 gap-y-8 py-9 sm:grid-cols-2 md:grid-cols-12 md:py-11">
           <nav aria-label="Capabilities" className="sm:col-span-2 md:col-span-4">
             <h2 className={heading}>Capabilities</h2>
             <ul>

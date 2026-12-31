@@ -7,7 +7,7 @@ import { Drop } from '@/components/ui/Drop';
 export function Process() {
   return (
     <Section space="md" labelledBy="process-title">
-      <div className="grid gap-12 md:grid-cols-12 md:gap-8">
+      <div className="grid gap-8 md:grid-cols-12 md:gap-8">
         <div className="md:col-span-4">
           <Drop as="h2" id="process-title" className="h2" text="How an engagement runs." />
           <div className="mt-8">
@@ -15,7 +15,7 @@ export function Process() {
               Read our approach
             </Button>
           </div>
-          <div className="crop mt-12">
+          <div className="crop mt-8">
             <div className="frame-img aspect-[4/3]" data-clip>
               <Picture
                 widths={[640, 1000, 1500]}

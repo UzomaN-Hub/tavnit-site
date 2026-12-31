@@ -47,7 +47,7 @@ export default function StudioPage() {
 
       <Section space="md" labelledBy="beliefs-title">
         <Drop as="h2" id="beliefs-title" className="h2 max-w-3xl" text="What we hold to." />
-        <dl className="mt-12 grid gap-x-16 gap-y-10 md:grid-cols-2">
+        <dl className="mt-8 grid gap-x-10 gap-y-7 md:grid-cols-2">
           {principles.map((p) => (
             <div key={p.title} className="rule-top relative pt-6" data-ruled>
               <Drop as="dt" by="word" className="h3" text={p.title} />
