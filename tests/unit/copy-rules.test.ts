@@ -11,12 +11,15 @@ function walk(dir: string): string[] {
   });
 }
 
-const FILES = [...walk('src/components'), ...walk('src/app'), 'src/config/capabilities.ts'].filter(
-  (f) => {
-    const p = f.split('\\').join('/');
-    return /\.tsx?$/.test(p) && !p.endsWith('.dev.tsx') && !p.includes('/dev/');
-  },
-);
+const FILES = [
+  ...walk('src/components'),
+  ...walk('src/app'),
+  'src/config/capabilities.ts',
+  'src/config/cities.ts',
+].filter((f) => {
+  const p = f.split('\\').join('/');
+  return /\.tsx?$/.test(p) && !p.endsWith('.dev.tsx') && !p.includes('/dev/');
+});
 
 const BANNED = new Set([
   'real',
