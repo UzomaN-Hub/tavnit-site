@@ -25,6 +25,9 @@
     "e2e:browsers": "node scripts/e2e-browsers.mjs"
   },
   "pnpm": {
+    "overrides": {
+      "ws": ">=8.23.2"
+    },
     "onlyBuiltDependencies": [
       "sharp",
       "esbuild",
