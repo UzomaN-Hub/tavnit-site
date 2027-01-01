@@ -44,7 +44,7 @@ export function Hero() {
               Start a project
             </Button>
             <Button href={whatsappUrl()} variant="whatsapp" tone="dark">
-              Message us on WhatsApp
+              WhatsApp or call
             </Button>
           </div>
           <p

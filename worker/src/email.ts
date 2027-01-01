@@ -46,12 +46,7 @@ function rows(d: ContactData): Row[] {
 
 export function notificationEmail(d: ContactData) {
   const present = rows(d).filter((r): r is [string, string] => Boolean(r[1]));
-  const text = [
-    ...present.map(([k, v]) => `${k}: ${v}`),
-    '',
-    'Project description:',
-    d.description,
-  ].join('\n');
+  const text = [...present.map(([k, v]) => `${k}: ${v}`)].join('\n');
   const html = `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#222226">
 <h2 style="font-size:18px;margin:0 0 12px">New project enquiry</h2>
 <table style="border-collapse:collapse">${present
@@ -60,8 +55,6 @@ export function notificationEmail(d: ContactData) {
         `<tr><td style="padding:4px 16px 4px 0;color:#57554f;vertical-align:top">${escapeHtml(k)}</td><td style="padding:4px 0">${escapeHtml(v)}</td></tr>`,
     )
     .join('')}</table>
-<h3 style="font-size:15px;margin:20px 0 6px">Project description</h3>
-<p style="white-space:pre-wrap;margin:0">${escapeHtml(d.description)}</p>
 </div>`;
   return { subject: oneLine(`New project enquiry from ${d.name}`), text, html };
 }

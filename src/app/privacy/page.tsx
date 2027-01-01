@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { LegalDoc } from '@/components/pages/LegalDoc';
-import { site, whatsappUrl } from '@/config/site';
+import { emailUrl, site, whatsappUrl } from '@/config/site';
 import { pageMeta } from '@/lib/page-meta';
 
 export const metadata: Metadata = pageMeta({
@@ -35,7 +35,11 @@ export default function PrivacyPage() {
                 United Kingdom and European Union, the GDPR.
               </p>
               <p>
-                You can reach us by phone on{' '}
+                You can reach us by email at{' '}
+                <a className={link} href={emailUrl()}>
+                  {site.email}
+                </a>
+                , by phone on{' '}
                 <a className={link} href={`tel:${site.phoneTel}`}>
                   {site.phoneDisplay}
                 </a>{' '}
@@ -43,7 +47,7 @@ export default function PrivacyPage() {
                 <a className={link} href={whatsappUrl()}>
                   WhatsApp
                 </a>
-                . Use either to ask a privacy question or to use any of your rights below.
+                . Use any of them to ask a privacy question or to use any of your rights below.
               </p>
             </>
           ),
@@ -54,9 +58,8 @@ export default function PrivacyPage() {
             <>
               <p>
                 When you send a project request we collect the details you type into the form: your
-                name, work email, country, a description of what you need, a timeline and a budget
-                range. Company, phone number, a link to an existing site and how you heard about us
-                are optional.
+                name, email address, phone number, country, a description of what you need, a
+                timeline and a budget range. How you heard about us is optional.
               </p>
               <p>
                 We also record where your visit came from: the campaign tags in the link you

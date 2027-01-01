@@ -8,11 +8,11 @@ import { ChipGroup } from '@/components/ui/ChipGroup';
 import { Checkbox } from '@/components/ui/Checkbox';
 import { CurrencyToggle, useCurrency } from '@/components/ui/CurrencyToggle';
 import type { Currency } from '@/components/ui/CurrencyToggle';
-import { Input, Select, Textarea } from '@/components/ui/Input';
+import { Input, Select } from '@/components/ui/Input';
 import { budgetRanges, NOT_SURE } from '@/config/budget';
 import { capabilities } from '@/config/capabilities';
 import { countries, countryByCode, heardFromOptions } from '@/config/countries';
-import { site, whatsappUrl } from '@/config/site';
+import { emailUrl, site, whatsappUrl } from '@/config/site';
 import { track } from '@/lib/analytics';
 import { readAttribution } from '@/lib/attribution';
 import { readConsent } from '@/lib/consent';
@@ -20,7 +20,6 @@ import { NOT_SURE_CAPABILITY, contactSchema, fieldErrors, timelines } from '@/li
 
 type Data = {
   capabilities: string[];
-  description: string;
   timeline: string;
   budget: string;
   name: string;
@@ -33,7 +32,6 @@ type Data = {
 
 const empty: Data = {
   capabilities: [],
-  description: '',
   timeline: '',
   budget: '',
   name: '',
@@ -53,16 +51,11 @@ const FORM_CAPABILITIES = [
   'integrations-automation',
   'system-recovery',
 ] as const;
-const STEP_TITLES = [
-  'What do you need?',
-  'About the project.',
-  'Budget.',
-  'Your details.',
-] as const;
+const STEP_TITLES = ['What do you need?', 'Timing and budget.', 'Your details.'] as const;
+const LAST_STEP = STEP_TITLES.length - 1;
 const STEP_FIELDS: readonly (readonly (keyof Data)[])[] = [
   ['capabilities'],
-  ['description', 'timeline'],
-  ['budget'],
+  ['timeline', 'budget'],
   ['name', 'country', 'phone', 'email', 'heardFrom', 'consent'],
 ];
 
@@ -142,7 +135,7 @@ export function StartForm() {
       if (raw) {
         const saved = JSON.parse(raw) as { data: Data; step: number };
         next = { ...empty, ...saved.data };
-        at = Math.min(Math.max(saved.step, 0), 3);
+        at = Math.min(Math.max(saved.step, 0), LAST_STEP);
         didRestore = JSON.stringify(next) !== JSON.stringify(empty);
       }
     } catch {
@@ -201,7 +194,7 @@ export function StartForm() {
 
   // Turnstile loads only when the last step opens
   useEffect(() => {
-    if (step !== 3) return;
+    if (step !== LAST_STEP) return;
     if (!SITE_KEY) return;
     let cancelled = false;
     loadTurnstile()
@@ -236,7 +229,6 @@ export function StartForm() {
     const pick = Object.fromEntries(keys.map((k) => [k, true])) as Record<string, true>;
     const probe = {
       ...data,
-      email: data.email || undefined,
       heardFrom: data.heardFrom || undefined,
     };
     const res = contactSchema.pick(pick as never).safeParse(probe);
@@ -282,12 +274,10 @@ export function StartForm() {
     if (!eventId.current) eventId.current = crypto.randomUUID();
     const payload = {
       capabilities: data.capabilities,
-      description: data.description,
       timeline: data.timeline,
       currency,
       budget: data.budget,
       name: data.name,
-      email: data.email || undefined,
       country: data.country,
       phone: data.phone,
       heardFrom: data.heardFrom || undefined,
@@ -365,8 +355,8 @@ export function StartForm() {
   function onSubmit(e: FormEvent) {
     e.preventDefault();
     if (submitting) return;
-    if (step < 3) return next();
-    const found = validateStep(3);
+    if (step < LAST_STEP) return next();
+    const found = validateStep(LAST_STEP);
     if (!token && !found.form) {
       found.turnstile = 'Please wait for the spam check to finish, then send again.';
     }
@@ -415,7 +405,7 @@ export function StartForm() {
     >
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <p className="label-mono text-muted" aria-live="polite">
-          Step {step + 1} of 4
+          Step {step + 1} of {STEP_TITLES.length}
         </p>
         {restored ? (
           <p className="text-[0.8125rem] text-muted">
@@ -448,13 +438,6 @@ export function StartForm() {
 
         {step === 1 ? (
           <>
-            <Textarea
-              label="Tell us what you have in mind"
-              hint="A few words is enough. We’ll ask for the rest when we talk."
-              value={data.description}
-              onChange={(e) => set('description', e.target.value)}
-              error={errors.description}
-            />
             <Select
               label="When do you need it?"
               placeholder="Choose a timeline"
@@ -463,11 +446,6 @@ export function StartForm() {
               onChange={(e) => set('timeline', e.target.value)}
               error={errors.timeline}
             />
-          </>
-        ) : null}
-
-        {step === 2 ? (
-          <>
             <CurrencyToggle value={currency} onChange={setCurrency} />
             <ChipGroup
               legend="Budget range"
@@ -480,7 +458,7 @@ export function StartForm() {
           </>
         ) : null}
 
-        {step === 3 ? (
+        {step === 2 ? (
           <>
             <div className="grid gap-4 sm:grid-cols-2">
               <Input
@@ -511,7 +489,6 @@ export function StartForm() {
               />
               <Input
                 label="Email"
-                optional
                 type="email"
                 inputMode="email"
                 autoComplete="email"
@@ -568,7 +545,7 @@ export function StartForm() {
             Back
           </Button>
         ) : null}
-        {step < 3 ? (
+        {step < LAST_STEP ? (
           <Button type="submit">Continue</Button>
         ) : (
           <Button type="submit" loading={submitting}>
@@ -601,12 +578,12 @@ export function StartForm() {
               >
                 message us on WhatsApp
               </a>{' '}
-              or call{' '}
+              or{' '}
               <a
                 className="font-medium text-ink underline underline-offset-4 hover:no-underline"
-                href={`tel:${site.phoneTel}`}
+                href={emailUrl()}
               >
-                {site.phoneDisplay}
+                email {site.email}
               </a>
               .
             </>

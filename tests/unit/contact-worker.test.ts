@@ -16,7 +16,6 @@ const env: ContactEnv = {
 
 const valid = {
   capabilities: ['system-architecture'],
-  description: 'We need a system that connects our clinics and keeps patient records in one place.',
   timeline: 'asap',
   currency: 'NGN',
   budget: 'ngn-2',
@@ -71,7 +70,7 @@ describe('POST /api/contact', () => {
   });
 
   it('rejects a body over the cap with 413, whatever Content-Length says', async () => {
-    const big = JSON.stringify({ ...valid, description: 'x'.repeat(MAX_BODY_BYTES + 10) });
+    const big = JSON.stringify({ ...valid, name: 'x'.repeat(MAX_BODY_BYTES + 10) });
     expect((await handleContact(req(big), env, okFetch())).status).toBe(413);
   });
 
@@ -156,24 +155,14 @@ describe('POST /api/contact', () => {
 describe('form rules', () => {
   const parse = (over: Record<string, unknown>) => contactSchema.safeParse({ ...valid, ...over });
 
-  it('accepts a one-word description', () => {
-    expect(parse({ description: 'Website' }).success).toBe(true);
+  it('has no free-text project description; one sent by an old form is ignored', () => {
+    const r = parse({ description: 'see https://a.example https://b.example https://c.example' });
+    expect(r.success).toBe(true);
+    expect(r.success && 'description' in r.data).toBe(false);
   });
 
-  it('rejects an empty description', () => {
-    expect(parse({ description: '  ' }).success).toBe(false);
-  });
-
-  it('allows an email to be left out, and sends only the team notification then', async () => {
-    const f = okFetch();
-    const { email: _email, ...noEmail } = valid;
-    void _email;
-    const res = await handleContact(req(noEmail), env, f);
-    expect(res.status).toBe(200);
-    const mail = (f as unknown as ReturnType<typeof vi.fn>).mock.calls.filter(
-      (c) => host(c[0]) === 'api.resend.com',
-    );
-    expect(mail).toHaveLength(1);
+  it('keeps the name short so it cannot carry a message', () => {
+    expect(parse({ name: 'A'.repeat(101) }).success).toBe(false);
   });
 
   it('requires a phone or WhatsApp number', () => {
@@ -189,17 +178,6 @@ describe('form rules', () => {
     expect(parse({ heardFrom: 'facebook' }).success).toBe(true);
     expect(parse({ heardFrom: '<script>' }).success).toBe(false);
   });
-
-  it('turns away messages stuffed with web links', () => {
-    const links = 'see https://a.example https://b.example https://c.example';
-    expect(parse({ description: links }).success).toBe(false);
-    expect(parse({ description: 'Our site is https://a.example' }).success).toBe(true);
-  });
-
-  it('removes control characters from the description', () => {
-    const r = parse({ description: 'Hello\u0000 there\u0007' });
-    expect(r.success && r.data.description).toBe('Hello there');
-  });
 });
 
 describe('email safety', () => {
@@ -208,7 +186,6 @@ describe('email safety', () => {
     const data = contactSchema.parse({
       ...valid,
       name: `Ada ${evil}`,
-      description: `${evil} `.repeat(5),
     });
     const { html } = notificationEmail(data);
     expect(html).not.toContain('<script>');

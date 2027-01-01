@@ -14,5 +14,7 @@ export const site = {
   replyTime: '5 minutes', // supplied by Uzoma; confirm wording before publishing
 } as const;
 
+export const emailUrl = () => `mailto:${site.email}`;
+
 export const whatsappUrl = (text?: string) =>
   `https://wa.me/${site.whatsappNumber}${text ? `?text=${encodeURIComponent(text)}` : ''}`;

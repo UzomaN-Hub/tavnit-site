@@ -14,7 +14,7 @@ import { Drop } from '@/components/ui/Drop';
 import { FaqList } from '@/components/ui/FaqList';
 import { capabilities, capabilityBySlug } from '@/config/capabilities';
 import { processSteps } from '@/config/process';
-import { whatsappUrl } from '@/config/site';
+import { emailUrl, whatsappUrl } from '@/config/site';
 
 export const dynamicParams = false;
 
@@ -72,7 +72,10 @@ export default async function CapabilityPage({ params }: { params: Promise<{ slu
       >
         <Button href={`/start/?capability=${c.slug}`}>Start a project</Button>
         <Button href={whatsappUrl()} variant="whatsapp">
-          Message us on WhatsApp
+          WhatsApp or call
+        </Button>
+        <Button href={emailUrl()} variant="outline">
+          Email us
         </Button>
       </PageHero>
 

@@ -10,11 +10,13 @@ export const organization = () => ({
   description:
     'Tavnit Technologies is a systems architecture and software engineering company that designs, builds and runs software for businesses.',
   telephone: site.phoneTel,
+  email: site.email,
   areaServed: [{ '@type': 'Country', name: 'Nigeria' }, 'Worldwide'],
   contactPoint: {
     '@type': 'ContactPoint',
     contactType: 'sales',
     telephone: site.phoneTel,
+    email: site.email,
     availableLanguage: 'English',
   },
 });

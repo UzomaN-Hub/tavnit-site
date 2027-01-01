@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { capabilities } from '@/config/capabilities';
 import { legalLinks, navLinks } from '@/config/nav';
-import { site, whatsappUrl } from '@/config/site';
+import { emailUrl, site, whatsappUrl } from '@/config/site';
 import { Button } from '@/components/ui/Button';
 import { BackToTop } from './BackToTop';
 import { CookieSettingsButton } from './CookieSettingsButton';
@@ -30,7 +30,10 @@ export function Footer() {
               Start a project
             </Button>
             <Button href={whatsappUrl()} variant="whatsapp" tone="dark">
-              Message us on WhatsApp
+              WhatsApp or call
+            </Button>
+            <Button href={emailUrl()} variant="outline" tone="dark">
+              Email us
             </Button>
           </div>
         </div>
@@ -81,16 +84,22 @@ export function Footer() {
             <h2 className={heading}>Contact</h2>
             <ul>
               <li>
-                <a href={`tel:${site.phoneTel}`} className={link}>
-                  Call us
+                <a href={whatsappUrl()} className={link} rel="noopener noreferrer" target="_blank">
+                  WhatsApp or call
+                </a>
+                <a
+                  href={`tel:${site.phoneTel}`}
+                  className="-mt-1 block pb-2 text-sm text-d-muted hover:text-d-text"
+                >
+                  {site.phoneDisplay}
                 </a>
               </li>
               <li>
-                <a href={whatsappUrl()} className={link} rel="noopener noreferrer" target="_blank">
-                  WhatsApp
+                <a href={emailUrl()} className={link}>
+                  {site.email}
                 </a>
               </li>
-              {/* Email, CAC number and registered address render here once supplied. */}
+              {/* CAC number and registered address render here once supplied. */}
             </ul>
             <p className="mt-4 max-w-[16rem] text-sm text-d-muted">
               Replies within 5 minutes, 6am to 10pm WAT.

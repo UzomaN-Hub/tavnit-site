@@ -4,7 +4,7 @@ import { Container } from '@/components/layout/Container';
 import { SiteShell } from '@/components/layout/SiteShell';
 import { LeadEvent } from '@/components/start/LeadEvent';
 import { Button } from '@/components/ui/Button';
-import { site, whatsappUrl } from '@/config/site';
+import { emailUrl, site, whatsappUrl } from '@/config/site';
 
 export const metadata: Metadata = pageMeta({
   title: 'Request Received | Tavnit Technologies',
@@ -35,7 +35,10 @@ export default function ThankYouPage() {
           </ul>
           <div className="mt-10 flex flex-wrap gap-4">
             <Button href={whatsappUrl()} variant="whatsapp">
-              Message us on WhatsApp
+              WhatsApp or call
+            </Button>
+            <Button href={emailUrl()} variant="outline">
+              Email us
             </Button>
             <Button href="/capabilities/" variant="secondary">
               See our capabilities

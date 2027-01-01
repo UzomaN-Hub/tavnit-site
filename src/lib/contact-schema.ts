@@ -15,11 +15,6 @@ export const timelines = [
   { value: 'flexible', label: 'Flexible' },
 ] as const;
 
-export const DESCRIPTION_MIN = 1;
-/** Free text may mention a site or two. More than this is almost always spam or a phishing attempt. */
-export const DESCRIPTION_MAX_LINKS = 2;
-export const DESCRIPTION_MAX = 3000;
-
 const optionalText = (max: number) =>
   z
     .string()
@@ -45,19 +40,6 @@ export const contactSchema = z.object({
     .array(z.enum(capabilityIds))
     .min(1, 'Choose at least one option, or “Not sure yet”.')
     .max(capabilityIds.length),
-  description: z
-    .string()
-    .trim()
-    .transform((v) => v.replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, ''))
-    .pipe(
-      z
-        .string()
-        .min(DESCRIPTION_MIN, 'Tell us a few words about what you need.')
-        .max(DESCRIPTION_MAX, `Please keep this under ${DESCRIPTION_MAX} characters.`)
-        .refine((v) => (v.match(/(https?:\/\/|www\.)/gi)?.length ?? 0) <= DESCRIPTION_MAX_LINKS, {
-          message: 'Please leave out web links for now. We will ask for them when we reply.',
-        }),
-    ),
   timeline: z.enum(['asap', '1-3-months', '3-6-months', 'flexible'], {
     error: 'Choose a timeline.',
   }),
@@ -69,12 +51,11 @@ export const contactSchema = z.object({
     .min(2, 'Enter your full name.')
     .max(100, 'Please keep this under 100 characters.'),
   email: z
-    .string()
+    .string({ error: 'Enter your email address.' })
     .trim()
+    .min(1, 'Enter your email address.')
     .max(200, 'Please keep this under 200 characters.')
-    .optional()
-    .transform((v) => (v ? v : undefined))
-    .refine((v) => v === undefined || z.email().safeParse(v).success, {
+    .refine((v) => z.email().safeParse(v).success, {
       message: 'Enter a valid email address, such as name@company.com.',
     }),
   country: z.enum(countryNames as [string, ...string[]], { error: 'Choose your country.' }),
