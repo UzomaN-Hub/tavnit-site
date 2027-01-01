@@ -5,6 +5,9 @@ import { allBudgetIds } from '../config/budget';
 import { capabilities } from '../config/capabilities';
 import { countryNames, heardFromOptions } from '../config/countries';
 
+// Never compile validators with eval. The site's security policy forbids it, and it is not needed here.
+z.config({ jitless: true });
+
 export const NOT_SURE_CAPABILITY = 'not-sure';
 export const capabilityIds = [...capabilities.map((c) => c.slug), NOT_SURE_CAPABILITY] as const;
 

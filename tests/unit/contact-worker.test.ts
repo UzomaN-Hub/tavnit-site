@@ -47,6 +47,32 @@ function okFetch() {
   }) as unknown as typeof fetch & ReturnType<typeof vi.fn>;
 }
 
+function turnstileFetch(hostname: string) {
+  return vi.fn(async (url: string | URL | Request) => {
+    if (host(String(url)) === 'challenges.cloudflare.com')
+      return Response.json({ success: true, hostname });
+    return Response.json({ id: 'x' });
+  }) as unknown as typeof fetch & ReturnType<typeof vi.fn>;
+}
+
+describe('spam check and response headers', () => {
+  it('refuses a pass that was earned on a different site', async () => {
+    const res = await handleContact(req(valid), env, turnstileFetch('evil.example'));
+    expect(res.status).toBe(403);
+  });
+
+  it('accepts a pass earned on an allowed site', async () => {
+    const res = await handleContact(req(valid), env, turnstileFetch(new URL(ORIGIN).hostname));
+    expect(res.status).toBe(200);
+  });
+
+  it('marks API responses as not sniffable and not cacheable', async () => {
+    const res = await handleContact(req(valid), env, okFetch());
+    expect(res.headers.get('X-Content-Type-Options')).toBe('nosniff');
+    expect(res.headers.get('Cache-Control')).toBe('no-store');
+  });
+});
+
 describe('POST /api/contact', () => {
   it('rejects other methods with 405', async () => {
     const res = await handleContact(req(valid, { method: 'GET' }), env, okFetch());

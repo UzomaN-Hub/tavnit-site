@@ -182,3 +182,10 @@ Every locked decision and why. Newest state is what counts. Planning sessions: 1
 - The project form now requires an email address (phone stays required). Country stays: it is prefilled from the visitor's location, selects the budget currency and matters for data protection, so it costs the visitor nothing.
 - Launching without a CAC number. Legal pages do not claim a registered company. Company facts are null until supplied.
 - Indexing stays off until `NEXT_PUBLIC_INDEXABLE` is set to true after the live form is tested end to end.
+
+## 2027-01-01: Security hardening before the first deploy
+- Content security policy now enforces (was report-only). Checked in a real browser with every tracker and the spam check active: no violations. Images may come from any secure address because Google's audience pixel loads from country-specific Google addresses; scripts and connections stay on a short named list. No `unsafe-eval`: validation no longer compiles code at runtime (`jitless`).
+- Contact form: rate limit (5 requests a minute per visitor address) is now configured on the Worker; the spam-check response must name one of our own hostnames; API responses carry `nosniff`.
+- The extra public `workers.dev` address and preview addresses are switched off, so the site exists only on tavnittech.com.
+- Added `/.well-known/security.txt` and extra Permissions-Policy entries.
+- Still open outside the code: DMARC record, DNSSEC activation, 2FA check on every account, narrowing the Cloudflare API token to the one domain, GitHub Dependabot alerts.
