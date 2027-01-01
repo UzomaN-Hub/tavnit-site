@@ -1,7 +1,7 @@
 import { Button } from '@/components/ui/Button';
 import { Section } from '@/components/layout/Section';
 import { DropText } from '@/components/ui/Drop';
-import { site, whatsappUrl } from '@/config/site';
+import { emailUrl, whatsappUrl } from '@/config/site';
 
 export function Remote() {
   return (
@@ -24,10 +24,10 @@ export function Remote() {
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-3">
             <Button href={whatsappUrl()} variant="whatsapp" tone="dark">
-              Message us on WhatsApp
+              WhatsApp or call
             </Button>
-            <Button href={`tel:${site.phoneTel}`} variant="outline" tone="dark">
-              Call us
+            <Button href={emailUrl()} variant="outline" tone="dark">
+              Email us
             </Button>
           </div>
           <div className="mt-3">

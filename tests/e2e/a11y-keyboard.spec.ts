@@ -47,5 +47,5 @@ test('every page can be used with the keyboard alone: the form advances with Ent
   await page.keyboard.press('Space');
   await page.getByRole('button', { name: 'Continue' }).focus();
   await page.keyboard.press('Enter');
-  await expect(page.getByRole('heading', { name: 'About the project.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Timing and budget.' })).toBeVisible();
 });

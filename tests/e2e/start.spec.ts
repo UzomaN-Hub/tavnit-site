@@ -2,26 +2,17 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 
-async function toStep2(page: Page) {
+async function toTiming(page: Page) {
   await page
     .locator('main label', { hasText: 'System architecture and technical consulting' })
     .click();
   await page.getByRole('button', { name: 'Continue' }).click();
-  await expect(page.getByRole('heading', { name: 'About the project.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Timing and budget.' })).toBeVisible();
 }
 
-async function toStep3(page: Page) {
-  await toStep2(page);
-  await page
-    .getByLabel('Tell us what you have in mind')
-    .fill('We need a system that connects our clinics and keeps records in one place.');
+async function toDetails(page: Page) {
+  await toTiming(page);
   await page.getByLabel('When do you need it?').selectOption('asap');
-  await page.getByRole('button', { name: 'Continue' }).click();
-  await expect(page.getByRole('heading', { name: 'Budget.' })).toBeVisible();
-}
-
-async function toStep4(page: Page) {
-  await toStep3(page);
   await page.locator('main label', { hasText: 'Not sure yet' }).click();
   await page.getByRole('button', { name: 'Continue' }).click();
   await expect(page.getByRole('heading', { name: 'Your details.' })).toBeVisible();
@@ -31,6 +22,7 @@ async function fillDetails(page: Page) {
   await page.getByLabel('Full name').fill('Ada Obi');
   await page.getByLabel('Country').selectOption('Nigeria');
   await page.getByLabel('Phone or WhatsApp').fill('+234 801 234 5678');
+  await page.getByLabel('Email').fill('ada@example.com');
   await page.getByRole('checkbox').check();
 }
 
@@ -50,29 +42,28 @@ test('?capability= preselects the capability', async ({ page }) => {
 });
 
 test('draft is restored with a notice and can be cleared', async ({ page }) => {
-  await toStep2(page);
-  await page.getByLabel('Tell us what you have in mind').fill('A half written description');
+  await toTiming(page);
+  await page.getByLabel('When do you need it?').selectOption('asap');
   await page.reload();
   await expect(page.getByText('We restored your answers.')).toBeVisible();
   await page.getByRole('button', { name: 'Start over' }).click();
   await expect(page.getByRole('heading', { name: 'What do you need?' })).toBeVisible();
 });
 
-test('step 2 asks for a few words, and one word is enough', async ({ page }) => {
-  await toStep2(page);
-  await page.getByLabel('When do you need it?').selectOption('asap');
+test('timing and budget both need an answer, and there is no free-text box', async ({ page }) => {
+  await toTiming(page);
+  await expect(page.getByRole('textbox')).toHaveCount(0);
   await page.getByRole('button', { name: 'Continue' }).click();
-  await expect(page.getByText('Tell us a few words about what you need.')).toBeVisible();
-  await expect(page.getByLabel('Tell us what you have in mind')).toBeFocused();
-  await page.getByLabel('Tell us what you have in mind').fill('Website');
-  await page.getByRole('button', { name: 'Continue' }).click();
-  await expect(page.getByRole('heading', { name: 'Budget.' })).toBeVisible();
+  await expect(page.getByText('Choose a timeline.')).toBeVisible();
+  await expect(page.getByText('Choose a budget range.')).toBeVisible();
+  await expect(page.getByLabel('When do you need it?')).toBeFocused();
 });
 
 test('errors show under their own field, with no pop-up box', async ({ page }) => {
-  await toStep4(page);
+  await toDetails(page);
   await page.getByRole('button', { name: 'Send request' }).click();
   await expect(page.getByText('Enter your full name.')).toBeVisible();
+  await expect(page.getByText('Enter your email address.')).toBeVisible();
   await expect(page.getByText('Choose your country.')).toBeVisible();
   await expect(page.getByText('Enter a phone or WhatsApp number.')).toBeVisible();
   await expect(page.getByText('Please check the following')).toHaveCount(0);
@@ -86,7 +77,7 @@ test('step 1 leaves out cloud infrastructure and lists websites third', async ({
 });
 
 test('the first budget range starts under 500', async ({ page }) => {
-  await toStep3(page);
+  await toTiming(page);
   await expect(page.locator('main label', { hasText: /^Under (₦500,000|\$500)$/ })).toBeVisible();
 });
 
@@ -96,12 +87,13 @@ test('a full submission goes to the thank-you page', async ({ page }) => {
     body = route.request().postDataJSON();
     await route.fulfill({ json: { ok: true } });
   });
-  await toStep4(page);
+  await toDetails(page);
   await fillDetails(page);
   await page.getByRole('button', { name: 'Send request' }).click();
   await expect(page).toHaveURL(/\/start\/thank-you\/$/);
   expect(body.capabilities).toEqual(['system-architecture']);
   expect(body.consent).toBe(true);
+  expect(body).not.toHaveProperty('description');
 });
 
 for (const [status, message] of [
@@ -111,7 +103,7 @@ for (const [status, message] of [
 ] as const) {
   test(`server ${status} shows a helpful message and keeps the answers`, async ({ page }) => {
     await page.route('**/api/contact', (route) => route.fulfill({ status, json: { ok: false } }));
-    await toStep4(page);
+    await toDetails(page);
     await fillDetails(page);
     await page.getByRole('button', { name: 'Send request' }).click();
     await expect(page.getByRole('alert').filter({ hasText: message })).toBeVisible();
@@ -129,7 +121,7 @@ test('server field errors send the visitor back to the right step', async ({ pag
       json: { ok: false, code: 'invalid', errors: { email: 'Enter a valid email address.' } },
     }),
   );
-  await toStep4(page);
+  await toDetails(page);
   await fillDetails(page);
   await page.getByRole('button', { name: 'Send request' }).click();
   await expect(page.getByText('Enter a valid email address.')).toBeVisible();
@@ -142,7 +134,7 @@ test('offline: warns, then sends once when the connection returns', async ({ pag
     calls += 1;
     return online ? route.fulfill({ json: { ok: true } }) : route.abort('internetdisconnected');
   });
-  await toStep4(page);
+  await toDetails(page);
   await fillDetails(page);
   await page.evaluate(() =>
     Object.defineProperty(navigator, 'onLine', { get: () => false, configurable: true }),
@@ -169,16 +161,11 @@ test('every step, and the error state, has no axe violations', async ({ page }) 
   await check();
   await page.getByRole('button', { name: 'Continue' }).click();
   await check();
-  await toStep2(page);
+  await toTiming(page);
   await check();
   await page.getByRole('button', { name: 'Continue' }).click();
   await check();
-  await page
-    .getByLabel('Tell us what you have in mind')
-    .fill('We need a system that connects our clinics.');
   await page.getByLabel('When do you need it?').selectOption('asap');
-  await page.getByRole('button', { name: 'Continue' }).click();
-  await check();
   await page.locator('main label', { hasText: 'Not sure yet' }).click();
   await page.getByRole('button', { name: 'Continue' }).click();
   await check();

@@ -175,3 +175,10 @@ Every locked decision and why. Newest state is what counts. Planning sessions: 1
 - Risk managed: Google treats near-identical city pages as doorway pages. Each page therefore has its own opening, its own list of what businesses there usually ask for, its own lead capabilities and its own questions. Shared text is limited to how we work.
 - No claims of an office, team, address or local clients. Every page says we work remotely. Structured data uses Service with the city as area served, never LocalBusiness or an address.
 - Websites are never the headline (CLAUDE.md), but they are always one of the first three capabilities on a city page and appear in the title, so "website development" searches still match.
+
+## 2027-01-01: Domain, email and go-live settings
+- Domain: tavnittech.com, bought at Cloudflare Registrar (tavnit.com is owned by a reseller; tavnitech.com is a live site one letter away, so avoided; tavnitt.com is a misspelling of the brand). Company email `hello@tavnittech.com` forwards to the founder's inbox through Cloudflare Email Routing; a mailbox provider can replace it later without changing the address.
+- Resend domain verified. The site sends from `hello@tavnittech.com`. Sending as that address from a mail app needs a mailbox provider or a send-as setup, which is a later step.
+- The project form now requires an email address (phone stays required). Country stays: it is prefilled from the visitor's location, selects the budget currency and matters for data protection, so it costs the visitor nothing.
+- Launching without a CAC number. Legal pages do not claim a registered company. Company facts are null until supplied.
+- Indexing stays off until `NEXT_PUBLIC_INDEXABLE` is set to true after the live form is tested end to end.

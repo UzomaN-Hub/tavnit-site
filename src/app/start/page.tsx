@@ -5,12 +5,12 @@ import { Container } from '@/components/layout/Container';
 import { SiteShell } from '@/components/layout/SiteShell';
 import { StartForm } from '@/components/start/StartForm';
 import { Button } from '@/components/ui/Button';
-import { site, whatsappUrl } from '@/config/site';
+import { emailUrl, site, whatsappUrl } from '@/config/site';
 
 export const metadata: Metadata = pageMeta({
   title: 'Start a Project | Tavnit Technologies',
   description:
-    'Tell Tavnit Technologies what you need built. Four short steps, and a person replies within minutes between 6am and 10pm WAT.',
+    'Tell Tavnit Technologies what you need built. Three short steps, and a person replies within minutes between 6am and 10pm WAT.',
   path: '/start/',
 });
 
@@ -29,20 +29,21 @@ export default function StartPage() {
                 Tell Us What Needs Building.
               </h1>
               <p className="lead mt-6 text-muted">
-                Four short steps. A person reads every request and replies within {site.replyTime},
+                Three short steps. A person reads every request and replies within {site.replyTime},
                 between 6am and 10pm WAT.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
                 <Button href={whatsappUrl()} variant="whatsapp">
-                  Prefer WhatsApp?
+                  WhatsApp or call
                 </Button>
-                <Button href={`tel:${site.phoneTel}`} variant="secondary">
-                  Call us
+                <Button href={emailUrl()} variant="outline">
+                  Email us
                 </Button>
               </div>
               <noscript>
                 <p className="mt-6 text-muted">
-                  The form needs JavaScript. You can reach us on WhatsApp or by phone instead.
+                  The form needs JavaScript. You can reach us on WhatsApp, by phone or by email
+                  instead.
                 </p>
               </noscript>
             </div>

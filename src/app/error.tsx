@@ -2,7 +2,7 @@
 
 import { Container } from '@/components/layout/Container';
 import { Button } from '@/components/ui/Button';
-import { site, whatsappUrl } from '@/config/site';
+import { emailUrl, whatsappUrl } from '@/config/site';
 
 /** Shown when a page fails while running. Apologises without blame and offers a way forward. */
 export default function ErrorPage({ reset }: { error: Error; reset: () => void }) {
@@ -17,10 +17,10 @@ export default function ErrorPage({ reset }: { error: Error; reset: () => void }
         <div className="mt-10 flex flex-wrap gap-4">
           <Button onClick={reset}>Reload</Button>
           <Button href={whatsappUrl()} variant="whatsapp">
-            Message us on WhatsApp
+            WhatsApp or call
           </Button>
-          <Button href={`tel:${site.phoneTel}`} variant="secondary">
-            Call us
+          <Button href={emailUrl()} variant="outline">
+            Email us
           </Button>
         </div>
       </Container>

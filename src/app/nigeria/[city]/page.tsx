@@ -12,7 +12,7 @@ import { Drop } from '@/components/ui/Drop';
 import { FaqList } from '@/components/ui/FaqList';
 import { capabilities } from '@/config/capabilities';
 import { cities, cityBySlug } from '@/config/cities';
-import { whatsappUrl } from '@/config/site';
+import { emailUrl, whatsappUrl } from '@/config/site';
 import { breadcrumbs, faqPage, service } from '@/lib/jsonld';
 import { pageMeta } from '@/lib/page-meta';
 
@@ -93,7 +93,10 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
       >
         <Button href="/start/">Start a project</Button>
         <Button href={whatsappUrl()} variant="whatsapp">
-          Message us on WhatsApp
+          WhatsApp or call
+        </Button>
+        <Button href={emailUrl()} variant="outline">
+          Email us
         </Button>
       </PageHero>
 
