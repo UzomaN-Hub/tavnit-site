@@ -49,10 +49,20 @@ export function Motion() {
       }
 
       const ctx = gsap.context(() => {
-        // Headings: letters drop in together each time the heading comes into view.
-        // The hero headline already played in CSS on load, so its first play is skipped.
+        // Headings: letters drop in once per page load, the first time the heading comes into view,
+        // and stay put afterwards. The hero headline keeps its own behaviour (see below).
         if (!lite)
           gsap.utils.toArray<HTMLElement>('[data-drop]').forEach((el) => {
+            if (!el.closest('[data-hero]')) {
+              ScrollTrigger.create({
+                trigger: el,
+                start: 'top 92%',
+                once: true,
+                onEnter: () => el.classList.add('drop-run'),
+              });
+              return;
+            }
+            // The hero headline already played in CSS on load, so its first play is skipped.
             const r = el.getBoundingClientRect();
             let skipFirst =
               el.classList.contains('drop-run') &&

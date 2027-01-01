@@ -9,7 +9,7 @@ export function Remote() {
       <div className="grid gap-8 md:grid-cols-12 md:gap-8">
         <div className="md:col-span-7">
           <p className="label-mono text-d-accent">Reach</p>
-          <h2 id="remote-title" data-drop className="h2-xl drop-run mt-5">
+          <h2 id="remote-title" data-drop className="h2-xl mt-5">
             <span className="sr-only">We work remotely, with clients anywhere.</span>
             <DropText text="We work " />
             <span className="em-word" aria-hidden="true">
