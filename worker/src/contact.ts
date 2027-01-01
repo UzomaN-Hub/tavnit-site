@@ -66,7 +66,10 @@ export const MAX_BODY_BYTES = 16 * 1024;
 const REPLY_TIME = '5 minutes';
 
 const json = (body: unknown, status = 200, headers: HeadersInit = {}) =>
-  Response.json(body, { status, headers: { 'Cache-Control': 'no-store', ...headers } });
+  Response.json(body, {
+    status,
+    headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', ...headers },
+  });
 
 /** Reads the body but gives up as soon as it passes the cap, whatever Content-Length claims. */
 async function readCapped(request: Request, max: number): Promise<string | null> {
@@ -98,6 +101,7 @@ async function verifyTurnstile(
   secret: string,
   ip: string | null,
   fetcher: typeof fetch,
+  allowedHosts: readonly string[],
 ) {
   const body = new URLSearchParams({ secret, response: token });
   if (ip) body.set('remoteip', ip);
@@ -106,8 +110,11 @@ async function verifyTurnstile(
       method: 'POST',
       body,
     });
-    const data = (await res.json()) as { success?: boolean };
-    return data.success === true;
+    const data = (await res.json()) as { success?: boolean; hostname?: string };
+    if (data.success !== true) return false;
+    // A pass earned on some other site must not work here.
+    if (data.hostname && !allowedHosts.includes(data.hostname)) return false;
+    return true;
   } catch {
     return false;
   }
@@ -187,7 +194,16 @@ export async function handleContact(
     return json({ ok: false, code: 'not_configured' }, 503);
   }
 
-  if (!(await verifyTurnstile(data.turnstileToken, env.TURNSTILE_SECRET, ip, fetcher))) {
+  const allowedHosts = allowed.flatMap((o) => {
+    try {
+      return [new URL(o).hostname];
+    } catch {
+      return [];
+    }
+  });
+  if (
+    !(await verifyTurnstile(data.turnstileToken, env.TURNSTILE_SECRET, ip, fetcher, allowedHosts))
+  ) {
     return json({ ok: false, code: 'turnstile' }, 403);
   }
 

@@ -10,6 +10,13 @@
     "run_worker_first": ["/api/*"],
   },
   "observability": { "enabled": true },
+  // The site is served only from the custom domains below. No second public copy on workers.dev.
+  "workers_dev": false,
+  "preview_urls": false,
+  // Contact form limit: 5 requests a minute for each visitor address.
+  "ratelimits": [
+    { "name": "CONTACT_LIMITER", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } },
+  ],
   // Plain settings. Private values are Worker secrets, set with `wrangler secret put`:
   // RESEND_API_KEY, TURNSTILE_SECRET, NOTIFY_EMAIL, FROM_EMAIL (and META_CAPI_TOKEN later).
   // Keep the email addresses out of this file while the repository is public.
