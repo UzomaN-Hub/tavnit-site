@@ -90,7 +90,7 @@ export function Footer() {
                   WhatsApp
                 </a>
               </li>
-              {/* TODO_ASK_UZOMA: email, CAC number and registered address render here once supplied. */}
+              {/* Email, CAC number and registered address render here once supplied. */}
             </ul>
             <p className="mt-4 max-w-[16rem] text-sm text-d-muted">
               Replies within 5 minutes, 6am to 10pm WAT.

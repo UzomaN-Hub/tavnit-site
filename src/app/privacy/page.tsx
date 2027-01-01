@@ -10,7 +10,7 @@ export const metadata: Metadata = pageMeta({
   path: '/privacy/',
 });
 
-// TODO_ASK_UZOMA: add the registered legal name, CAC number, registered address and a privacy email
+// When the company is registered: add the registered legal name, CAC number, registered address and a privacy email
 // address to the first section once supplied, and have a lawyer review this policy before launch.
 
 const link = 'link';
