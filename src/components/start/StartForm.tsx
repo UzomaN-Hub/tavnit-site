@@ -280,6 +280,7 @@ export function StartForm() {
       name: data.name,
       country: data.country,
       phone: data.phone,
+      email: data.email,
       heardFrom: data.heardFrom || undefined,
       consent: data.consent,
       marketingConsent: readConsent()?.marketing ?? false,

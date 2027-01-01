@@ -94,6 +94,7 @@ test('a full submission goes to the thank-you page', async ({ page }) => {
   expect(body.capabilities).toEqual(['system-architecture']);
   expect(body.consent).toBe(true);
   expect(body).not.toHaveProperty('description');
+  expect(body.email).toMatch(/@/);
 });
 
 for (const [status, message] of [
