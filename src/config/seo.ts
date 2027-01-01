@@ -1,5 +1,5 @@
 // One place for the site address and the launch switch.
-// TODO_ASK_UZOMA: set NEXT_PUBLIC_SITE_URL to the real domain. Until then canonical links use a placeholder.
+// NEXT_PUBLIC_SITE_URL is set as a GitHub variable (https://tavnittech.com). The placeholder is for local builds only.
 export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://tavnit.example').replace(
   /\/$/,
   '',

@@ -13,8 +13,12 @@
   // Plain settings. Private values are Worker secrets, set with `wrangler secret put`:
   // RESEND_API_KEY, TURNSTILE_SECRET, NOTIFY_EMAIL, FROM_EMAIL (and META_CAPI_TOKEN later).
   // Keep the email addresses out of this file while the repository is public.
-  // TODO_ASK_UZOMA: add the real site address to ALLOWED_ORIGINS once the domain is chosen.
+  // The site is served from these custom domains; Cloudflare creates their DNS records on deploy.
+  "routes": [
+    { "pattern": "tavnittech.com", "custom_domain": true },
+    { "pattern": "www.tavnittech.com", "custom_domain": true },
+  ],
   "vars": {
-    "ALLOWED_ORIGINS": "http://localhost:8787,http://localhost:4173,http://localhost:3000",
+    "ALLOWED_ORIGINS": "https://tavnittech.com,https://www.tavnittech.com,http://localhost:8787,http://localhost:4173,http://localhost:3000",
   },
 }

@@ -10,7 +10,7 @@ export const metadata: Metadata = pageMeta({
   path: '/terms/',
 });
 
-// TODO_ASK_UZOMA: confirm the governing law and add the registered legal name; lawyer review before launch.
+// When the company is registered: add the registered legal name. The governing law and wording were cleared by the lawyer.
 
 export default function TermsPage() {
   return (
